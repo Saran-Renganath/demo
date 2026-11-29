@@ -591,6 +591,79 @@ html.edit-on .nav-a{display:grid}
 .co-logo{width:34px;height:34px;border-radius:10px;object-fit:contain;background:#fff;padding:4px;flex:none;box-shadow:0 0 0 1px var(--line),var(--shadow);display:none}
 .has-logo .co-logo{display:block}
 .custom-grid .logo-hint{grid-column:1/-1;font-size:12px;color:var(--muted);margin:-4px 0 0}
+/* Keel guided tour */
+.kt-catch{position:fixed;inset:0;z-index:8999;display:none;cursor:default}
+.kt-catch.show{display:block}
+.kt-spot{position:absolute;z-index:9000;top:0;left:0;width:0;height:0;border-radius:20px;pointer-events:none;opacity:0;
+  box-shadow:0 0 0 2px var(--accent),0 0 0 7px color-mix(in srgb,var(--accent) 22%,transparent),0 0 0 200vmax rgba(10,14,12,.56);
+  transition:top .6s cubic-bezier(.65,0,.35,1),left .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1),height .6s cubic-bezier(.65,0,.35,1),opacity .35s ease}
+.kt-spot.show{opacity:1}
+.kt-spot.center{box-shadow:0 0 0 200vmax rgba(10,14,12,.56)}
+.kt-card{position:absolute;z-index:9001;top:0;left:0;width:min(392px,calc(100vw - 28px));box-sizing:border-box;
+  background:var(--surface);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);border-radius:18px;padding:20px 20px 14px;
+  box-shadow:0 30px 70px -12px rgba(0,0,0,.35),0 8px 20px -8px rgba(0,0,0,.18);font-family:var(--body);
+  opacity:0;transform:translateY(6px) scale(.985);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+.kt-card.show{opacity:1;transform:none;pointer-events:auto}
+.kt-card.mid{width:min(460px,calc(100vw - 28px));padding:28px 28px 18px}
+.kt-ch{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding-right:28px}
+.kt-ch .kt-lbl{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.kt-ch .kt-n{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.kt-t{font-family:var(--display);font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.kt-card.mid .kt-t{font-size:24px;letter-spacing:-.015em}
+.kt-b{font-size:14.25px;line-height:1.6;color:color-mix(in srgb,var(--ink) 82%,var(--muted));margin:0;text-wrap:pretty}
+.kt-b b{font-weight:650;color:var(--ink)}
+.kt-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.kt-bar{display:flex;gap:4px;margin:18px 0 14px}
+.kt-bar i{flex:1;height:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;position:relative}
+.kt-bar i.done{background:var(--accent)}
+.kt-bar i b{position:absolute;top:0;left:0;bottom:0;width:0;background:var(--accent)}
+.kt-row{display:flex;align-items:center;gap:6px}
+.kt-row .sp{flex:1}
+.kt-btn{text-decoration:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:999px;cursor:pointer;line-height:1.2;transition:background .15s,color .15s,filter .15s}
+.kt-btn:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.kt-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kt-btn.pri{background:var(--accent);color:var(--on-accent);padding:9px 18px;box-shadow:0 6px 16px -6px var(--accent)}
+.kt-btn.pri:hover{filter:brightness(1.08);background:var(--accent);color:var(--on-accent)}
+.kt-btn.ic{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.kt-btn.ic svg{width:14px;height:14px}
+.kt-paused{font-size:12px;font-weight:600;color:var(--muted)}
+.kt-x{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.kt-x svg{width:14px;height:14px}
+.kt-x:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.tour-btn{display:inline-flex;align-items:center;gap:7px}
+.tour-btn svg{width:12px;height:12px}
+@media (max-width:700px){
+  .kt-card,.kt-card.mid{position:fixed;left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;padding:18px 18px 12px}
+  .kt-t{font-size:17.5px}.kt-card.mid .kt-t{font-size:21px}
+  .kt-b{font-size:14px}
+  .tour-btn span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.kt-spot,.kt-card{transition:opacity .2s}}
+/* polish pass, Nov 30 */
+table{min-width:0}
+@media (max-width:1100px){table{min-width:700px}}
+.bar{min-width:96px}
+.bar i{min-width:44px}
+th{white-space:nowrap;vertical-align:bottom}
+.acct{min-width:150px}
+#rows tr{cursor:pointer}
+#rows tr td{transition:background .15s}
+#rows tr:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+#rows tr[aria-selected="true"]{background:transparent}
+#rows tr[aria-selected="true"] td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#rows tr[aria-selected="true"] td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.fact.ok{background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.fact.ok .v{color:var(--ok)}
+.fact.bad{background:color-mix(in srgb,var(--crit) 11%,var(--surface))}
+.fact.bad .v{color:var(--crit)}
+.fact.due .v{color:var(--muted)}
+td.num,td.r{white-space:nowrap}
+.kpi .l{min-height:2.7em}
+.topbar{min-height:80px}
+.top-actions{align-items:center}
+.top-actions .sr-own{position:relative;display:inline-flex;align-items:center}
+.top-actions .sr-cap{position:absolute;top:calc(100% + 3px);right:2px;margin:0;white-space:nowrap}
+@media (max-width:700px){.topbar{min-height:0}.top-actions .sr-cap{position:static}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 </head>
@@ -613,7 +686,7 @@ html.edit-on .nav-a{display:grid}
     <header class="topbar">
       <div class="crumbs"><span id="crumbCo">Your company</span><i>/</i><span>Customer Success</span><i>/</i><b>Launch room</b></div>
       <div class="top-actions">
-      <span class="tag" id="modeTag">Concept, sample data</span>
+      <button class="btn tour-btn" id="tourBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Take the tour</span></button> <span class="tag" id="modeTag">Concept, sample data</span>
       <button class="btn primary" id="openOwn" type="button">Try with your data</button>
       <button class="btn" id="openCustom" type="button">Customize</button>
     </div>
@@ -1392,6 +1465,7 @@ html.edit-on .nav-a{display:grid}
     box.appendChild(add(h("div","row-between"),h("h3",null,"Status note to "+p.gm+", written from the state above"),cp));
     box.appendChild(h("div","draft",txt));
   }
+  window.__keelApi={items:function(){return PROPS},health:health,slip:slip,readiness:readiness,gates:gates,overdue:overdue,LEN:LEN,TH:function(){return TH}};
   function render(){if(sel>=PROPS.length)sel=Math.max(0,PROPS.length-1);renderKpis();renderList();renderDetail();buildLink();applyLede();if(DP)DP.sync()}
 
   function onAccent(hex){var r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16);return(0.299*r+0.587*g+0.114*b)>160?"#14201B":"#FFFFFF"}
@@ -1515,8 +1589,9 @@ html.edit-on .nav-a{display:grid}
   function ready(fn){var n=0,t=setInterval(function(){if(window.goatcounter&&typeof window.goatcounter.count==="function"){clearInterval(t);fn()}else if(++n>40)clearInterval(t)},250)}
   function ev(name){if(skip||seen[name])return;seen[name]=1;ready(function(){try{window.goatcounter.count({path:name+" | "+mod+" | "+co,title:co,event:true})}catch(e){}})}
   if(!skip)ready(function(){try{window.goatcounter.count({path:"/"+mod+"/"+encodeURIComponent(co),title:co+" opened "+mod})}catch(e){}});
+  window.__kev=ev;
   document.addEventListener("click",function(e){
-    var t=e.target;if(!t.closest)return;
+    if(window.__tourAuto)return;var t=e.target;if(!t.closest)return;
     if(t.closest(".mm-first,.mm-br.ghost,.mm-center.ghost"))ev("opened the map");
     else if(t.closest("#openOwn"))ev("tried own data");
     else if(t.closest("#pilotBtn"))ev("clicked start a pilot");
@@ -1603,6 +1678,209 @@ html.edit-on .nav-a{display:grid}
   /* keep d and logo when moving between modules in edit mode */
   Array.prototype.forEach.call(document.querySelectorAll("a.nav-a"),function(a){a.addEventListener("click",function(){try{var u=new URL(a.href);if(cfg.d)u.searchParams.set("d",cfg.d);if(cfg.logo)u.searchParams.set("logo",cfg.logo);a.href=u.toString()}catch(e){}},true)});
   show();
+})();
+</script>
+<script>
+window.KEEL_STORY=function(K){
+  function ownStep(K,word){return {el:function(){return K.$("#openOwn")},pad:6,ch:"Your data",t:function(){return "Try it on your own "+word},
+    b:function(){return "Paste a CSV or type in a few rows. It stays in this browser tab and is gone when you close it. Nothing is sent to me or anyone else."}}}
+  function offerStep(K,made,word){return {el:function(){return K.$(".panel.offer")},last:1,ch:"The next chapter",t:function(){return "This one is yours to write"},
+    b:function(){var c=K.co();return (made?K.esc(made())+" is made up. ":"")+"The "+(c?K.esc(c)+" ":"")+word+" are not. Pick one customer problem and I will run a 30-day pilot on it with you, on your real data."}}}
+  function introStep(K,title,what){return {mid:1,ch:"The story",t:function(){return title},
+    b:function(){var n=K.to(),c=K.co();return (n?"Hi "+K.esc(n)+". ":"")+"This is Keel, a working concept I built for "+(c?"the "+K.esc(c)+" customer success team":"customer success teams")+". In about a minute and a half it follows "+what+" Sit back, it plays on its own. Pause it any time."}}}
+  function mapStep(K,pre,elSel,title,body){return {el:function(){return K.$(elSel)},pre:pre,wait:900,ch:"No black box",t:function(){return title},b:function(){return body}}}
+  function heroL(){var k=window.__keel;return k&&k.list&&k.list.length?k.list[0]:null}
+
+  var R={high:0,medium:1,low:2};
+  function hero(){var A=window.__keelApi;if(!A)return null;var L=A.items().map(function(p){return{p:p,h:A.health(p),s:A.slip(p),r:A.readiness(p),od:A.overdue(p)}});
+    L.sort(function(x,y){return (R[x.h.k]-R[y.h.k])||(y.s-x.s)||(x.r-y.r)});return L[0]||null}
+  function why(x){var A=window.__keelApi,p=x.p,len=A.LEN(),ready=A.TH().ready;
+    if(x.h.k==="high"){var t=x.od[0];return "It is <b>"+x.s+" days behind</b>. "+x.od.length+" task"+(x.od.length>1?"s are":" is")+" overdue"+(t?", starting with "+K.esc(/^[A-Z]{2}/.test(t.t)?t.t:t.t.charAt(0).toLowerCase()+t.t.slice(1))+" ("+K.esc(t.o)+")":"")+". Go-live is now heading for day <b>"+(len+x.s)+"</b>, not day "+len+", and AI readiness sits at "+x.r+" out of 100.";}
+    if(x.h.k==="medium")return (x.s?"It is a day behind, and ":"")+"AI readiness sits at <b>"+x.r+" out of 100</b>, below the "+ready+" it needs. On day one the AI would still hand too many guest questions back to the front desk.";
+    return "On track, with AI readiness at "+x.r+" out of 100. Keel still shows it, so you can spend the week on the launches that need you.";}
+  return [
+    introStep(K,"One hotel, seven days to go live","one hotel whose launch is quietly slipping, and shows how Keel catches it before the GM does."),
+    {el:function(){return K.$(".kpis")},ch:"01 · The picture",t:function(){var n=K.txt("kSlip");return n+" launch"+(n==="1"?"":"es")+" need you today"},
+      b:function(){return "<b>"+K.esc(K.txt("kRooms"))+"</b> rooms are going live across this rollout. Keel tracks every property against the plan, the AI's readiness and the go-live gates, so you see which launch is slipping while there is still time to fix it."}},
+    {el:function(){return K.$("#list")},ch:"02 · The rollout",t:function(){return "Every launch on one screen"},
+      b:function(){return "Each card shows where the property is in its plan, how ready the AI is, and the go-live day it is actually heading for, not the one on the contract."}},
+    {el:function(){var x=hero();return x?K.pick("#list .item",x.p.n):null},pre:function(){var x=hero();var b=x&&K.pick("#list .item",x.p.n);if(b)b.click()},wait:350,ch:"02 · The rollout",
+      t:function(){var x=hero();return x?"Meet "+K.esc(x.p.n):"Your riskiest launch"},
+      b:function(){var x=hero();if(!x)return "";var p=x.p;return K.esc(p.city)+", "+p.rooms+" rooms, GM "+K.esc(p.gm)+". Day "+Math.min(p.day,window.__keelApi.LEN())+" of a "+window.__keelApi.LEN()+"-day launch. Keel puts it at the top."}},
+    {el:function(){return K.$("#detail .facts")},ch:"02 · Why it matters",t:function(){var x=hero();return x&&x.h.k==="high"?"So why is it slipping?":(x&&x.h.k==="medium"?"So why is it at risk?":"Why it is on track")},b:function(){var x=hero();return x?why(x):""}},
+    mapStep(K,function(){var t=K.tab("Process map");if(t)t.click();var f=K.$("#detail .mm-first");if(f)f.click()},"#detail .body","Every step to go-live, as a map","Each go-live gate and the steps that unlock it, with the day and the owner. Click any step to change it, and the whole plan moves with it."),
+    {el:function(){return K.$("#detail .gates")||K.$("#detail .body")},pre:function(){var t=K.tab("Go-live gate");if(t)t.click()},wait:300,ch:"03 · The go-live call",t:function(){return "Go live, or hold?"},
+      b:function(){var v=K.$("#detail .verdict");return (v?"<b>"+K.esc(v.textContent)+"</b> ":"")+"Every gate is checked against the live state of the launch, so the call is never a gut feeling on day seven."}},
+    {el:function(){return K.$("#detail .draft")},ch:"03 · What to do today",t:function(){return "The status note, already written"},
+      b:function(){var x=hero();return "Keel writes the note to "+(x?K.esc(x.p.gm):"the GM")+" from the state above: what is holding the launch up and which documents are still missing. Copy it, change a line, and send it."}},
+    ownStep(K,"properties"),
+    offerStep(K,function(){var x=hero();return x?x.p.n:""},"launches running behind right now")
+  ];
+};
+
+</script>
+<script>
+(function(){
+  /* Keel guided tour: plays on its own on the first visit, "Take the tour" replays it. */
+  var MOD=(location.pathname.split("/").pop()||"").replace(/\.html$/,"")||"index",KEY="keel_tour_seen_"+MOD;
+  var reduce=false;try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  var q;try{q=new URLSearchParams(location.search)}catch(e){q={get:function(){return null}}}
+  function $(s,r){return (r||document).querySelector(s)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function usd(n){return "$"+Math.round(n).toLocaleString("en-US")}
+  function co(){var t=(($("#wsName")||{}).textContent||"").trim();return t&&t!=="Your company"?t:""}
+  function to(){return (q.get("to")||"").trim().slice(0,40)}
+  function ev(n){try{if(window.__kev)window.__kev(n)}catch(e){}}
+  function auto(fn){window.__tourAuto=true;try{fn()}catch(e){}window.__tourAuto=false}
+  function txt(id){var e=document.getElementById(id);return e?e.textContent:""}
+  var K={$:$,esc:esc,usd:usd,co:co,to:to,txt:txt,auto:auto,
+    pick:function(sel,name){var r=document.querySelectorAll(sel);for(var k=0;k<r.length;k++){if(r[k].textContent.indexOf(name)>=0)return r[k]}return r[0]||null},
+    tab:function(label){var t=document.querySelectorAll("#detail .tab");for(var k=0;k<t.length;k++){if(t[k].textContent===label)return t[k]}return null}};
+  var S=window.KEEL_STORY?window.KEEL_STORY(K):[];
+  if(!S.length)return;
+  var catcher,spot,card,i=-1,active=false,paused=false,timer=null,raf=null,elapsed=0,dur=0,t0=0,cur=null,shownAt=0,placeT=0;
+  var ICP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',ICPA='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
+  function build(){
+    if(spot)return;
+    spot=document.createElement("div");spot.className="kt-spot";spot.setAttribute("aria-hidden","true");
+    card=document.createElement("div");card.className="kt-card";card.setAttribute("role","dialog");card.setAttribute("aria-live","polite");card.setAttribute("aria-label","Guided tour");
+    catcher=document.createElement("div");catcher.className="kt-catch";catcher.addEventListener("click",function(){if(!S[i].last)setPaused(true)});
+    document.body.appendChild(catcher);document.body.appendChild(spot);document.body.appendChild(card);
+  }
+  function barH(){var b=$(".topbar");return b?b.getBoundingClientRect().height:0}
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  var glideId=0;
+  function glide(y,done){
+    var id=++glideId,s0=window.scrollY||window.pageYOffset,d=y-s0;
+    if(reduce||Math.abs(d)<6){window.scrollTo(0,y);done();return}
+    var du=Math.min(1100,Math.max(500,Math.abs(d)*.55)),st=null;
+    function step(ts){if(id!==glideId)return;if(st===null)st=ts;var k=Math.min(1,(ts-st)/du);window.scrollTo(0,s0+d*ease(k));if(k<1)requestAnimationFrame(step);else done()}
+    requestAnimationFrame(step);
+  }
+  function target(){var s=S[i];if(!s||!s.el)return null;if(!cur||!cur.isConnected)cur=s.el();return cur}
+  var settled=false,want=0,last="";
+  function place(force){
+    if(!active)return;
+    var s=S[i],e=target(),vw=window.innerWidth,vh=window.innerHeight,mob=vw<=700,sy=window.scrollY||window.pageYOffset,sx=window.scrollX||window.pageXOffset;
+    if(!e){
+      spot.classList.add("center");card.classList.add("mid");
+      if(force||!settled){spot.style.top=Math.round(sy+vh/2)+"px";spot.style.left=Math.round(sx+vw/2)+"px";spot.style.width="0px";spot.style.height="0px";last=""}
+      if(!mob&&settled){card.style.left=Math.round((vw-card.offsetWidth)/2+sx)+"px";card.style.top=Math.round((vh-card.offsetHeight)/2+sy)+"px"}
+      return;
+    }
+    spot.classList.remove("center");card.classList.remove("mid");
+    var r=e.getBoundingClientRect(),p=s.pad||10;
+    var T=Math.round(r.top+sy-p),L=Math.round(r.left+sx-p),W=Math.round(r.width+2*p),H=Math.round(r.height+2*p),key=T+","+L+","+W+","+H;
+    if(key!==last||force){last=key;spot.style.top=T+"px";spot.style.left=L+"px";spot.style.width=W+"px";spot.style.height=H+"px"}
+    if(!mob&&(force||!settled)){
+      var cw=card.offsetWidth,chh=card.offsetHeight,g=18,top,left,bh=barH();
+      if(r.bottom+p+g+chh<vh-12){top=r.bottom+p+g;left=r.left}
+      else if(r.top-p-g-chh>bh+8){top=r.top-p-g-chh;left=r.left}
+      else{top=vh-chh-24;left=vw-cw-28}
+      left=Math.max(14,Math.min(vw-cw-14,left));
+      card.style.top=Math.round(top+sy)+"px";card.style.left=Math.round(left+sx)+"px";
+    }
+  }
+  function loop(){if(!active)return;place();tick();raf=requestAnimationFrame(loop)}
+  function tick(){
+    if(!dur||S[i].last)return;
+    var now=Date.now(),el=paused?elapsed:elapsed+(now-t0),k=Math.min(1,el/dur);
+    var b=card.querySelector(".kt-bar i.cur b");if(b)b.style.width=(k*100)+"%";
+    if(!paused&&k>=1){dur=0;next()}
+  }
+  function words(s){return String(s).replace(/<[^>]+>/g,"").split(/\s+/).length}
+  function render(){
+    var s=S[i],T=s.t(),B=s.b(),n=S.length;
+    var bar="";for(var k=0;k<n;k++)bar+='<i class="'+(k<i||s.last?"done":(k===i?"cur":""))+'"><b></b></i>';
+    var ctr;
+    if(i===0)ctr='<button class="kt-btn" data-a="end">Skip, I will explore</button><span class="sp"></span><button class="kt-btn ic" data-a="pause" aria-label="Pause">'+ICPA+'</button><button class="kt-btn pri" data-a="next">Start</button>';
+    else if(s.last)ctr='<button class="kt-btn" data-a="replay">Replay</button><span class="sp"></span><button class="kt-btn" data-a="end">Explore</button><button class="kt-btn pri" data-a="pilot">Start a pilot</button>';
+    else ctr='<button class="kt-btn" data-a="back">Back</button><button class="kt-btn ic" data-a="pause" aria-label="Pause">'+ICPA+'</button><span class="kt-paused"></span><span class="sp"></span><button class="kt-btn" data-a="end">Skip tour</button><button class="kt-btn pri" data-a="next">Next</button>';
+    card.innerHTML='<button class="kt-x" data-a="end" aria-label="Close the tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="kt-ch"><span class="kt-lbl">'+s.ch+'</span><span class="kt-n">'+(i+1)+" of "+n+'</span></div><h3 class="kt-t">'+T+'</h3><p class="kt-b">'+B+'</p><div class="kt-bar">'+bar+'</div><div class="kt-row">'+ctr+'</div>';
+    dur=s.last?0:Math.max(6500,Math.min(12000,1500+words(T+" "+B)*240));
+    elapsed=0;t0=Date.now();
+    if(s.last){ev("tour reached the end");card.querySelector(".kt-b").insertAdjacentHTML("afterend",'<p class="kt-note">Start a pilot opens an email to Saran, ready to send.</p>')}
+    setPaused(paused);
+  }
+  function setPaused(v){
+    if(v&&!paused)elapsed+=Date.now()-t0;
+    if(!v&&paused){t0=Date.now();var y=window.scrollY||window.pageYOffset;if(Math.abs(y-want)>4)glide(want,function(){})}
+    paused=v;
+    var b=card&&card.querySelector('[data-a="pause"]');if(b){b.innerHTML=v?ICP:ICPA;b.setAttribute("aria-label",v?"Play":"Pause")}
+    var l=card&&card.querySelector(".kt-paused");if(l)l.textContent=v?"Paused":"";
+  }
+  function go(n){
+    if(n<0||n>=S.length)return;
+    i=n;cur=null;dur=0;paused=false;settled=false;var s=S[i];
+    card.classList.remove("show");
+    if(s.pre)auto(s.pre);
+    setTimeout(function(){
+      if(!active||i!==n)return;
+      cur=null;var e=target();
+      render();
+      if(e){
+        var r=e.getBoundingClientRect(),y0=window.scrollY||window.pageYOffset,vh=window.innerHeight,bh=barH(),room=vh-bh-40;
+        want=Math.max(0,r.height<room*.62?(r.top+y0-bh-Math.max(24,(room*.62-r.height)/2)):(r.top+y0-bh-20));
+        glide(want,function(){if(i===n){settled=false;place(true);settled=true;card.classList.add("show");t0=Date.now();elapsed=0}});
+      }else{want=window.scrollY||window.pageYOffset;settled=true;place(true);card.classList.add("show");t0=Date.now();elapsed=0}
+    },s.wait||(i===0?0:120));
+  }
+  function next(){if(i<S.length-1)go(i+1)}
+  function start(){
+    build();if(active)end(true);
+    active=true;paused=false;document.documentElement.classList.add("kt-on");
+    spot.classList.add("show");catcher.classList.add("show");last="";try{sessionStorage.setItem(KEY,"1")}catch(e){}
+    ev("tour started");go(0);raf=requestAnimationFrame(loop);
+  }
+  function end(silent){
+    if(!active)return;
+    if(!silent&&!S[i].last)ev("tour skipped at step "+(i+1));
+    active=false;glideId++;cancelAnimationFrame(raf);
+    spot.classList.remove("show");catcher.classList.remove("show");card.classList.remove("show");document.documentElement.classList.remove("kt-on");
+    setTimeout(function(){if(!active){card.innerHTML=""}},400);
+  }
+  document.addEventListener("click",function(e){
+    if(!card||!active)return;var b=e.target.closest&&e.target.closest("[data-a]");
+    if(!b||!card.contains(b))return;var a=b.getAttribute("data-a");
+    if(a==="next")next();else if(a==="back")go(i-1);else if(a==="end")end();else if(a==="replay")go(0);
+    else if(a==="pause")setPaused(!paused);
+  });
+  function mail(){
+    var a=$("#pilotBtn"),hr=a?a.getAttribute("href")||"":"",addr="customersuccess@saranrenganath.com",su="",bo="";
+    if(hr.indexOf("mailto:")===0){var qi=hr.indexOf("?");var ad=decodeURIComponent(hr.slice(7,qi>0?qi:hr.length));if(ad)addr=ad;try{var p=new URLSearchParams(qi>0?hr.slice(qi+1):"");su=p.get("subject")||"";bo=p.get("body")||""}catch(e){}}
+    var c=co();if(!su||/^pilot\b/i.test(su))su="30-day pilot"+(c?" for "+c:"");
+    if(!bo)bo="Hi Saran,\n\nThe customer problem I would pick for the 30-day pilot:\n\n";
+    return{to:addr,su:su,bo:bo};
+  }
+  function phone(){var u=navigator.userAgent||"";return /Android|iPhone|iPad|iPod|Mobile/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("#pilotBtn,[data-a=pilot]");if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    var fromTour=b.getAttribute("data-a")==="pilot";ev(fromTour?"clicked start a pilot from tour":"clicked start a pilot");
+    var m=mail(),E=encodeURIComponent,mt="mailto:"+m.to+"?subject="+E(m.su)+"&body="+E(m.bo);
+    if(phone()){location.href=mt;return}
+    var w=null;try{w=window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+E(m.to)+"&su="+E(m.su)+"&body="+E(m.bo),"_blank");if(w)w.opener=null}catch(x){}
+    if(!w)location.href=mt;
+  },true);
+  /* the visitor taking over pauses the tour; it never fights them for the page */
+  window.addEventListener("resize",function(){if(active){settled=false;place(true);settled=true}});
+  function lock(e){if(!active||paused)return;if(e.cancelable)e.preventDefault()}
+  window.addEventListener("wheel",lock,{passive:false});
+  window.addEventListener("touchmove",function(e){if(card&&card.contains(e.target))return;lock(e)},{passive:false});
+  document.addEventListener("keydown",function(e){
+    if(!active)return;var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA")return;
+    if(!paused&&["PageUp","PageDown","ArrowUp","ArrowDown","Home","End"].indexOf(e.key)>=0){e.preventDefault();return}
+    if(e.key==="Escape")end();else if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")go(i-1);
+    else if(e.key===" "&&!(e.target.closest&&e.target.closest("button,a"))){e.preventDefault();setPaused(!paused)}
+  });
+  var tb=document.getElementById("tourBtn");if(tb)tb.addEventListener("click",function(){ev("clicked take the tour");start()});
+  function editing(){try{return location.hash==="#edit"||q.get("edit")==="1"}catch(e){return false}}
+  var seen=false;try{seen=sessionStorage.getItem(KEY)==="1"}catch(e){}
+  var force=q.get("tour")==="1",off=q.get("tour")==="0";
+  if(!editing()&&!off&&(force||!seen)){
+    var tries=0,w=setInterval(function(){if(window.__keel||window.__keelApi||++tries>40){clearInterval(w);setTimeout(start,900)}},100);
+  }
+  window.keelTour={start:start,end:end};
 })();
 </script>
 </body>
