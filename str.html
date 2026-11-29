@@ -588,6 +588,35 @@ td.num,td.r{white-space:nowrap}
   .top-actions .sr-cap{position:static;justify-content:center;margin-top:7px}
   .top-actions .sr-clear{grid-column:1/-1}
 }
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:960px){
+  .main{grid-template-columns:minmax(0,1fr)}
+  .main>*{min-width:0}
+  .top-actions .sr-clear{order:5}
+}
+@media (max-width:600px){
+  .scroll:has(#rows){overflow:visible}
+  table:has(#rows){min-width:0}
+  table:has(#rows) thead{display:none}
+  #rows{display:block}
+  #rows tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 10px;padding:14px 12px;border-bottom:1px solid var(--line);border-radius:14px}
+  #rows td{display:block;border:0;padding:0;background:transparent;text-align:left;white-space:normal}
+  #rows td:nth-child(1){grid-column:1/4;grid-row:1}
+  #rows td:nth-child(2){grid-column:4;grid-row:1;justify-self:end;align-self:start}
+  #rows td:nth-child(n+3){font-size:14px;font-weight:600}
+  #rows td:nth-child(n+3)::before{content:attr(data-label);display:block;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+  #rows td .bar{min-width:0;display:block}
+  #rows td .bar i{display:none}
+  #rows td:nth-child(n+3)::before{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #rows tr:hover td,#rows tr[aria-selected="true"] td{background:transparent}
+  #rows tr[aria-selected="true"]{background:color-mix(in srgb,var(--accent) 9%,transparent);box-shadow:inset 3px 0 0 var(--accent)}
+  #rows tr[aria-selected="true"] td:first-child{box-shadow:none}
+  .table-head{flex-wrap:wrap;gap:10px}
+  .facts{grid-template-columns:1fr 1fr}
+  #detail .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #detail .tabs::-webkit-scrollbar{display:none}
+  #detail .tab{white-space:nowrap;flex:none}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 </head>
@@ -1580,6 +1609,15 @@ window.KEEL_STORY=function(K){
     var tries=0,w=setInterval(function(){if(window.__keel||window.__keelApi||++tries>40){clearInterval(w);setTimeout(start,900)}},100);
   }
   window.keelTour={start:start,end:end};
+})();
+</script>
+<script>
+(function(){
+  /* Phones: each table row becomes a card, so every cell carries its column name */
+  function lab(){var b=document.getElementById("rows");if(!b)return;var t=b.closest("table");if(!t)return;
+    var S={"seats active":"Seats","meta cost":"Meta","share of plan":"Share","milestones":"Steps","monthly":"Monthly","bookings":"Booked"};var th=[].map.call(t.querySelectorAll("thead th"),function(x){var v=x.textContent.replace(/[^A-Za-z0-9 \/%]/g,"").trim();return S[v.toLowerCase()]||v});
+    [].forEach.call(b.querySelectorAll("tr"),function(tr){[].forEach.call(tr.children,function(td,i){if(th[i]&&td.getAttribute("data-label")!==th[i])td.setAttribute("data-label",th[i])})})}
+  lab();var r=document.getElementById("rows");if(r&&window.MutationObserver)new MutationObserver(lab).observe(r,{childList:true});
 })();
 </script>
 </body>
