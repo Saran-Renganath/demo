@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FTC Client Success Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* VOICE work: a consulting brief to a founder, formal, exact, conclusion first
+   IDEA a strategy memo with numbered exhibits, the kind a consultancy hands a client
+   PICTURE Exhibit 1, a dot strip of review dates; Exhibit 2, a pattern table
+   COLOUR white, near-black ink, one sober blue, light grey for secondary marks
+   TYPE Source Serif 4 headings + Source Sans 3 text
+   LAYOUT one reading column of 860px; exhibits full column width; tables scroll on phones */
+:root{color-scheme:light;--ink:#16181b;--soft:#5b6168;--rule:#d9dcdf;--faint:#f4f5f6;--blue:#1f4e79;--grey:#b3b8bd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.doc{max-width:860px;margin:0 auto;padding:56px max(5vw,18px) 72px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,40px);line-height:1.12}
+h2{font-size:clamp(22px,2.6vw,26px);line-height:1.2;margin:48px 0 12px;padding-top:24px;border-top:1px solid var(--rule)}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 14px}
+a{color:var(--blue)}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;font-size:15px;color:var(--soft);margin:22px 0 0;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.meta dt{font-weight:600;color:var(--ink)}
+.meta dd{margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:14px}
+.toc a{text-decoration:none}
+.sum{background:var(--faint);border-left:3px solid var(--blue);padding:20px 24px;margin-top:26px}
+.sum h2{margin:0 0 10px;padding:0;border:0;font-size:21px}
+.sum ol{margin:0;padding-left:20px}
+.sum li{margin-bottom:10px}
+.sum li:last-child{margin-bottom:0}
+.ex{margin:22px 0 8px}
+.ex .cap{font-weight:600;font-size:15px;margin-bottom:2px}
+.ex .sub{font-size:14.5px;color:var(--soft);margin-bottom:10px}
+.note{font-size:13.5px;color:var(--soft);margin-top:8px}
+.fig{position:relative;height:250px;border-bottom:1px solid var(--rule)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Source Sans 3",sans-serif;fill:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;padding:8px 10px;border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.c,th.c{text-align:center}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:600;border-bottom:1.5px solid var(--ink)}
+.y{color:var(--blue);font-weight:600}
+.dash{color:var(--grey)}
+td small{display:block;color:var(--soft);font-size:13.5px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:15px}
+.trk{height:16px;background:var(--faint)}
+.fl{height:100%;background:var(--blue)}
+.fl.gone{background:repeating-linear-gradient(135deg,#c9cdd1 0 5px,#e6e8ea 5px 10px)}
+.bar b{text-align:right;font-weight:600;white-space:nowrap}
+.bar.dead span,.bar.dead b{color:var(--soft)}
+.qs{margin:0;padding-left:20px}
+.qs li{margin-bottom:10px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0 18px}
+.proof div{border-top:2px solid var(--blue);padding-top:10px}
+.proof b{display:block;font:600 24px/1.2 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.proof span{font-size:14.5px;color:var(--soft)}
+.src{font-size:14px;color:var(--soft)}
+.src li{margin-bottom:6px}
+.sign{margin-top:40px;padding-top:18px;border-top:2px solid var(--ink);font-size:15.5px;line-height:1.8}
+@media(max-width:640px){.doc{padding-top:32px}table{font-size:13.5px}th,td{padding:8px 6px}.proof{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr) 3.6em;font-size:14px}.meta{grid-template-columns:minmax(0,1fr)}.meta dd{margin-bottom:6px}}
+@media print{.toc{display:none}.doc{padding:0}h2{break-after:avoid}.ex,table,.sum{break-inside:avoid}a{color:var(--ink);text-decoration:none}}
+.dek{font:400 clamp(18px,2vw,21px)/1.4 "Source Serif 4",Georgia,serif;color:var(--soft);margin:10px 0 0;max-width:46ch}
+.tbtn{position:fixed;top:14px;right:14px;z-index:30;font:600 14.5px "Source Sans 3",sans-serif;min-height:40px;padding:8px 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.tbtn:focus-visible,.tc button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.spot{position:absolute;z-index:40;border:2px solid var(--blue);box-shadow:0 0 0 9999px rgba(22,24,27,.55);pointer-events:none;transition:all .45s ease}
+.tc{position:absolute;z-index:41;width:min(380px,calc(100vw - 24px));background:#fff;border-top:3px solid var(--blue);padding:16px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15.5px;transition:top .45s ease,left .45s ease}
+.tc .st{font-size:13px;color:var(--soft);margin-bottom:4px}
+.tc p{margin:0 0 12px}
+.tc .ctl{display:flex;gap:8px;align-items:center}
+.tc button{font:600 14px "Source Sans 3",sans-serif;min-height:38px;min-width:38px;padding:6px 12px;border:1px solid var(--rule);background:#fff;cursor:pointer}
+.tc button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.tc .x{margin-left:auto}
+.tc .pg{height:3px;background:var(--faint);margin-top:12px}
+.tc .pg i{display:block;height:100%;background:var(--blue);width:0}
+.dim{position:fixed;inset:0;z-index:39}
+@media print{.tbtn,.spot,.tc,.dim{display:none!important}}
+@media(prefers-reduced-motion:reduce){.spot,.tc{transition:none}}
+</style>
+</head>
+<body>
+<button type="button" class="tbtn" id="tbtn">Take the tour</button>
+<article class="doc">
+
+<h1 id="t-title">Results pay for retirement</h1>
+<p class="dek">A client success brief for The Free Thinkers Club: what 26 reviews and 8 case studies show, and a 90-day plan</p>
+
+<dl class="meta">
+<dt>For</dt><dd>Sol Hyde, Founder, The Free Thinkers Club</dd>
+<dt>From</dt><dd>Saran Renganath, applicant for Client Success Manager</dd>
+<dt>Date</dt><dd>30 November 2026</dd>
+<dt>Basis</dt><dd>Public material only: Trustpilot reviews, the 8 case-study videos on freethinkersclub.net, Sol's public LinkedIn and Instagram posts. No client was contacted.</dd>
+</dl>
+
+<nav class="toc" aria-label="Contents"><a href="#reviews">Reviews</a><a href="#patterns">Client patterns</a><a href="#channels">Channels</a><a href="#plan">90-day plan</a><a href="#signals">Early-warning signals</a><a href="#about">About me</a><a href="#sources">Sources</a></nav>
+
+<section class="sum" id="t-sum" aria-labelledby="s0">
+<h2 id="s0">Summary</h2>
+<ol>
+<li><b>Proof is captured late and in bursts.</b> 13 of 26 visible reviews were posted on four days, and 8 describe experiences 3 to 12 months earlier. That is roughly one review for every 11 clients.</li>
+<li><b>The client experience still runs through Sol.</b> 21 of 26 reviews name Sol personally; 5 mention the team.</li>
+<li><b>Winning clients share a path.</b> In the case studies, 7 of 8 credit their peers, 7 of 8 name a first hire as a turning point, and 5 of 8 were pulled back to one priority. Renewals followed a change of stage rather than a date.</li>
+<li><b>Clients are now the most durable channel.</b> With the original Instagram account gone, referrals, reviews and renewals are demand no platform controls.</li>
+</ol>
+<p style="margin:14px 0 0"><b>Recommendation:</b> run referrals, reviews and renewals as a client success system, with a live status for every client, so that within 90 days Sol no longer needs to step into day-to-day client issues.</p>
+</section>
+
+<h2 id="reviews">1. Reviews are posted in bursts, often months after the win</h2>
+<p>The Trustpilot profile lists 27 reviews, 26 of them visible. Each review shows the date it was posted and the date of the experience. Plotting both shows two things. Most reviews arrive in short bursts, and a third were written well after the moment they describe. Trustpilot also notes that the profile has no recent history of inviting reviews.</p>
+<div class="ex" id="t-ex1">
+<div class="cap">Exhibit 1. Trustpilot reviews by posting date, April to August 2026</div>
+<div class="sub">Each dot is one review. Dots stack when reviews share a posting date.</div>
+<div class="fig"><svg id="strip" role="img" aria-label="Dot strip of review posting dates"></svg></div>
+<div class="key"><span><i style="background:var(--grey)"></i>Posted within 3 months of the experience (18)</span><span><i style="background:var(--blue)"></i>Posted 3 to 12 months after the experience (8)</span></div>
+<p class="note">Source: Trustpilot, freethinkersclub.net, read 30 November 2026.</p>
+</div>
+<p><b>Implication.</b> The wins exist, but they are not being captured when they happen. The three reviews after the 26 March mastermind arrived within three weeks, which suggests asking at the moment works. The London event on 28 November is the next such moment.</p>
+
+<h2 id="patterns">2. Winning clients follow a recognisable path</h2>
+<p>I watched all 8 case-study videos on the FTC site, about 2.5 hours in total, and coded each story for the moments clients themselves describe as turning points.</p>
+<div class="ex" id="t-ex2">
+<div class="cap">Exhibit 2. Turning points named in each case-study video</div>
+<div class="scroll">
+<table>
+<thead><tr><th>Client</th><th class="c">Credits peers or community</th><th class="c">First hire</th><th class="c">Event or trip</th><th class="c">Refocused on one priority</th><th class="c">Renewed or moved up</th></tr></thead>
+<tbody id="pt"></tbody>
+</table>
+</div>
+<p class="note">Source: case-study videos on freethinkersclub.net, read from YouTube auto-captions. Coding is my own reading of each interview.</p>
+</div>
+
+<div class="scroll" id="t-pat">
+<table>
+<thead><tr><th style="width:24%">Pattern</th><th style="width:40%">What clients said</th><th>What client success does about it</th></tr></thead>
+<tbody>
+<tr><td><b>Peers matter as much as coaching</b></td><td>15 of 26 reviews mention the community, network or events. Morgan's record month followed the retreat. Lawrence renewed within about two months and named the community first.</td><td>Make a client's first live peer moment a dated milestone: introductions in week one, an event seat booked by day 90. Track group-call attendance.</td></tr>
+<tr><td><b>The first hire is the inflection point</b></td><td>Setters, admins, editors, a head of sales. Asli calls her setter "my best hire".</td><td>Put the first hire on every roadmap with a target month. When it lands, treat it as a stage change.</td></tr>
+<tr><td><b>The gap is execution, not information</b></td><td>Clients were pulled back from branding, low-ticket funnels and new business models. Morgan: "I still didn't do it."</td><td>Track weekly inputs (posts, DMs, calls booked). A client exploring a new model in month two is flagged early.</td></tr>
+<tr><td><b>Results lag effort by about two months</b></td><td>Asli's first months ran $4k, $8k, $16k, $20k and $30k before a $95k month.</td><td>Schedule a check-in in weeks 5 to 10 that shows the client their own input trend before doubt sets in.</td></tr>
+<tr><td><b>Renewals follow a change of stage</b></td><td>Josh moved into Elite when he started building a team. Lawrence renewed for the community and the weekly accountability call.</td><td>Open renewal and Elite conversations at the stage change, not at the end of the term.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="channels">3. Clients are the channel no platform controls</h2>
+<p>In his 4 October LinkedIn post, Sol wrote that Instagram, the biggest sales channel, was shut down this summer. FTC still collected $97k in cash that month, with demand arriving from YouTube, the email list, LinkedIn and clients referring other clients.</p>
+<div class="ex" id="t-ex3">
+<div class="cap">Exhibit 3. Public audience by channel, 30 November 2026</div>
+<div class="bars" id="bars"></div>
+<p class="note">Sources: Instagram @solhyde.business (bio and 22 November post), Sol Hyde on LinkedIn, YouTube @solhyde. The client count of 300+ comes from the job post and is shown separately because it measures a different thing.</p>
+</div>
+<p><b>Implication.</b> Reach is being rebuilt through content. The 300+ existing clients are the one audience already in place, and right now referrals, reviews and renewals from them depend on goodwill rather than a system.</p>
+
+<h2 id="plan">4. Proposed 90-day plan</h2>
+<div class="scroll" id="t-plan">
+<table>
+<thead><tr><th class="n" style="text-align:left">When</th><th>Milestone</th><th>Actions</th><th>Done when</th></tr></thead>
+<tbody>
+<tr><td class="n" style="text-align:left">Week 1</td><td>London follow-up</td><td>Contact every client who attended. Capture short video stories from those with wins while it is fresh.</td><td>All attending clients contacted within 7 days</td></tr>
+<tr><td class="n" style="text-align:left">Days 1 to 14</td><td>Every client on the status page</td><td>Red, yellow or green status, milestone and next action per client, from Fathom notes and a short call. Take over onboarding calls.</td><td>Any client's position is known without asking Sol</td></tr>
+<tr><td class="n" style="text-align:left">Days 15 to 30</td><td>Baselines</td><td>First NPS pulse. The same review request to every client at day 30, day 90 and renewal, in line with Trustpilot's guidance against selective asking.</td><td>Baselines shared and targets agreed with Sol</td></tr>
+<tr><td class="n" style="text-align:left">Days 31 to 60</td><td>Referrals and references</td><td>Ask for one introduction at each stage change. Build a consented list of clients willing to speak with prospects, for the sales team.</td><td>Referral source recorded for every new client</td></tr>
+<tr><td class="n" style="text-align:left">Days 61 to 90</td><td>Renewals by stage, SolBot</td><td>Stage-triggered renewal and Elite conversations. Begin a SolBot backlog from the questions clients ask most on 1:1 calls.</td><td>Sol is out of day-to-day client issues</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="signals">5. Early-warning signals I would track</h2>
+<p>Each signal comes from the patterns above. Two or more flags move a client to yellow; four or more to red.</p>
+<div class="scroll" id="t-sig">
+<table>
+<thead><tr><th>Signal</th><th>Why it matters</th><th>Response</th></tr></thead>
+<tbody>
+<tr><td>No inputs logged this week</td><td>Effort precedes results by about two months</td><td>15-minute inputs review against the roadmap</td></tr>
+<tr><td>Exploring a new model or tactic</td><td>The most common stall in the case studies</td><td>Call back to the one priority that is working</td></tr>
+<tr><td>Missed group calls for two weeks</td><td>Peers are a main driver of results and renewals</td><td>Personal invitation, with an introduction to a peer at the same stage</td></tr>
+<tr><td>Weeks 5 to 10 with no win yet</td><td>The point where doubt usually sets in</td><td>Check-in showing the client's own input trend</td></tr>
+<tr><td>Week 8 or later with no hiring plan</td><td>The first hire precedes most breakthroughs</td><td>Start the first-hire plan: role, budget, month</td></tr>
+<tr><td>First hire made and a recent win</td><td>A change of stage</td><td>Open the extension or Elite conversation; request a review</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>6. Questions for our first conversation</h2>
+<ol class="qs" id="t-qs">
+<li>Which three clients would you least want to lose, and do they know they are on track?</li>
+<li>How many of the last 30 new clients came from a referral?</li>
+<li>Which renewals this quarter are you personally carrying?</li>
+<li>During the Europe tour, who holds the client book while you are on stage?</li>
+</ol>
+
+<h2 id="about">7. About me</h2>
+<p>I have spent 8+ years in B2B SaaS customer success, in hospitality technology and proptech. The work matches this role: know where every client stands, push on what is in the way, and let renewals follow results. I have also run my own small property management business, so I know the client's side of the table.</p>
+<div class="proof" id="t-proof">
+<div><b>37 to 52</b><span>NPS in two quarters, Monk Tech Labs</span></div>
+<div><b>$20K to $380K</b><span>ARR with one hotel group, 9 properties live in under two months, Glowing.io</span></div>
+<div><b>Team of 5</b><span>CSMs led after building CS as the first hire, Monk Tech Labs</span></div>
+</div>
+<p>I do not have years inside a coaching business. What I would bring is the system around the coaching, so clients win, stay and refer. I work UK hours from India.</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="src">
+<li>Trustpilot, Free Thinkers Club - Sol Hyde: <a href="https://www.trustpilot.com/review/freethinkersclub.net">trustpilot.com/review/freethinkersclub.net</a></li>
+<li>Case-study videos linked on <a href="https://freethinkersclub.net">freethinkersclub.net</a>: <span id="vids"></span></li>
+<li>Sol Hyde, LinkedIn post, 4 October 2026: <a href="https://www.linkedin.com/posts/sol-hyde_this-summer-instagram-shut-down-our-account-activity-7512474130928222208-RCM7">linkedin.com</a></li>
+<li>Instagram <a href="https://www.instagram.com/solhyde.business/">@solhyde.business</a>; YouTube <a href="https://www.youtube.com/user/solhyde">@solhyde</a></li>
+<li>FTC Client Success Manager job post (Notion)</li>
+</ul>
+
+<div class="sign">Saran Renganath<br>customersuccess@saranrenganath.com<br><a href="https://saranrenganath.com">saranrenganath.com</a></div>
+</article>
+
+<script>
+{
+const V='https://www.youtube.com/watch?v=';
+const P=[
+ ['Jaymin','Oxbridge admissions coach','_yGceju3SMg',[1,1,1,1,0]],
+ ['Asli','Transformation coach','bfdmomhSUQw',[1,1,1,1,0]],
+ ['Josh Jones','Property coach','-2p-3EY-iuM',[1,1,1,0,1]],
+ ['Morgan','Copywriter turned coach','aWX666_LmU8',[1,0,1,1,1]],
+ ['Adam and Niamh','VA coaching','O4UmKSDV-wE',[0,1,0,1,0]],
+ ['Lawrence','Financial planner','uPJny8Zy9BY',[1,1,1,0,1]],
+ ['Dean','Airbnb management coach','MILhiDMNdqg',[1,1,0,1,0]],
+ ['Daniel Dargan','Fitness coach','BP4itzp2VMA',[1,1,1,0,0]]
+];
+const tot=[0,1,2,3,4].map(i=>P.reduce((s,p)=>s+p[3][i],0));
+document.getElementById('pt').innerHTML=P.map(p=>'<tr><td><a href="'+V+p[2]+'">'+p[0]+'</a><small>'+p[1]+'</small></td>'+p[3].map(v=>'<td class="c">'+(v?'<span class="y" aria-label="yes">&#10003;</span>':'<span class="dash" aria-label="no">&ndash;</span>')+'</td>').join('')+'</tr>').join('')+'<tr class="tot"><td>Total, of 8</td>'+tot.map(t=>'<td class="c">'+t+'</td>').join('')+'</tr>';
+document.getElementById('vids').innerHTML=P.map(p=>'<a href="'+V+p[2]+'">'+p[0]+'</a>').join(', ');
+
+const C=[['Instagram (deleted)',20000,'~20k',1],['YouTube',11100,'11.1k',0],['LinkedIn',7812,'7.8k',0],['Instagram (new)',249,'249',0]];
+document.getElementById('bars').innerHTML=C.map(c=>'<div class="bar'+(c[3]?' dead':'')+'"><span>'+c[0]+'</span><div class="trk"><div class="fl'+(c[3]?' gone':'')+'" style="width:'+Math.max(1.5,c[1]/20000*100)+'%"></div></div><b>'+c[2]+'</b></div>').join('');
+
+const R=[['2026-08-23','2026-06-04'],['2026-08-04','2026-08-04'],['2026-07-21','2025-10-22'],['2026-07-21','2026-07-01'],['2026-06-11','2026-06-11'],['2026-06-11','2026-06-11'],['2026-05-20','2026-05-20'],['2026-05-18','2025-07-13'],['2026-05-16','2026-05-16'],['2026-05-15','2025-08-14'],['2026-05-14','2026-05-14'],['2026-05-14','2026-02-12'],['2026-05-14','2026-05-14'],['2026-05-14','2025-09-30'],['2026-05-14','2025-05-14'],['2026-05-14','2026-05-14'],['2026-05-11','2026-05-11'],['2026-05-10','2026-05-10'],['2026-04-27','2025-07-30'],['2026-04-23','2025-08-02'],['2026-04-23','2026-04-23'],['2026-04-23','2026-04-23'],['2026-04-23','2026-04-23'],['2026-04-13','2026-03-26'],['2026-04-13','2026-03-26'],['2026-04-12','2026-03-26']];
+const D=s=>new Date(s+'T00:00:00Z').getTime(),DAY=864e5;
+const pts=R.map(r=>({t:D(r[0]),late:(D(r[0])-D(r[1]))/DAY>=88})).sort((a,b)=>a.t-b.t||a.late-b.late);
+const s=document.getElementById('strip'),t0=D('2026-04-01'),t1=D('2026-09-01');
+const M=['Apr','May','Jun','Jul','Aug','Sep'];
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,L=6,Rm=6,B=26,r=W<520?5:6.5,gap=r*2+3;
+ const x=t=>L+(t-t0)/(t1-t0)*(W-L-Rm);
+ const seen={};let g='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#16181b"/>';
+ M.forEach((m,i)=>{const tx=x(D('2026-0'+(4+i)+'-01'));g+='<line x1="'+tx+'" x2="'+tx+'" y1="'+(H-B)+'" y2="'+(H-B+5)+'" stroke="#16181b"/><text x="'+tx+'" y="'+(H-6)+'" text-anchor="'+(i==0?'start':i==5?'end':'middle')+'">'+m+'</text>';});
+ pts.forEach(p=>{seen[p.t]=(seen[p.t]||0)+1;g+='<circle cx="'+x(p.t)+'" cy="'+(H-B-r-3-(seen[p.t]-1)*gap)+'" r="'+r+'" fill="'+(p.late?'#1f4e79':'#b3b8bd')+'"/>';});
+ const mx=x(D('2026-05-14')),top=H-B-r-3-5*gap,ax=mx+26;
+ g+='<line x1="'+(mx+r+1)+'" y1="'+(top-1)+'" x2="'+(ax-3)+'" y2="'+(top-18)+'" stroke="#5b6168"/><text x="'+ax+'" y="'+(top-20)+'" style="fill:#16181b">14 May: 6 reviews posted</text>';
+ const ax2=x(D('2026-04-23'));
+ g+='<text x="'+(ax2)+'" y="'+(H-B-r-3-3*gap-r-14)+'" text-anchor="middle" style="fill:#16181b">23 Apr: 4</text>';
+ s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+
+<script>
+{
+const S=[
+ ['t-title','Hi Sol. This is a short brief on client success at FTC, built only from public material. The tour takes about a minute.'],
+ ['t-sum','The short version: four findings and one recommendation, so you can stop here if time is short.'],
+ ['t-ex1','Half of your 26 reviews were posted on four days. The blue dots were written 3 to 12 months after the experience. The wins are there; they are captured late.'],
+ ['t-ex2','Your 8 case studies, coded for the turning points clients describe. Peers and a first hire each show up in 7 of 8.'],
+ ['t-pat','Each pattern, what clients said in their own words, and what client success would do about it.'],
+ ['t-ex3','With the original Instagram account gone, your 300+ clients are the one channel no platform controls.'],
+ ['t-plan','The first 90 days, starting with a follow-up to everyone from the London event in week one.'],
+ ['t-sig','The signals I would watch, so a stalling client is caught before they feel it.'],
+ ['t-qs','What I would ask you on our first conversation. Your answers would reshape the plan.'],
+ ['t-proof','Who I am and the numbers behind it. Thanks for taking the tour, Sol.']
+];
+let i=0,playing=false,timer=null,t0=0,dur=0,raf=0,spot,card,dim;
+const ms=t=>Math.min(12000,Math.max(6500,t.length*55));
+const pos=()=>{
+ const el=document.getElementById(S[i][0]);if(!el||!spot)return;
+ const r=el.getBoundingClientRect(),sx=scrollX,sy=scrollY,pad=8;
+ spot.style.left=(r.left+sx-pad)+'px';spot.style.top=(r.top+sy-pad)+'px';spot.style.width=(r.width+pad*2)+'px';spot.style.height=(r.height+pad*2)+'px';
+ const cw=card.offsetWidth,ch=card.offsetHeight,vw=document.documentElement.clientWidth;
+ let left=Math.min(Math.max(12,r.left+sx),sx+vw-cw-12);
+ let top=r.bottom+sy+16;
+ if(r.bottom+ch+28>innerHeight&&r.top-ch-28>0)top=r.top+sy-ch-16;
+ if(top+ch>sy+innerHeight-8)top=sy+innerHeight-ch-12;
+ card.style.left=left+'px';card.style.top=top+'px';
+};
+const tick=()=>{if(!playing)return;const p=Math.min(1,(performance.now()-t0)/dur);card.querySelector('.pg i').style.width=(p*100)+'%';if(p>=1){next();return;}raf=requestAnimationFrame(tick);};
+const show=n=>{
+ i=n;const el=document.getElementById(S[i][0]);
+ const r=el.getBoundingClientRect(),want=Math.max(0,r.top+scrollY-Math.max(70,(innerHeight-Math.min(r.height,innerHeight*.6))/2-80));
+ scrollTo({top:want,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ card.querySelector('.st').textContent='Step '+(i+1)+' of '+S.length;
+ card.querySelector('p').textContent=S[i][1];
+ card.querySelector('.nx').textContent=i==S.length-1?'Finish':'Next';
+ card.querySelector('.pv').disabled=i==0;
+ setTimeout(pos,50);setTimeout(pos,500);
+ cancelAnimationFrame(raf);dur=ms(S[i][1]);t0=performance.now();card.querySelector('.pg i').style.width='0';
+ if(playing)raf=requestAnimationFrame(tick);
+};
+const setPlay=v=>{playing=v;card.querySelector('.pl').textContent=v?'Pause':'Play';card.querySelector('.pl').setAttribute('aria-label',v?'Pause tour':'Play tour');if(v){t0=performance.now()-(parseFloat(card.querySelector('.pg i').style.width)||0)/100*dur;raf=requestAnimationFrame(tick);}else cancelAnimationFrame(raf);};
+const next=()=>{if(i<S.length-1)show(i+1);else end();};
+const end=()=>{playing=false;cancelAnimationFrame(raf);[spot,card,dim].forEach(e=>e&&e.remove());spot=card=dim=null;removeEventListener('keydown',key);removeEventListener('resize',pos);};
+const key=e=>{if(!card)return;if(e.key=='ArrowRight'){e.preventDefault();next();}else if(e.key=='ArrowLeft'){e.preventDefault();if(i>0)show(i-1);}else if(e.key==' '){e.preventDefault();setPlay(!playing);}else if(e.key=='Escape')end();};
+const start=()=>{
+ if(card)end();
+ dim=document.createElement('div');dim.className='dim';dim.addEventListener('click',()=>setPlay(false));
+ spot=document.createElement('div');spot.className='spot';
+ card=document.createElement('div');card.className='tc';card.setAttribute('role','dialog');card.setAttribute('aria-label','Guided tour');
+ card.innerHTML='<div class="st"></div><p></p><div class="ctl"><button type="button" class="pv" aria-label="Previous step">Back</button><button type="button" class="pl pri">Pause</button><button type="button" class="nx">Next</button><button type="button" class="x" aria-label="Close tour">Close</button></div><div class="pg"><i></i></div>';
+ document.body.append(dim,spot,card);
+ card.querySelector('.pv').onclick=()=>{if(i>0)show(i-1);};
+ card.querySelector('.nx').onclick=next;
+ card.querySelector('.pl').onclick=()=>setPlay(!playing);
+ card.querySelector('.x').onclick=end;
+ addEventListener('keydown',key);addEventListener('resize',pos);
+ playing=true;show(0);
+};
+addEventListener('scroll',()=>{if(card)pos();},{passive:true});
+document.getElementById('tbtn').onclick=start;
+const q=new URLSearchParams(location.search).get('tour');
+let seen=false;try{seen=sessionStorage.getItem('ftc_tour_seen')=='1';sessionStorage.setItem('ftc_tour_seen','1');}catch(e){}
+if(q==='1'||(q!=='0'&&!seen))setTimeout(start,1000);
+}
+</script>
+</body>
+</html>
