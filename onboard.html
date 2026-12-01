@@ -138,9 +138,9 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 0}
 .task.st-doing{border-left-color:var(--doing)}
 .task.st-blocked{border-left-color:var(--bad);background:#FFFBFB}
 .task.is-late{border-color:#F2B8C0;border-left-color:var(--bad)}
-.task .x{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:6px;border:0;background:transparent;color:var(--faint);display:grid;place-items:center;padding:0}
-.task .x:hover{background:var(--ok-bg);color:var(--ok)}
-.task .x svg{width:12px;height:12px}
+.task .x{position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;border:1.5px solid #CFC9E2;background:#fff;color:#B5AFC8;display:grid;place-items:center;padding:0;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.task .x:hover{background:var(--ok);border-color:var(--ok);color:#fff;transform:scale(1.1)}
+.task .x svg{width:11px;height:11px}
 .task.closing{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:-8px;border-width:0}
 .task.pulse{animation:pulse .5s ease}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(75,43,214,.35)}100%{box-shadow:0 0 0 10px rgba(75,43,214,0)}}
@@ -219,7 +219,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 0}
       <ol>
         <li>Pick a customer on the left.</li>
         <li>Click a task card to move it between To do, In progress and Blocked.</li>
-        <li>Close a card with its <b>×</b> when the work is done.</li>
+        <li>Tick a card with its <b>✓</b> when the work is done.</li>
         <li>Change the week or the hours and watch go-live, the checks and the note follow.</li>
       </ol>
     </div>
@@ -252,7 +252,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 0}
 
       <section class="panel" id="boardPanel">
         <div class="board-head">
-          <div><h3>Onboarding plan, week by week</h3><div class="muted small">Click a card to change its status. Close it with × when it is done.</div></div>
+          <div><h3>Onboarding plan, week by week</h3><div class="muted small">Click a card to change its status. Tick ✓ when it is done.</div></div>
           <div class="legend"><span><i style="background:#C9C4D8"></i>To do</span><span><i style="background:var(--doing)"></i>In progress</span><span><i style="background:var(--bad)"></i>Blocked or late</span><span><i style="background:var(--ok)"></i>Done</span></div>
         </div>
         <div class="board-wrap"><div class="board-scroll"><div class="board" id="board"></div></div></div>
@@ -473,7 +473,7 @@ function taskCard(c,t){
   var m=el("div","m");m.appendChild(el("span","chip st-"+st,ST_LABEL[st]));m.appendChild(el("span","chip",t.o));
   if(late)m.appendChild(el("span","chip late",(c.week-t.w)+"w late"));
   b.appendChild(m);
-  var x=el("button","x");x.type="button";x.innerHTML=ICON.x;x.title="Close: mark as done";x.setAttribute("aria-label","Mark "+t.t+" as done");
+  var x=el("button","x");x.type="button";x.innerHTML=ICON.check;x.title="Mark as done";x.setAttribute("aria-label","Mark "+t.t+" as done");
   x.addEventListener("click",function(e){e.stopPropagation();closeTask(c,t,b)});
   b.appendChild(x);
   function cycle(){var nx={todo:"doing",doing:"blocked",blocked:"todo"}[c.s[t.id]]||"todo";change(function(){c.s[t.id]=nx},'"'+short(t.t)+'" is now <b>'+ST_LABEL[nx]+'</b>.',t.id)}
@@ -570,7 +570,7 @@ var STEPS=[
   {sel:"#stats",ch:"02 · Why it is slipping",h:function(){var c=hero();return slip(c)?"Go-live has moved to week "+goLive(c):"Where it stands"},
    b:function(){var c=hero(),o=overdue(c);return (o.length?o.length+" task"+(o.length>1?"s are":" is")+" late, starting with "+lc(o.sort(function(a,b){return a.w-b.w})[0].t)+". ":"")+burn(c)+"% of the hours are gone with "+progress(c)+"% of the plan done. That gap is the scope conversation to have now, not in week six."}},
   {sel:"#boardPanel",ch:"03 · The plan",h:function(){return "Click a card. Watch it move."},
-   b:function(){return "Each week holds its tasks. Click a card to set it To do, In progress or Blocked. Close it with × when it is done and it folds away. Go-live, the checks and the note follow every click."}},
+   b:function(){return "Each week holds its tasks. Click a card to set it To do, In progress or Blocked. Tick it ✓ when it is done and it folds away. Go-live, the checks and the note follow every click."}},
   {sel:"#checksPanel",ch:"04 · The go-live call",h:function(){return "Go live, or hold?"},
    b:function(){return $("verdict").textContent.trim()+" Six checks, each tied to real tasks and the budget, so the call is never a gut feeling."}},
   {sel:"#notePanel",ch:"05 · The update",h:function(){return "The status note writes itself"},
