@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>London event kit · The Free Thinkers Club</title>
+<meta name="description" content="Turn the 13 December London event into reviews, referrals and renewals." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" />
+<style>
+/* VOICE: a calm operator's kit, warm and practical
+   IDEA: an event-day kit bag, laid out in the order the week happens
+   PICTURE: the real closing slide with its QR code, ready to project
+   COLOUR and TYPE: Client Pulse ink, paper and oxblood around FTC's own teal-black and blue slide; Geist
+   LAYOUT: slide first, then the message kit with live fill-in, then the story card and calendar */
+:root{--ink:#1e1e24;--paper:#fff8f0;--surface:#fffdf9;--sunken:#f8efe3;--line:#ece2d4;--line2:#ddd0bd;--muted:#6b6670;--faint:#99929b;--ox:#92140c;--ftc:#07191b;--blue:#4285f4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 64px}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.badge i{width:28px;height:28px;border-radius:7px;background:var(--ftc);color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.pill{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--sunken);color:var(--muted)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance;font-weight:600}
+.lede{color:var(--muted);font-size:17px;max-width:62ch;margin:0 0 28px}
+h2{font-size:22px;letter-spacing:-.015em;margin:0 0 6px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 18px;max-width:64ch}
+section{margin-top:44px}
+.slide-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.slide{border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(30,30,36,.06),0 18px 40px -16px rgba(30,30,36,.35);background:var(--ftc)}
+.slide canvas{display:block;width:100%;height:auto}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.panel p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.panel ol{margin:0 0 14px;padding-left:20px;font-size:14.5px;color:var(--ink)}
+.panel li{margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 15px;border-radius:9px;border:1px solid var(--line2);background:var(--surface);font:inherit;font-weight:500;font-size:14.5px;cursor:pointer;color:var(--ink);text-decoration:none}
+.btn:hover{background:var(--sunken)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary:hover{background:#3a3a43}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13.5px}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.fill label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--muted)}
+.fill input{font:inherit;font-size:16px;height:44px;border:1px solid var(--line2);border-radius:9px;padding:0 12px;background:#fff;color:var(--ink)}
+.msgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.msg header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.when{font-size:12.5px;font-weight:600;color:#fff;background:var(--ink);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.when.day{background:var(--ox)}
+.msg header b{font-size:14.5px;font-weight:600}
+.msg .text{padding:12px 14px;white-space:pre-wrap;font-size:14.5px;line-height:1.6;color:#3a3a43;flex:1}
+.msg .text a{overflow-wrap:anywhere;word-break:break-all}
+.msg .text mark{background:#f6e4df;color:var(--ox);border-radius:4px;padding:0 3px}
+.msg footer{padding:0 14px 14px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.q{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:600;font-size:13px}
+.q p{margin:3px 0 0;color:var(--ink);font-size:15px}
+.cal li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.cal li:first-child{border-top:0}
+.cal ul{list-style:none;margin:0 0 14px;padding:0}
+.cal time{flex:none;width:88px;font-weight:600;font-variant-numeric:tabular-nums}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:13.5px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.manual{position:fixed;inset:0;background:rgba(30,30,36,.4);display:none;place-items:center;padding:16px;z-index:9}
+.manual.on{display:grid}
+.manual div{background:var(--surface);border-radius:14px;padding:18px;width:min(520px,100%)}
+.manual textarea{width:100%;min-height:160px;font:inherit;font-size:15px;border:1px solid var(--line2);border-radius:9px;padding:10px}
+@media (max-width:820px){.slide-row,.story{grid-template-columns:1fr}.msgs{grid-template-columns:1fr}}
+@media (max-width:600px){.fill{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.btn,.fill,.toast{display:none}body{background:#fff}.msg,.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="badge"><i>FTC</i> The Free Thinkers Club</span>
+    <span class="pill">London event kit · Sunday 13 December</span>
+  </header>
+  <h1>Turn one day in London into reviews, referrals and renewals</h1>
+  <p class="lede">Everything for the week around the event, ready to use: a closing slide that collects reviews, messages that fill themselves in, a filming card and a follow-up calendar.</p>
+
+  <section style="margin-top:8px">
+    <div class="slide-row">
+      <div class="slide"><canvas id="slide" width="1920" height="1080" aria-label="Closing slide with a QR code to leave a Trustpilot review"></canvas></div>
+      <div class="panel">
+        <h3>The closing slide</h3>
+        <p>Put it on screen in the last ten minutes, when the room feels best. The QR code opens FTC's Trustpilot review page on any phone.</p>
+        <ol>
+          <li>Say: "If today helped, take two minutes now."</li>
+          <li>Leave it up while people pack up and chat.</li>
+          <li>Print it on table cards for the lunch break too.</li>
+        </ol>
+        <button class="btn primary" id="dl">Download slide (PNG)</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Messages for every attendee</h2>
+    <p class="sub">Type a name and their goal, and every message below fills in. Copy, paste into WhatsApp or Instagram, done.</p>
+    <div class="fill">
+      <label>Attendee's first name<input id="f-name" placeholder="Hannah" autocomplete="off" /></label>
+      <label>Their 90-day goal<input id="f-goal" placeholder="Hire a first full-time team member" autocomplete="off" /></label>
+      <label>A moment from the day (optional)<input id="f-moment" placeholder="your hot seat on pricing" autocomplete="off" /></label>
+    </div>
+    <div class="msgs" id="msgs"></div>
+  </section>
+
+  <section>
+    <h2>On the day: 60-second member stories</h2>
+    <p class="sub">Pick three members with a fresh result. Film on a phone, upright, near a window, after asking their permission.</p>
+    <div class="story">
+      <div class="panel">
+        <h3>Ask these three questions</h3>
+        <div class="q"><span>1</span><p>Where was the business before you joined FTC?</p></div>
+        <div class="q"><span>2</span><p>What changed, and which number moved?</p></div>
+        <div class="q"><span>3</span><p>What would you tell someone who is thinking about joining?</p></div>
+      </div>
+      <div class="panel">
+        <h3>Who to pick</h3>
+        <p>Someone with a recent number they're proud of, someone who joined in the last six months, and someone who has been around for a year or more. Three stories, three stages of the journey.</p>
+        <h3 style="margin-top:14px">Where it goes</h3>
+        <p style="margin:0">Each clip works as a reel, a sales-call example and a welcome video for new members.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The follow-up week, in your calendar</h2>
+    <p class="sub">One click adds each step on its day, with the message attached.</p>
+    <div class="panel cal">
+      <ul id="cal"></ul>
+      <button class="btn primary" id="ics">Add all to my calendar (.ics)</button>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Put together by Saran Renganath for FTC. The same run sheet is in <a href="../ftc-pulse/#/events">Client Pulse</a>.</span>
+    <span>Nothing is saved or sent anywhere.</span>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="manual" id="manual"><div><b>Copy this message</b><p style="color:#6b6670;font-size:14px">This browser blocked automatic copying. The text is selected: press Ctrl+C, or long-press and choose Copy.</p><textarea id="manual-t" readonly></textarea><p><button class="btn" id="manual-x">Done</button></p></div></div>
+<script>
+{
+const LINK = "https://www.trustpilot.com/evaluate/freethinkersclub.net";
+const QR_N = 33, QR = "M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM13 0h1v1h-1zM16 0h2v1h-2zM19 0h2v1h-2zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h4v1h-4zM18 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h2v1h-2zM15 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h4v1h-4zM14 3h4v1h-4zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM19 4h2v1h-2zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h2v1h-2zM13 5h1v1h-1zM18 5h2v1h-2zM21 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h5v1h-5zM17 7h1v1h-1zM19 7h2v1h-2zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM10 8h3v1h-3zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h2v1h-2zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h2v1h-2zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h2v1h-2zM16 9h8v1h-8zM26 9h2v1h-2zM29 9h4v1h-4zM1 10h6v1h-6zM8 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h2v1h-2zM25 10h5v1h-5zM31 10h2v1h-2zM1 11h3v1h-3zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h2v1h-2zM19 11h2v1h-2zM23 11h2v1h-2zM27 11h1v1h-1zM29 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM6 12h2v1h-2zM9 12h2v1h-2zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h4v1h-4zM27 12h3v1h-3zM0 13h1v1h-1zM4 13h1v1h-1zM7 13h2v1h-2zM10 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM31 13h1v1h-1zM2 14h2v1h-2zM5 14h2v1h-2zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h8v1h-8zM24 14h1v1h-1zM26 14h1v1h-1zM0 15h2v1h-2zM3 15h3v1h-3zM8 15h6v1h-6zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h3v1h-3zM24 15h4v1h-4zM29 15h2v1h-2zM5 16h2v1h-2zM8 16h2v1h-2zM13 16h3v1h-3zM18 16h1v1h-1zM20 16h3v1h-3zM25 16h2v1h-2zM28 16h3v1h-3zM2 17h2v1h-2zM5 17h1v1h-1zM8 17h1v1h-1zM10 17h2v1h-2zM15 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM28 17h2v1h-2zM31 17h2v1h-2zM3 18h1v1h-1zM5 18h2v1h-2zM9 18h2v1h-2zM12 18h1v1h-1zM15 18h2v1h-2zM20 18h1v1h-1zM25 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM0 19h1v1h-1zM3 19h3v1h-3zM7 19h4v1h-4zM14 19h5v1h-5zM20 19h1v1h-1zM24 19h3v1h-3zM28 19h1v1h-1zM31 19h2v1h-2zM0 20h1v1h-1zM5 20h5v1h-5zM13 20h3v1h-3zM17 20h2v1h-2zM20 20h2v1h-2zM27 20h1v1h-1zM29 20h2v1h-2zM0 21h3v1h-3zM11 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM19 21h5v1h-5zM25 21h2v1h-2zM29 21h2v1h-2zM32 21h1v1h-1zM2 22h2v1h-2zM6 22h3v1h-3zM10 22h1v1h-1zM16 22h1v1h-1zM20 22h2v1h-2zM23 22h1v1h-1zM25 22h2v1h-2zM28 22h1v1h-1zM31 22h2v1h-2zM1 23h2v1h-2zM4 23h1v1h-1zM12 23h3v1h-3zM16 23h1v1h-1zM18 23h3v1h-3zM26 23h3v1h-3zM31 23h1v1h-1zM0 24h1v1h-1zM3 24h1v1h-1zM5 24h2v1h-2zM11 24h1v1h-1zM14 24h2v1h-2zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h7v1h-7zM32 24h1v1h-1zM8 25h2v1h-2zM11 25h5v1h-5zM17 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h2v1h-2zM31 25h1v1h-1zM0 26h7v1h-7zM8 26h3v1h-3zM18 26h2v1h-2zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM15 27h2v1h-2zM18 27h1v1h-1zM21 27h4v1h-4zM28 27h3v1h-3zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM9 28h1v1h-1zM11 28h2v1h-2zM15 28h1v1h-1zM17 28h1v1h-1zM20 28h9v1h-9zM30 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h2v1h-2zM17 29h1v1h-1zM20 29h1v1h-1zM22 29h3v1h-3zM27 29h1v1h-1zM29 29h2v1h-2zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h3v1h-3zM17 30h1v1h-1zM20 30h8v1h-8zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM12 31h1v1h-1zM14 31h7v1h-7zM23 31h6v1h-6zM32 31h1v1h-1zM0 32h7v1h-7zM8 32h3v1h-3zM14 32h8v1h-8zM23 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/[.!]+$/, "");
+
+const STEPS = [
+  { when: "Thu 10 Dec", tag: "3 days before", title: "Ask for their one goal", date: "2026-12-10",
+    text: (n) => `Hi ${n.name}, really looking forward to seeing you in London on the 13th. Quick one before then: what's the one thing you want to walk out of the room with? Reply with one line and we'll make sure you get it.` },
+  { when: "Sat 12 Dec", tag: "Day before", title: "Bring one number", date: "2026-12-12",
+    text: (n) => `Hi ${n.name}, see you tomorrow! Bring one number you want to move in the next 90 days, and we'll build the day around it.` },
+  { when: "Sun 13 Dec", tag: "Same night", day: true, title: "Thank-you with their goal", date: "2026-12-13",
+    text: (n) => `Thank you for coming today, ${n.name}.${n.moment ? ` I loved ${n.moment}.` : ""} Your goal for the next 90 days: ${n.goal}. What's the first step you'll take this week?` },
+  { when: "Tue 15 Dec", tag: "2 days after", title: "Ask for a review", date: "2026-12-15",
+    text: (n) => `Hi ${n.name}, still buzzing from Sunday. If the day helped, would you write two or three lines about it on Trustpilot? It really helps the next business owner decide.\n\n${LINK}` },
+  { when: "Sun 20 Dec", tag: "1 week after", title: "Goal follow-up", date: "2026-12-20",
+    text: (n) => `Hi ${n.name}, a week ago in London you set yourself a goal: ${n.goal}. How's it going? If something's in the way, reply with one line and we'll sort it out on the next call.` },
+  { when: "Wed 23 Dec", tag: "10 days after", title: "Ask for a referral", date: "2026-12-23",
+    text: (n) => `Hi ${n.name}, who's one person in your world who should have been in that room on the 13th? If you think they'd get value, I'd love an introduction. There's no pitch involved, just a conversation.` },
+];
+
+function values(html) {
+  const name = clean($("f-name").value);
+  const goal = clean($("f-goal").value);
+  const moment = clean($("f-moment").value);
+  const ph = (t) => (html ? `<mark>${t}</mark>` : t);
+  return {
+    name: name ? (html ? esc(name) : name) : ph("[name]"),
+    goal: goal ? `“${html ? esc(goal) : goal}”` : ph("[their goal]"),
+    moment: moment ? (html ? esc(moment) : moment) : "",
+  };
+}
+
+function render() {
+  const v = values(true);
+  $("msgs").innerHTML = STEPS.map((s, i) => `
+    <article class="msg">
+      <header><span class="when${s.day ? " day" : ""}">${s.tag}</span><b>${s.title}</b></header>
+      <div class="text">${s.text(v).replace(/https:\/\/\S+/, (u) => `<a href="${u}" target="_blank" rel="noreferrer">${u}</a>`)}</div>
+      <footer><button class="btn sm" data-i="${i}">Copy message</button></footer>
+    </article>`).join("");
+}
+["f-name", "f-goal", "f-moment"].forEach((id) => $(id).addEventListener("input", render));
+render();
+
+let tt;
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2200); }
+async function copyText(text) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
+  try {
+    const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+$("msgs").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const text = STEPS[+b.dataset.i].text(values(false));
+  if (await copyText(text)) toast("Message copied");
+  else { $("manual-t").value = text; $("manual").classList.add("on"); $("manual-t").focus(); $("manual-t").select(); }
+});
+$("manual-x").addEventListener("click", () => $("manual").classList.remove("on"));
+
+function save(name, blob) {
+  const url = URL.createObjectURL(blob); const a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+// Calendar
+$("cal").innerHTML = STEPS.map((s) => `<li><time>${s.when}</time><span>${s.title}</span></li>`).join("");
+$("ics").addEventListener("click", () => {
+  const n = { name: "[name]", goal: "[their goal]", moment: "" };
+  const escI = (s) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const d = (s) => s.replace(/-/g, "");
+  const next = (s) => { const t = new Date(s + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10).replace(/-/g, ""); };
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FTC London kit//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  STEPS.forEach((s, i) => lines.push("BEGIN:VEVENT", `UID:ftc-london-${i}@saran-renganath.github.io`, `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${d(s.date)}`, `DTEND;VALUE=DATE:${next(s.date)}`, `SUMMARY:${escI("London follow-up: " + s.title)}`,
+    `DESCRIPTION:${escI(s.text(n))}`, "END:VEVENT"));
+  lines.push("END:VCALENDAR");
+  save("ftc-london-follow-ups.ics", new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar" }));
+  toast("Calendar file downloaded");
+});
+
+// Closing slide
+const cv = $("slide");
+function draw() {
+  const c = cv.getContext("2d"), W = 1920, H = 1080;
+  c.fillStyle = "#07191B"; c.fillRect(0, 0, W, H);
+  c.strokeStyle = "rgba(66,133,244,0.09)"; c.lineWidth = 3;
+  for (let i = 0; i < 10; i++) { c.beginPath(); c.arc(0, H, 260 + i * 95, -Math.PI / 2, 0); c.stroke(); }
+  const F = (w, s) => `${w} ${s}px Geist, system-ui, sans-serif`;
+  c.fillStyle = "#4285F4"; c.beginPath(); c.roundRect(120, 110, 76, 76, 16); c.fill();
+  c.fillStyle = "#fff"; c.font = F(700, 28); c.textAlign = "center"; c.fillText("FTC", 158, 159); c.textAlign = "left";
+  c.fillStyle = "#F3F6F6"; c.font = F(600, 40); c.fillText("The Free Thinkers Club", 222, 162);
+  c.fillStyle = "#F3F6F6"; c.font = F(700, 150); c.fillText("Loved today?", 120, 470);
+  c.fillStyle = "#A9B8B9"; c.font = F(500, 56);
+  c.fillText("Two minutes on Trustpilot helps the", 120, 590);
+  c.fillText("next business owner find us.", 120, 662);
+  c.fillStyle = "#4285F4"; c.font = F(600, 46); c.fillText("Scan to leave a review", 120, 860);
+  c.fillStyle = "#6F8687"; c.font = F(500, 34); c.fillText("London, 13 December", 120, 930);
+  const S = 620, X = W - 120 - S, Y = (H - S) / 2;
+  c.fillStyle = "#fff"; c.beginPath(); c.roundRect(X, Y, S, S, 36); c.fill();
+  const pad = 56, cell = (S - pad * 2) / QR_N;
+  c.save(); c.translate(X + pad, Y + pad); c.scale(cell, cell); c.fillStyle = "#07191B"; c.fill(new Path2D(QR)); c.restore();
+}
+draw();
+if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("700 40px Geist"), document.fonts.load("500 40px Geist")]).then(draw, draw);
+$("dl").addEventListener("click", () => cv.toBlob((b) => { if (b) { save("ftc-london-closing-slide.png", b); toast("Slide downloaded"); } }, "image/png"));
+}
+</script>
+</body>
+</html>
