@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday Number for Rwazi</title>
+<meta name="claude:search" content="A SaaS-style customer success prototype that shows gross revenue retention, net revenue retention and pilot conversion each week, with an account record, a decision log fed by product signals and check-ins, pilot success criteria and an expansion pipeline. It has a guided product walkthrough, help popovers on every metric, and an animated cartoon mascot with arms and legs that answers questions. Charcoal, cream and deep red app interface with a dark sidebar, like a retention dashboard or CS platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a shipped B2B SaaS product a CEO opens on Monday
+   IDEA the weekly retention ledger: every account, every decision Rwazi informed, in dollars
+   PICTURE the 12-week GRR/NRR chart with the three numbers above it, guided by a cartoon of Saran
+   COLOUR cream ground, charcoal sidebar and ink, deep red for what needs action
+   TYPE Manrope for figures and titles, Inter for the interface
+   LAYOUT sidebar + workspace on laptop; top nav, stacked panels on phone */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8F0,#141418);--surf:light-dark(#ffffff,#1E1E24);--ink:light-dark(#1E1E24,#FFF8F0);--mute:light-dark(#625c56,#b9b2a8);--line:light-dark(#ecdfd0,#34343d);--acc:light-dark(#92140C,#e46a5e);--accs:light-dark(#f7e4df,#3b1f1d);--good:light-dark(#2f6b4a,#7fcc9f);--warn:light-dark(#a35f00,#f0b35a);--side:light-dark(#1E1E24,#0d0d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100%;background:linear-gradient(to right,var(--side) 240px,transparent 240px)}
+.side{background:var(--side);color:#FFF8F0;padding:20px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.logo{width:36px;height:36px;border-radius:10px;background:#92140C;display:grid;place-items:center;font:800 18px Manrope,sans-serif;color:#FFF8F0;flex:none}
+.brand b{font:800 17px Manrope,sans-serif;letter-spacing:-.02em}
+.brand small{display:block;font-size:12px;color:#c9c1b6;font-weight:500}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:#e9e1d6;text-decoration:none;font-weight:500;min-height:44px}
+.nav a:hover{background:#2c2c34}
+.nav a.on{background:#FFF8F0;color:#1E1E24}
+.nav a .lb small{display:block;font-size:12px;font-weight:400;opacity:.75;line-height:1.3}
+.nav a .ct{margin-left:auto;font-size:12px;background:#92140C;color:#FFF8F0;border-radius:20px;padding:1px 8px}
+.nav svg{width:18px;height:18px;flex:none}
+.credit{margin-top:auto;display:flex;gap:10px;align-items:center;font-size:12px;color:#bdb5aa;padding:0 6px;line-height:1.45}
+.credit img{width:40px;height:40px;border-radius:50%;flex:none;border:2px solid #92140C}
+.credit b{color:#FFF8F0;font-weight:600}
+.main{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top .wk{font-weight:600}
+.top .wk span{color:var(--mute);font-weight:400}
+.search{flex:1 1 180px;max-width:320px;display:flex;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:42px;color:var(--mute)}
+.search input{border:0;background:none;outline:none;width:100%;font-size:16px}
+.btn{border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:0 14px;height:42px;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#FFF8F0}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{height:36px;font-size:13.5px;padding:0 12px}
+.me{width:40px;height:40px;border-radius:50%;flex:none;border:2px solid var(--acc);object-fit:cover}
+.view{padding:24px max(3vw,16px) 150px;display:none;max-width:1240px;width:100%}
+.view.on{display:block}
+.vh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.vh h1{font-size:clamp(26px,3vw,36px);line-height:1.08;text-wrap:balance;max-width:820px}
+.vh p{margin:6px 0 0;color:var(--mute);max-width:680px}
+.how{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px;background:var(--surf);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;max-width:720px}
+.how b{color:var(--acc);white-space:nowrap}
+.sample{font-size:13px;color:var(--mute)}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h3{font-size:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.panel h3 small{font:500 13px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.c-good{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.c-warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.c-bad{background:var(--accs);color:var(--acc)}
+.c-mute{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}
+.info{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font:700 12px Inter,sans-serif;color:var(--mute);display:inline-grid;place-items:center;padding:0;vertical-align:middle;margin-left:6px;flex:none;position:relative}
+.info::after{content:"";position:absolute;inset:-11px}
+.info:hover{color:var(--acc);border-color:var(--acc)}
+.pop{position:fixed;z-index:50;max-width:300px;background:var(--side);color:#FFF8F0;font-size:13.5px;line-height:1.45;padding:10px 12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
+.pop.on{display:block}
+.pop b{display:block;margin-bottom:3px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);background:none}.side{position:sticky;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:12px;z-index:6;top:0}.brand>div,.credit{display:none}.nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}.nav a{flex:none;padding:8px 12px}.nav a .lb small{display:none}.top{position:static}.top .wk span{display:none}}
+</style>
+<div class="app">
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">M</span><div><b>Monday</b><small>Retention ledger for Rwazi</small></div></div>
+  <nav class="nav" id="nav">
+    <a href="#monday" data-v="monday"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 15l4-5 3 3 6-8"/></svg><span class="lb">Monday<small>This week's three numbers</small></span></a>
+    <a href="#accounts" data-v="accounts"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8h14M8 8v8"/></svg><span class="lb">Accounts<small>Every customer, one record</small></span></a>
+    <a href="#pilots" data-v="pilots"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3v14M5 7l5-4 5 4"/></svg><span class="lb">Pilots<small>Criteria and decision dates</small></span><span class="ct" id="ctPilots"></span></a>
+    <a href="#decisions" data-v="decisions"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h12v12H4zM7 8h6M7 11h6M7 14h3"/></svg><span class="lb">Decision log<small>What customers decided</small></span><span class="ct" id="ctSig"></span></a>
+    <a href="#expansion" data-v="expansion"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16V9M10 16V5M16 16v-9"/></svg><span class="lb">Expansion<small>The next purchase</small></span></a>
+  </nav>
+  <div class="credit"><img src="data:image/jpeg;base64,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" alt="Saran Renganath"><div>Prototype by <b>Saran Renganath</b> for the Director of Customer Success role at Rwazi. All accounts and figures are sample data.</div></div>
+</aside>
+
+<div class="main">
+<header class="top">
+  <div class="wk">Week of 7 Dec 2026 <span>· reviewed every Monday</span></div>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input id="q" placeholder="Search accounts by name" aria-label="Search accounts by name"></label>
+  <span style="flex:1"></span>
+  <button class="btn" id="tourBtn" type="button" title="Replay the guided walkthrough">▶ 1-minute tour</button>
+  <button class="btn pri" id="logBtn" type="button" title="Record a decision a customer made using Rwazi data">+ Log a customer decision</button>
+</header>
+
+<style>
+.welcome{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--accs);border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.welcome h2{font-size:19px;margin-bottom:6px}
+.welcome ol{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.welcome .acts{display:flex;flex-direction:column;gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surf);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+.kpi{padding:18px 20px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0}
+.kpi .l{font-weight:600;font-size:14px;display:flex;align-items:center}
+.kpi .fig-n{font-size:clamp(34px,4vw,48px);font-weight:800;line-height:1.05;margin:6px 0 4px}
+.kpi .d{font-size:13.5px;color:var(--mute)}
+.kpi .bar{height:6px;border-radius:6px;background:var(--line);margin-top:10px;position:relative}
+.kpi .bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--ink)}
+.kpi .bar b{position:absolute;top:-4px;width:2px;height:14px;background:var(--acc)}
+.kpi.alert .fig-n{color:var(--acc)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--mute)}
+.lg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.lg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.watch{display:flex;flex-direction:column;gap:12px}
+.wi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--bg);text-align:left;width:100%}
+.wi:hover{border-color:var(--acc)}
+.wi .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.wi b{font-weight:600}
+.wi p{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+.wi ol{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+.wi .open{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--acc)}
+.insight{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--side);color:#FFF8F0;border-radius:14px;padding:20px 22px}
+.insight .fig-n{font-size:clamp(30px,4vw,44px);font-weight:800;color:#FFF8F0}
+.insight p{margin:0;color:#e9e1d6;max-width:720px}
+.insight p b{color:#FFF8F0}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.li:first-of-type{border-top:0}
+.li span{color:var(--mute)}
+@media(max-width:1100px){.mini{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){.grid2,.mini{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi{border-left:0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0}.insight,.welcome{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-monday">
+  <div class="welcome" id="welcome">
+    <div><h2>What you are looking at</h2>A working prototype of how I would run Customer Success at Rwazi, built around the three numbers in the role. Every account is sample data. Three things to try:
+      <ol><li>Click an at-risk account to open its full record and save plan.</li><li>Open the Decision log and turn a product signal into a logged decision.</li><li>Ask Tilly, the guide in the corner, a question, like "Which renewal should I worry about?"</li></ol></div>
+    <div class="acts"><button class="btn pri" id="wTour" type="button">▶ Start the 1-minute tour</button><button class="btn" id="wHide" type="button">Hide this note</button></div>
+  </div>
+  <div class="vh"><div><h1 id="mTitle">Monday</h1><p>One objective, three numbers, reviewed every Monday. Targets were set in writing before the year started. Tap any <span class="info" style="margin:0 2px" aria-hidden="true">?</span> for a plain explanation.</p></div><span class="sample">Sample book of 8 accounts and 3 live pilots</span></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="panel" id="trend"><h3><span>Dollar retention, last 12 weeks<button class="info" type="button" data-tip="chart">?</button></span><small>% of starting book ARR</small></h3><div class="fig"><svg id="chart"></svg></div><div class="lg"><span><i style="background:var(--acc)"></i>Net revenue retention</span><span><i style="background:var(--ink)"></i>Gross revenue retention</span><span><i style="background:var(--mute);height:1px"></i>Targets</span></div></div>
+    <div class="panel" id="watch"><h3><span>Save before renewal<button class="info" type="button" data-tip="health">?</button></span><small>health under 60</small></h3><div class="watch" id="watchList"></div></div>
+  </div>
+  <div class="insight" id="insight"></div>
+  <div class="mini">
+    <div class="panel" id="sigPanel"><h3><span>Check-ins to book<button class="info" type="button" data-tip="signals">?</button></span><small>from product signals</small></h3><div id="sigMini"></div></div>
+    <div class="panel"><h3>Pilot decisions due <small>next 45 days</small></h3><div id="dueList"></div></div>
+    <div class="panel"><h3>On-site this month <small>each visit has a purpose</small></h3><div id="visitList"></div></div>
+  </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+td.r,th.r{text-align:right}
+.an b{font-weight:600;display:block}
+.an small{color:var(--mute)}
+.dec{display:inline-flex;align-items:center;gap:6px}
+.dec .pip{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.dec .pip.z{background:var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters .sample{margin-right:4px}
+.fbtn{border:1px solid var(--line);background:var(--surf);border-radius:20px;padding:6px 14px;font-size:13.5px;font-weight:500;min-height:38px}
+.fbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opn{color:var(--acc);font-weight:600;white-space:nowrap}
+@media(max-width:760px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}.stack td.an{display:block;text-align:left}.stack td.an::before{content:none}}
+</style>
+<section class="view" id="v-accounts">
+  <div class="vh"><div><h1>The account record</h1><p>Revenue, renewal date, health, the decisions Rwazi informed and the next step, for every account. Shared with Monetization so sales and CS read the same numbers.</p><div class="how"><b>How to use</b><span>Click any row to open the full record. Use the filters to show one region or only at-risk accounts. The search box at the top finds an account by name.</span></div></div><div class="filters" id="filters"></div></div>
+  <div class="panel scroll" id="acctTable" style="padding:6px 8px"><table class="stack"><thead><tr><th>Account</th><th>Region</th><th class="r">ARR</th><th class="r">vs start</th><th>Renewal</th><th>Health <button class="info" type="button" data-tip="health">?</button></th><th>Decisions, 90d <button class="info" type="button" data-tip="decisions">?</button></th><th class="r">Value informed <button class="info" type="button" data-tip="value">?</button></th><th>Next step</th><th></th></tr></thead><tbody id="acctBody"></tbody></table></div>
+  <p class="sample" style="margin-top:10px">All accounts are sample data.</p>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pc{display:flex;flex-direction:column;gap:12px}
+.pc .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pc h3{margin:0;font-size:18px}
+.pc .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px}
+.pc .meta span{display:block;color:var(--mute);font-size:12.5px}
+.crit{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;background:var(--bg);min-height:44px}
+.crit input{width:18px;height:18px;margin-top:2px;accent-color:var(--acc);flex:none}
+.crit.done{border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.prog{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.hist{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.hist i{width:22px;height:22px;border-radius:6px;display:inline-block}
+.convnote{font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-pilots">
+  <div class="vh"><div><h1>Pilots with written criteria</h1><p>Every pilot starts with success criteria, a decision date and a conversion owner, agreed with the customer at kickoff. No pilot ends on "that was interesting".</p><div class="how"><b>How to use</b><span>Tick a criterion when the customer confirms it. When all criteria are met, the red button appears: click it to convert the pilot into a recurring account and watch the pilot conversion number update.</span></div></div></div>
+  <div class="panel" style="margin-bottom:16px"><h3><span>Pilot outcomes this year<button class="info" type="button" data-tip="pilot">?</button></span><small id="convNote"></small></h3><div class="hist" id="hist"></div><p class="sample" style="margin:0">Each square is one pilot that reached its decision date. Red converted, grey did not.</p></div>
+  <div class="pgrid" id="pilotGrid"></div>
+</section>
+
+<style>
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-bottom:16px;background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.flow div{padding:14px 16px;border-left:1px solid var(--line);position:relative}
+.flow div:first-child{border-left:0}
+.flow b{display:flex;align-items:center;gap:8px;font:700 15px Manrope,sans-serif}
+.flow b i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#FFF8F0;display:grid;place-items:center;font-size:13px;flex:none}
+.flow p{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+.sig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sig:first-child{border-top:0}
+.sig b{font-weight:600}
+.sig p{margin:3px 0 0;font-size:13.5px;color:var(--mute)}
+form label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 6px}
+form label small{font-weight:400;color:var(--mute)}
+form input,form select,form textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+form textarea{min-height:70px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 140px;margin:0;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:500;cursor:pointer;background:var(--bg)}
+.seg input{width:auto;accent-color:var(--acc)}
+.fromsig{display:none;font-size:13.5px;background:var(--accs);border-radius:10px;padding:8px 12px;margin-bottom:4px}
+.fromsig.on{display:block}
+.feed{display:flex;flex-direction:column}
+.fe{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.fe:first-child{border-top:0}
+.fe .dt{font-size:13px;color:var(--mute)}
+.fe b{font-weight:600}
+.fe p{margin:4px 0 0;font-size:13.5px;color:var(--mute)}
+.trail{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.trail span{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;background:var(--bg);color:var(--ink)}
+.trail span em{font-style:normal;color:var(--mute)}
+.fe .v{font:700 17px Manrope,sans-serif;text-align:right}
+.fe.new{animation:pop .9s}
+@keyframes pop{from{background:var(--accs)}to{background:transparent}}
+@media(max-width:900px){.dgrid,.flow{grid-template-columns:minmax(0,1fr)}.flow div{border-left:0;border-top:1px solid var(--line)}.flow div:first-child{border-top:0}.fe{grid-template-columns:minmax(0,1fr) auto}.fe .dt{grid-column:1/-1}}
+</style>
+<section class="view" id="v-decisions">
+  <div class="vh"><div><h1>Decision log</h1><p>The product shows us when a decision is close. The customer tells us what they decided. Every logged decision carries both, so anyone can trace it.</p></div></div>
+  <div class="flow" id="flow">
+    <div><b><i>1</i>A signal shows up</b><p>Product activity that means a decision is near: a Sena Decision Maker run, a simulation, a delivered data capture.</p></div>
+    <div><b><i>2</i>A 15-minute check-in</b><p>The CSM asks the person who owns the decision: what did you decide, what did the data change, what is it worth?</p></div>
+    <div><b><i>3</i>The customer signs off</b><p>The value stays "estimated" until the customer confirms it in writing. Signed-off decisions become renewal proof and references.</p></div>
+  </div>
+  <div class="dgrid">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="panel" id="sigList"><h3><span>Signals waiting for a check-in<button class="info" type="button" data-tip="signals">?</button></span><small>sample signals</small></h3><div id="sigs"></div></div>
+      <form class="panel" id="logForm" autocomplete="off">
+        <h3>Log a customer decision <small>about 2 minutes</small></h3>
+        <div class="fromsig" id="fromSig"></div>
+        <label for="fA">Account</label><select id="fA"></select>
+        <label for="fT">What triggered the check-in?</label><select id="fT"><option>Sena Decision Maker run</option><option>Sena Simulation run</option><option>Data capture delivered</option><option>Business review</option><option>Customer raised it</option></select>
+        <label for="fD">What did they decide? <small>in the customer's words</small></label><input id="fD" required placeholder="Held the 500g price in Germany">
+        <label for="fO">Who owns the decision? <small>the person you checked in with</small></label><input id="fO" required placeholder="Category lead, DE">
+        <label for="fC">What did the Rwazi data change?</label><textarea id="fC" required placeholder="Shelf captures showed two rivals had already cut price"></textarea>
+        <label for="fV">Estimated value, USD <small>the customer's estimate, not ours</small></label><input id="fV" type="number" min="0" step="1000" required placeholder="250000">
+        <label>Value status</label>
+        <div class="seg"><label><input type="radio" name="fS" value="estimated" checked>Estimated</label><label><input type="radio" name="fS" value="confirmed">Signed off by customer</label></div>
+        <button class="btn pri" style="margin-top:16px;width:100%;justify-content:center;height:46px" type="submit">Save to the account record</button>
+        <p class="sample" style="margin:8px 0 0;text-align:center">Saving updates the account, the Monday numbers and Tilly's answers.</p>
+      </form>
+    </div>
+    <div class="panel"><h3>All logged decisions <small id="feedSum"></small></h3><div class="feed" id="feed"></div></div>
+  </div>
+</section>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 110px minmax(0,1.3fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.ex:first-child{border-top:0}
+.ex b{font-weight:600}
+.ex small{display:block;color:var(--mute);font-size:13px}
+.stages{display:flex;gap:4px}
+.stages i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.stages i.f{background:var(--acc)}
+.stl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+@media(max-width:760px){.ex{grid-template-columns:minmax(0,1fr) auto}.ex .sc{grid-column:1/-1}}
+</style>
+<section class="view" id="v-expansion">
+  <div class="vh"><div><h1 id="exTitle">Expansion pipeline</h1><p>The next purchase on each account, opened in a client session, qualified and carried to close with Monetization.</p><div class="how"><b>How to read it</b><span>The four bars are the stages: discovery, qualified, proposal, in contract. "Source" shows which session opened the deal. Click a row to open that account.</span></div></div></div>
+  <div class="panel" id="expList"></div>
+</section>
+</div>
+</div>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(20,20,24,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:21;transform:translateX(102%);transition:transform .25s;overflow-y:auto;padding:22px}
+.drawer.on{transform:none}
+.dhd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dhd h2{font-size:28px;line-height:1.1}
+.x{border:1px solid var(--line);background:var(--surf);border-radius:10px;height:40px;padding:0 12px;font-weight:600;flex:none;white-space:nowrap}
+.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.dstats div{background:var(--surf);padding:12px}
+.dstats span{display:block;font-size:12.5px;color:var(--mute)}
+.dstats b{font:800 22px Manrope,sans-serif}
+.sec{margin-top:18px}
+.sec h3{font-size:15px;margin-bottom:8px}
+.why{margin:0;padding-left:18px;font-size:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surf);font-size:14px}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Account record"></aside>
+<div class="pop" id="pop" role="tooltip"></div>
+
+<style>
+.buddy{position:fixed;right:14px;bottom:10px;z-index:15;display:flex;align-items:flex-end;gap:6px}
+.bub{background:var(--surf);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:13.5px;max-width:220px;box-shadow:0 8px 24px rgba(30,30,36,.14);margin-bottom:70px;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+.bub.on{opacity:1;transform:none}
+.bbtn{border:0;background:none;padding:0;width:96px;display:flex;flex-direction:column;align-items:center}
+.bbtn #bMas{display:block;width:96px;height:124px}
+.bbtn svg{width:100%;height:100%;overflow:visible}
+.bbtn .tag{display:block;margin:-6px auto 0;width:max-content;background:var(--acc);color:#FFF8F0;font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;position:relative}
+.mas{overflow:visible}
+.mas .all{animation:bob 2.6s ease-in-out infinite}
+.mas .eye{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+.mas .aL{transform-origin:27px 88px;transition:transform .35s}
+.mas .aR{transform-origin:93px 88px;transition:transform .35s}
+.mas .lL{transform-origin:48px 132px}.mas .lR{transform-origin:72px 132px}
+.mas.idle .aL{animation:swL 2.6s ease-in-out infinite}.mas.idle .aR{animation:swR 2.6s ease-in-out infinite}
+.mas.wave .aL{animation:wave 1s ease-in-out infinite}
+.mas.point .aR{transform:rotate(-100deg)}.mas.point .aL{transform:rotate(12deg)}
+.mas.cheer .aL{transform:rotate(155deg)}.mas.cheer .aR{transform:rotate(-155deg)}.mas.cheer .all{animation:jump .55s ease-in-out infinite}
+.mas.cheer .lL{animation:kickL .55s infinite}.mas.cheer .lR{animation:kickR .55s infinite}
+.mas.think .aR{transform:rotate(-140deg)}.mas.think .aL{transform:rotate(10deg)}
+.mas.walk .lL{animation:kickL .5s infinite}.mas.walk .lR{animation:kickR .5s infinite}.mas.walk .aL{animation:swL .5s infinite}.mas.walk .aR{animation:swR .5s infinite}
+.mas .smile2{display:none}.mas.cheer .smile1{display:none}.mas.cheer .smile2{display:block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wave{0%,100%{transform:rotate(140deg)}50%{transform:rotate(170deg)}}
+@keyframes swL{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-4deg)}}
+@keyframes swR{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(4deg)}}
+@keyframes kickL{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes kickR{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.chat{position:fixed;right:20px;bottom:150px;width:min(390px,calc(100% - 32px));height:min(540px,calc(100% - 180px));background:var(--surf);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(30,30,36,.22);z-index:16;display:none;flex-direction:column;overflow:hidden}
+.chat.on{display:flex}
+.chd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--side);color:#FFF8F0}
+.chi{width:40px;height:52px;flex:none;background:#2c2c34;border-radius:12px;padding:2px}.chi svg{width:100%;height:100%}.chi .all{animation:none}
+.chd b{display:block;font:800 16px Manrope,sans-serif}
+.chd small{color:#c9c1b6;font-size:12.5px}
+.chd .x{margin-left:auto;background:transparent;border-color:#3a3a44;color:#FFF8F0}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.45}
+.m.t{background:var(--bg);border:1px solid var(--line);border-top-left-radius:4px}
+.m.u{background:var(--acc);color:#FFF8F0;align-self:flex-end;border-top-right-radius:4px}
+.typing{display:flex;gap:4px;padding:12px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:bob .8s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.sugg button{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:6px 10px;font-size:13px;min-height:34px}
+.sugg button:hover{border-color:var(--acc)}
+.cin{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.cin input{flex:1;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--side);color:#FFF8F0;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:40;font-size:14px;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:600px){.bbtn{width:72px}.bbtn #bMas{width:72px;height:94px}.bub{margin-bottom:52px;max-width:180px}.chat{bottom:120px;right:16px;height:min(520px,calc(100% - 150px))}}
+</style>
+<div class="buddy" id="buddy"><div class="bub" id="bub"></div><button class="bbtn" id="bbtn" type="button" aria-label="Ask Tilly a question"><span id="bMas"></span><span class="tag">Ask Tilly</span></button></div>
+<div class="chat" id="chat" role="dialog" aria-label="Chat with Tilly">
+  <div class="chd"><span class="chi" id="chIcon"></span><div><b>Tilly</b><small>Your guide to this account book</small></div><button class="x" id="chX" type="button">Close</button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="sugg" id="sugg"></div>
+  <form class="cin" id="cin"><input id="cq" placeholder="Type a question" aria-label="Type a question"><button class="btn pri" type="submit">Ask</button></form>
+</div>
+<div class="toast" id="toast"></div>
+
+<style>
+.tblock{position:fixed;inset:0;z-index:30;display:none}
+.tblock.on{display:block}
+.tdim{position:fixed;inset:0;background:rgba(14,14,18,.62);z-index:30;display:none}
+.tdim.on{display:block}
+.spot{position:fixed;z-index:31;border-radius:14px;box-shadow:0 0 0 9999px rgba(14,14,18,.62),0 0 0 3px #e46a5e;display:none;pointer-events:none;transition:all .3s}
+.tcard{position:fixed;z-index:32;width:min(400px,calc(100% - 32px));background:var(--surf);border-radius:16px;padding:18px;box-shadow:0 16px 48px rgba(0,0,0,.3);display:none;transition:top .3s,left .3s}
+.tcard.on{display:block}
+.tcard.center{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:min(480px,calc(100% - 32px));text-align:center}
+.tcard .tt{display:flex;gap:12px;align-items:flex-start}
+.tcard.center .tt{flex-direction:column;align-items:center}
+.tcard .tm{width:64px;height:88px;flex:none}
+.tcard.center .tm{width:120px;height:165px}
+.tcard .tm svg{width:100%;height:100%;overflow:visible}
+.tcard h3{font-size:19px;margin-bottom:6px}
+.tcard p{margin:0;font-size:14.5px;color:var(--mute)}
+.tcard .step{font-size:12.5px;color:var(--mute);margin-bottom:2px}
+.tnav{display:flex;align-items:center;gap:8px;margin-top:16px}
+.tnav .dots{display:flex;gap:4px;margin-right:auto}
+.tnav .dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.tnav .dots i.on{background:var(--acc)}
+.tnav .sk{background:none;border:0;color:var(--mute);font-weight:500;padding:0 8px;height:42px}
+@media(max-width:640px){.tcard:not(.center){left:16px!important;right:16px;top:auto!important;bottom:16px;width:auto}.tcard .tm{width:48px;height:66px}}
+</style>
+<div class="tblock" id="tblock"></div>
+<div class="tdim" id="tdim"></div>
+<div class="spot" id="spot"></div>
+<div class="tcard" id="tcard" role="dialog" aria-label="Product tour"></div>
+
+<script>
+{
+const NOW=new Date(2026,11,8);
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const days=s=>Math.round((D(s)-NOW)/864e5);
+const fmtD=s=>D(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:D(s).getFullYear()!==2026?'numeric':undefined});
+const money=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':'$'+Math.round(n/1e3)+'K';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const TIPS={
+grr:['Gross revenue retention','Recurring revenue kept from the accounts we started the year with, ignoring any growth. Churn and downgrades pull it down. It can never go above 100%.'],
+nrr:['Net revenue retention','What those same starting accounts are worth now, including expansion. Above 100% means the book grew without any new logos.'],
+pilot:['Pilot conversion','The share of pilots that became recurring contracts once they reached their decision date.'],
+chart:['How to read this chart','Each point is the book that week, as a % of the ARR we started the year with. Dashed lines are the targets: 95% gross, 110% net.'],
+health:['Health score, 0 to 100','A sample formula: product usage, decisions logged in the last 60 days, sponsor strength and time to renewal. Under 60 means at risk, and the account needs a written save plan.'],
+decisions:['Decisions, last 90 days','How many customer decisions used Rwazi data in the last 90 days. Each dot is one decision. No dots is the early warning.'],
+value:['Value informed','The dollar impact of those decisions as the customer estimated it. It is marked signed off once the customer confirms it in writing.'],
+signals:['Product signals','Activity in the product that means a decision is close, like a Sena Decision Maker run, a simulation or a delivered data capture. A signal is the cue to book a check-in. It is not the decision itself. Sample signals.']
+};
+
+const A=[
+{id:'kes',name:'Kestrel Foods',prod:'Data programme, Sena',reg:'EMEA',start:240000,cur:276000,ren:'2027-03-31',h:82,sponsor:'Head of Insights, Europe',next:'Capability session: Simulations for Q1 pricing',visit:'14 Dec',city:'London',purpose:'Train the category team on price tests before Q1 pricing week.'},
+{id:'hal',name:'Halden Beverages',prod:'Retail mapping',reg:'Africa',start:180000,cur:180000,ren:'2027-01-29',h:46,sponsor:'Head of Trade Marketing, new since Oct',next:'On-site with new sponsor before 19 Dec',visit:'16 Dec',city:'Nairobi',purpose:'Meet the new sponsor and walk through the cooler decision and its outcome.',why:['No decision logged in 71 days','No product signals in 40 days either','Original sponsor moved to a global role'],save:['Book on-site with the new sponsor in Nairobi before 19 Dec','Bring the cooler placement decision, $75K, signed off, as proof','Put their Q1 route-to-market review on the data calendar']},
+{id:'nov',name:'Novapay',prod:'Consumer insights, Sena',reg:'LATAM',start:96000,cur:120000,ren:'2027-06-30',h:76,sponsor:'VP Growth',next:'Check-in on the Brazil simulation',visit:'',city:'',purpose:''},
+{id:'mar',name:'Marrow & Co Home',prod:'Sena',reg:'North America',start:60000,cur:54000,ren:'2027-02-15',h:55,sponsor:'Director, Merchandising',next:'Train 4 more planners on Sena',visit:'11 Dec',city:'Atlanta',purpose:'Train four category planners so usage is not two analysts deep.',why:['Seats cut from 12 to 10 in Sept','Usage sits with two analysts','Last decision logged 67 days ago'],save:['Train four more planners on site in Atlanta','Check in on the spring range Decision Maker run','Log the sofa pause outcome with their finance lead']},
+{id:'bri',name:'Brightwell Personal Care',prod:'Retail mapping, Data programme',reg:'APAC',start:210000,cur:252000,ren:'2027-09-30',h:88,sponsor:'Regional Sales Director',next:'Send Sena seat proposal',visit:'',city:'',purpose:''},
+{id:'ost',name:'Ostra Telecom',prod:'Consumer insights',reg:'Africa',start:72000,cur:0,ren:'2026-11-01',h:0,churned:true,sponsor:'Budget moved to an in-house panel',next:'Win-back review in Q2',visit:'',city:'',purpose:''},
+{id:'sel',name:'Selwyn Spirits',prod:'Data programme',reg:'EMEA',start:150000,cur:150000,ren:'2027-05-20',h:70,sponsor:'Global Insights Manager',next:'Check-in on the duty-free capture',visit:'',city:'',purpose:''},
+{id:'aur',name:'Aurel Mobility',prod:'Sena',reg:'EMEA',start:48000,cur:66000,ren:'2027-04-12',h:79,sponsor:'Head of Network Planning',next:'Scope a data programme for phase 2 sites',visit:'',city:'',purpose:''}
+];
+const DEC0=[
+{a:'kes',d:'2026-11-26',t:'Held the 500g price in Germany instead of a 6% rise',o:'Category lead, DE',c:'Shelf captures showed two rivals had already cut price',v:410000,s:'confirmed',tr:'Sena Simulation run',td:'2026-11-21'},
+{a:'bri',d:'2026-11-30',t:'Added 140 Jakarta stores to the distribution plan',o:'Regional Sales Director',c:'Store mapping found the gap in modern trade outlets',v:520000,s:'confirmed',tr:'Data capture delivered',td:'2026-11-24'},
+{a:'aur',d:'2026-12-03',t:'Opened 6 chargers on corridor sites first',o:'Head of Network Planning',c:'Simulated utilisation beat city sites by 9 points',v:95000,s:'estimated',tr:'Sena Decision Maker run',td:'2026-12-01'},
+{a:'nov',d:'2026-11-18',t:'Swapped cashback for travel perks in the Mexico campaign',o:'VP Growth',c:'Receipts showed travel spend rising in the target segment',v:180000,s:'estimated',tr:'Data capture delivered',td:'2026-11-12'},
+{a:'kes',d:'2026-10-14',t:'Moved launch budget to Poland over Czechia',o:'Head of Insights, Europe',c:'Consumer activity showed stronger category demand',v:650000,s:'estimated',tr:'Sena Decision Maker run',td:'2026-10-09'},
+{a:'mar',d:'2026-10-02',t:'Paused the sofa line in Texas',o:'Director, Merchandising',c:'Price capture showed a crowded mid-tier',v:40000,s:'estimated',tr:'Data capture delivered',td:'2026-09-29'},
+{a:'hal',d:'2026-09-28',t:'Pulled coolers from 30 low-traffic outlets',o:'Trade Marketing Lead',c:'Outlet photos showed coolers unused or blocked',v:75000,s:'confirmed',tr:'Business review',td:'2026-09-24'},
+{a:'sel',d:'2026-09-22',t:'Kept the duty-free range unchanged',o:'Global Insights Manager',c:'Traveller purchase data held steady',v:60000,s:'estimated',tr:'Data capture delivered',td:'2026-09-17'}
+];
+let DEC=DEC0;
+try{const x=JSON.parse(store.get('mn_dec2')||'null');if(Array.isArray(x)&&x.length)DEC=x}catch(e){}
+let SIG=[
+{id:'s1',a:'nov',k:'Sena Simulation run',d:'2026-12-05',t:'Tested cashback against travel perks for the Brazil launch',who:'VP Growth'},
+{id:'s2',a:'mar',k:'Sena Decision Maker run',d:'2026-12-01',t:'Compared three options for the spring sofa range',who:'Director, Merchandising'},
+{id:'s3',a:'sel',k:'Data capture delivered',d:'2026-12-03',t:'Duty-free shelf prices captured at 4 airports',who:'Global Insights Manager'}
+];
+try{const x=JSON.parse(store.get('mn_sig2')||'null');if(Array.isArray(x))SIG=x}catch(e){}
+const save=()=>{store.set('mn_dec2',JSON.stringify(DEC));store.set('mn_sig2',JSON.stringify(SIG))};
+
+const P=[
+{id:'pel',name:'Pellow Pet Care',prod:'Sena pilot',reg:'North America',arr:36000,dd:'2026-12-18',own:'CS: Saran R.',crit:[['Two pricing decisions made with Sena',1],['Weekly use by the brand team',1],['Finance signs off value of one decision',0]]},
+{id:'tav',name:'Tavira Retail',prod:'Retail mapping pilot',reg:'LATAM',arr:84000,dd:'2026-12-22',own:'CS: Saran R.',crit:[['300 stores mapped in São Paulo',1],['Out-of-stock list used by field sales',1],['Sponsor names the Q1 decision it feeds',1]]},
+{id:'lum',name:'Lumen Robotics',prod:'AI datasets pilot',reg:'North America',arr:120000,dd:'2027-01-12',own:'CS + Delivery',crit:[['Dataset passes their QA at 98%',1],['Model eval improves on target task',0],['Procurement path agreed for full order',0]]}
+];
+const H={won:4,lost:3};
+const EXP=[
+{a:'kes',p:'Consumer insights, Poland',v:90000,st:2,src:'Opened in capability session, 14 Nov',close:'2027-01-31'},
+{a:'bri',p:'Sena, 12 seats',v:48000,st:3,src:'Opened in quarterly review, 30 Nov',close:'2026-12-20'},
+{a:'nov',p:'Retail mapping, Brazil',v:110000,st:1,src:'Raised by VP Growth on site, 2 Dec',close:'2027-03-15'},
+{a:'aur',p:'Data programme, phase 2 sites',v:60000,st:2,src:'Opened in capability session, 3 Dec',close:'2027-02-10'}
+];
+const STG=['Discovery','Qualified','Proposal','In contract'];
+const GW=[95.8,95.8,95.6,95.6,95.1,95.1,94.7,94.7,93.4,93.4,92.6,92.6];
+const NW=[101.2,101.6,101.9,102.3,102.0,102.4,103.0,103.1,102.6,103.4,103.8,104.0];
+const T={grr:95,nrr:110,pc:60};
+
+const acct=id=>A.find(x=>x.id===id);
+const decOf=id=>DEC.filter(d=>d.a===id);
+const d90=id=>decOf(id).filter(d=>-days(d.d)<=90).length;
+const val=id=>decOf(id).reduce((s,d)=>s+ +d.v,0);
+const lastDec=id=>decOf(id).map(d=>-days(d.d)).sort((a,b)=>a-b)[0];
+const calc=()=>{const s=A.reduce((t,a)=>t+a.start,0);const g=A.reduce((t,a)=>t+Math.min(a.cur,a.start),0);const n=A.reduce((t,a)=>t+a.cur,0);return{grr:g/s*100,nrr:n/s*100,pc:H.won/(H.won+H.lost)*100,arr:n,start:s}};
+const hc=h=>h>=70?'c-good':h>=60?'c-warn':'c-bad';
+const hl=a=>a.churned?'<span class="chip c-mute">Churned</span>':`<span class="chip ${hc(a.h)}">${a.h} ${a.h>=70?'Healthy':a.h>=60?'Watch':'At risk'}</span>`;
+const trail=d=>`<div class="trail"><span><em>Signal:</em> ${esc(d.tr||'Customer raised it')}${d.td?', '+fmtD(d.td):''}</span><span><em>Captured:</em> 15-min check-in with ${esc(d.o)}, ${fmtD(d.d)}</span></div>`;
+
+/* Mascot: a cartoon of Saran */
+const MAS=(pose='idle')=>`<svg class="mas ${pose}" viewBox="0 0 120 176" aria-hidden="true"><defs><linearGradient id="tp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FBF5EC"/><stop offset="1" stop-color="#EADCC8"/></linearGradient><linearGradient id="tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EEE2"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9C7AE"/></linearGradient><linearGradient id="tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3A44"/><stop offset="1" stop-color="#1E1E24"/></linearGradient><linearGradient id="ts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C0301F"/><stop offset="1" stop-color="#7E0F09"/></linearGradient></defs>
+<ellipse cx="60" cy="168" rx="30" ry="4.5" fill="#1E1E24" opacity=".16"/><g class="all">
+<g class="lL"><rect x="43" y="130" width="10" height="26" rx="5" fill="url(#tk)"/><path d="M36 159 Q36 151 46 151 Q56 151 56 159 Q56 163 46 163 Q36 163 36 159Z" fill="url(#ts)"/><rect x="37" y="160" width="18" height="3" rx="1.5" fill="#FFF8F0"/></g>
+<g class="lR"><rect x="67" y="130" width="10" height="26" rx="5" fill="url(#tk)"/><path d="M64 159 Q64 151 74 151 Q84 151 84 159 Q84 163 74 163 Q64 163 64 159Z" fill="url(#ts)"/><rect x="65" y="160" width="18" height="3" rx="1.5" fill="#FFF8F0"/></g>
+<g class="aL"><rect x="21" y="86" width="9" height="29" rx="4.5" fill="url(#tk)"/><circle cx="25.5" cy="118" r="6.5" fill="#FFF8F0" stroke="#D9C7AE" stroke-width="1.2"/></g>
+<g class="aR"><rect x="90" y="86" width="9" height="29" rx="4.5" fill="url(#tk)"/><circle cx="94.5" cy="118" r="6.5" fill="#FFF8F0" stroke="#D9C7AE" stroke-width="1.2"/></g>
+<path d="M32 36 H88 V132 L88 132 L84 138 L80 132 L76 138 L72 132 L68 138 L64 132 L60 138 L56 132 L52 138 L48 132 L44 138 L40 132 L36 138 L32 132 V36Z" fill="url(#tp)" stroke="#E3D3BD" stroke-width="1"/>
+<path d="M82 36 H88 V132 L84 138 L82 134Z" fill="#E3D3BD" opacity=".55"/>
+<rect x="27" y="27" width="66" height="13" rx="6.5" fill="url(#tr)" stroke="#D9C7AE" stroke-width="1"/><ellipse cx="29" cy="33.5" rx="3" ry="5.5" fill="#E3D3BD"/>
+<g class="eye"><ellipse cx="50" cy="58" rx="4.2" ry="5.2" fill="#1E1E24"/><circle cx="51.6" cy="56.2" r="1.5" fill="#fff"/></g>
+<g class="eye"><ellipse cx="70" cy="58" rx="4.2" ry="5.2" fill="#1E1E24"/><circle cx="71.6" cy="56.2" r="1.5" fill="#fff"/></g>
+<path d="M44 48 Q49 45 54 47" stroke="#1E1E24" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M66 47 Q71 45 76 48" stroke="#1E1E24" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<ellipse cx="42" cy="66" rx="4.5" ry="2.6" fill="#E46A5E" opacity=".35"/><ellipse cx="78" cy="66" rx="4.5" ry="2.6" fill="#E46A5E" opacity=".35"/>
+<g class="smile1"><path d="M54 66 Q60 71 66 66" stroke="#1E1E24" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+<g class="smile2"><path d="M53 64 Q60 77 67 64Z" fill="#1E1E24"/><path d="M56 70 Q60 73 64 70 Q60 69 56 70Z" fill="#E46A5E"/></g>
+<g fill="#B9AC9A"><rect x="39" y="80" width="20" height="3" rx="1.5"/><rect x="71" y="80" width="10" height="3" rx="1.5"/><rect x="39" y="88" width="16" height="3" rx="1.5"/><rect x="73" y="88" width="8" height="3" rx="1.5"/><rect x="39" y="96" width="22" height="3" rx="1.5"/><rect x="71" y="96" width="10" height="3" rx="1.5"/></g>
+<path d="M39 105 H81" stroke="#B9AC9A" stroke-width="1.4" stroke-dasharray="3 3"/>
+<rect x="39" y="112" width="16" height="4" rx="2" fill="#1E1E24"/><rect x="39" y="120" width="11" height="3" rx="1.5" fill="#B9AC9A"/>
+<g transform="rotate(-14 72 118)"><circle cx="72" cy="118" r="9.5" fill="none" stroke="#92140C" stroke-width="2.2" opacity=".9"/><path d="M67.5 118 L71 121.5 L77 114.5" stroke="#92140C" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g></svg>`;
+let pose='idle',poseT;
+function setPose(p,ms){pose=p;$('bMas').innerHTML=MAS(p);clearTimeout(poseT);if(ms)poseT=setTimeout(()=>setPose('idle'),ms)}
+let bubT;function bubble(t,ms=4200){$('bub').textContent=t;$('bub').classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>$('bub').classList.remove('on'),ms)}
+setPose('idle');$('chIcon').innerHTML=MAS('idle');
+$('bbtn').addEventListener('mouseenter',()=>{if(pose==='idle')setPose('wave',1600)});
+
+/* Help popovers */
+const pop=$('pop');let popFor=null;
+document.addEventListener('click',e=>{const b=e.target.closest('.info[data-tip]');if(b){e.stopPropagation();e.preventDefault();if(popFor===b){pop.classList.remove('on');popFor=null;return}const t=TIPS[b.dataset.tip];pop.innerHTML=`<b>${esc(t[0])}</b>${esc(t[1])}`;pop.classList.add('on');popFor=b;const r=b.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;let top=r.bottom+8;if(top+h>innerHeight-10)top=r.top-h-8;pop.style.top=top+'px';pop.style.left=Math.min(Math.max(10,r.left+r.width/2-w/2),innerWidth-w-10)+'px';return}if(!e.target.closest('#pop')){pop.classList.remove('on');popFor=null}},true);
+addEventListener('scroll',()=>{pop.classList.remove('on');popFor=null},true);
+
+/* Monday */
+function renderMonday(){
+ const c=calc(),risk=A.filter(a=>!a.churned&&a.h<60).sort((a,b)=>days(a.ren)-days(b.ren));
+ $('mTitle').textContent=`NRR is ${c.nrr.toFixed(0)}%. ${risk[0]?risk[0].name+' is the renewal to save.':'No renewal at risk.'}`;
+ const k=(key,l,v,t,d)=>`<div class="kpi ${v<t?'alert':''}"><div class="l">${l}<button class="info" type="button" data-tip="${key}">?</button></div><div class="fig-n num">${v.toFixed(key==='pilot'?0:1)}%</div><div class="d">${d}</div><div class="bar"><i style="width:${Math.min(100,v/(t*1.2)*100)}%"></i><b style="left:${100/1.2}%" title="Target"></b></div></div>`;
+ $('kpis').innerHTML=k('grr','Gross revenue retention',c.grr,T.grr,`Target ${T.grr}%. Down ${(GW[0]-c.grr).toFixed(1)} pts in 12 weeks, after Ostra churned`)+k('nrr','Net revenue retention',c.nrr,T.nrr,`Target ${T.nrr}%. Up ${(c.nrr-NW[0]).toFixed(1)} pts in 12 weeks`)+k('pilot','Pilot conversion',c.pc,T.pc,`${H.won} of ${H.won+H.lost} decided pilots converted. Target ${T.pc}%`);
+ $('watchList').innerHTML=risk.map(a=>`<button class="wi" type="button" data-a="${a.id}"><div class="row"><b>${esc(a.name)}</b>${hl(a)}</div><p>${money(a.cur)} ARR · renews in ${days(a.ren)} days · ${esc(a.why[0])}</p><ol>${a.save.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><span class="open">Open the full record →</span></button>`).join('')||'<p class="sample">No account is under 60 health.</p>';
+ const live=A.filter(a=>!a.churned),tv=live.reduce((s,a)=>s+val(a.id),0),withDec=live.filter(a=>lastDec(a.id)!==undefined&&lastDec(a.id)<=60).length;
+ $('insight').innerHTML=`<div class="fig-n num">${money(tv)}</div><p><b>Customer decisions informed by Rwazi this year, ${(tv/c.arr).toFixed(1)}x the book's ARR.</b> ${withDec} of ${live.length} live accounts logged a decision in the last 60 days. Both at-risk accounts went quiet first, and Ostra Telecom logged nothing after onboarding before it left.</p>`;
+ $('sigMini').innerHTML=SIG.map(s=>`<div class="li"><div><b>${esc(acct(s.a).name)}</b><br><span>${esc(s.k)}, ${fmtD(s.d)}</span></div><button class="btn sm" type="button" data-sig="${s.id}">Log outcome</button></div>`).join('')||'<p class="sample" style="margin:0">Every signal has a check-in. Nice.</p>';
+ $('dueList').innerHTML=P.map(p=>`<div class="li"><div><b>${esc(p.name)}</b><br><span>${p.crit.filter(x=>x[1]).length} of ${p.crit.length} criteria met</span></div><div class="num" style="text-align:right">${fmtD(p.dd)}<br><span>${days(p.dd)} days</span></div></div>`).join('')||'<p class="sample" style="margin:0">No pilots due.</p>';
+ $('visitList').innerHTML=A.filter(a=>a.visit).map(a=>`<div class="li"><div><b>${esc(a.name)}</b>, ${esc(a.city)}<br><span>${esc(a.purpose)}</span></div><div class="num">${a.visit}</div></div>`).join('');
+ drawChart();
+}
+const svg=$('chart');
+function drawChart(){
+ const W=svg.clientWidth,Hh=svg.clientHeight;if(!W)return;
+ const c=calc(),g=GW.slice(0,11).concat(+c.grr.toFixed(1)),n=NW.slice(0,11).concat(+c.nrr.toFixed(1));
+ const m={l:40,r:W<520?44:64,t:14,b:28},lo=88,hi=112,x=i=>m.l+i*(W-m.l-m.r)/11,y=v=>m.t+(hi-v)/(hi-lo)*(Hh-m.t-m.b);
+ let s='';for(let v=lo;v<=hi;v+=4){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+ [T.grr,T.nrr].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`});
+ if(W>=520)s+=`<text x="${m.l+6}" y="${y(T.nrr)-6}">NRR target 110</text><text x="${m.l+6}" y="${y(T.grr)-6}">GRR target 95</text>`;
+ [1,3,5,7,9,11].forEach((i,j)=>{if(W<520&&j%2===0)return;s+=`<text x="${x(i)}" y="${Hh-8}" text-anchor="middle">${['28 Sep','12 Oct','26 Oct','9 Nov','23 Nov','7 Dec'][j]}</text>`});
+ const pl=(a,col,w)=>`<polyline fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" points="${a.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+ s+=`<path d="M${x(0)},${y(n[0])} ${n.map((v,i)=>'L'+x(i)+','+y(v)).join(' ')} L${x(11)},${y(lo)} L${x(0)},${y(lo)}Z" fill="var(--acc)" opacity=".07"/>`;
+ s+=pl(g,'var(--ink)',2.5)+pl(n,'var(--acc)',3);
+ s+=`<circle cx="${x(11)}" cy="${y(n[11])}" r="5" fill="var(--acc)"/><circle cx="${x(11)}" cy="${y(g[11])}" r="5" fill="var(--ink)"/>`;
+ s+=`<text x="${x(11)+10}" y="${y(n[11])+4}" style="fill:var(--acc);font-weight:700">${n[11]}%</text><text x="${x(11)+10}" y="${y(g[11])+4}" style="fill:var(--ink);font-weight:700">${g[11]}%</text>`;
+ if(W>=520)s+=`<text x="${x(8)}" y="${y(g[8])+22}" text-anchor="middle" style="fill:var(--ink)">Ostra churns</text>`;
+ svg.innerHTML=s;
+}
+const ro=new ResizeObserver(drawChart);ro.observe(svg);
+
+/* Accounts */
+let F='All';
+function renderAccounts(){
+ const regs=['All','At risk',...new Set(A.map(a=>a.reg))];
+ $('filters').innerHTML='<span class="sample">Show:</span>'+regs.map(r=>`<button class="fbtn ${r===F?'on':''}" data-f="${esc(r)}" type="button">${esc(r)}</button>`).join('');
+ const q=$('q').value.trim().toLowerCase();
+ const rows=A.filter(a=>(F==='All'||a.reg===F||(F==='At risk'&&!a.churned&&a.h<60))&&(!q||a.name.toLowerCase().includes(q)));
+ $('acctBody').innerHTML=rows.map(a=>{const ch=a.cur-a.start,n=d90(a.id);return `<tr data-a="${a.id}"><td class="an" data-l="Account"><b>${esc(a.name)}</b><small>${esc(a.prod)}</small></td><td data-l="Region">${esc(a.reg)}</td><td class="r num" data-l="ARR">${money(a.cur)}</td><td class="r num" data-l="vs start" style="color:${ch<0?'var(--acc)':ch>0?'var(--good)':'var(--mute)'}">${ch>0?'+':ch<0?'−':''}${ch?money(Math.abs(ch)):'flat'}</td><td class="num" data-l="Renewal">${a.churned?'Lapsed':fmtD(a.ren)+' · '+days(a.ren)+'d'}</td><td data-l="Health">${hl(a)}</td><td data-l="Decisions, 90d"><span class="dec">${[0,1,2].map(i=>`<i class="pip ${i<n?'':'z'}"></i>`).join('')} ${n}</span></td><td class="r num" data-l="Value informed">${val(a.id)?money(val(a.id)):'None'}</td><td data-l="Next step">${esc(a.next)}</td><td data-l=""><span class="opn">Open →</span></td></tr>`}).join('')||'<tr><td colspan="10">No accounts match. Clear the search or pick "All".</td></tr>';
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){F=b.dataset.f;renderAccounts()}});
+$('q').addEventListener('input',()=>{if(cur!=='accounts')location.hash='accounts';renderAccounts()});
+
+/* Drawer */
+function openAcct(id){
+ const a=acct(id);if(!a)return;const ds=decOf(id).sort((x,y)=>y.d.localeCompare(x.d)),e=EXP.find(x=>x.a===id),tv=val(id),sg=SIG.filter(s=>s.a===id);
+ $('drawer').innerHTML=`<div class="dhd"><div><p class="sample" style="margin:0 0 4px">${esc(a.reg)} · ${esc(a.prod)}</p><h2>${esc(a.name)}</h2></div><button class="x" id="dX" type="button">Close ✕</button></div>
+ <div style="margin-top:10px">${hl(a)} <span class="sample">Sponsor: ${esc(a.sponsor)}</span></div>
+ <div class="dstats"><div><span>ARR now</span><b class="num">${money(a.cur)}</b></div><div><span>${a.churned?'Lapsed':'Renews in'}</span><b class="num">${a.churned?fmtD(a.ren):days(a.ren)+' days'}</b></div><div><span>Value informed</span><b class="num">${tv?money(tv):'$0'}</b></div></div>
+ ${a.cur?`<div class="box"><b>${(tv/a.cur).toFixed(1)}x</b> the contract value in customer decisions this year. ${tv>=a.cur?'This is the renewal story.':'Not enough proof for renewal yet.'}</div>`:''}
+ ${a.why?`<div class="sec"><h3>Why it is at risk</h3><ul class="why">${a.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div><div class="sec"><h3>Save plan</h3><ol class="why">${a.save.map(w=>`<li>${esc(w)}</li>`).join('')}</ol></div>`:''}
+ ${sg.length?`<div class="sec"><h3>Signal waiting for a check-in</h3>${sg.map(s=>`<div class="box"><b>${esc(s.k)}, ${fmtD(s.d)}</b><br>${esc(s.t)}<br><button class="btn sm pri" type="button" data-sig="${s.id}" style="margin-top:8px">Log the outcome</button></div>`).join('')}</div>`:''}
+ <div class="sec"><h3>Decisions on record</h3>${ds.length?ds.map(d=>`<div class="li" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px"><b>${esc(d.t)}</b><b class="num">${money(+d.v)}</b></div><span>${esc(d.c)}</span>${trail(d)}<div style="margin-top:6px"><span class="chip ${d.s==='confirmed'?'c-good':'c-mute'}">${d.s==='confirmed'?'Signed off by customer':'Estimated'}</span></div></div>`).join(''):'<div class="box">No decisions on record. This is the account to call.</div>'}</div>
+ ${a.visit?`<div class="sec"><h3>Next visit</h3><div class="box"><b>${a.visit}, ${esc(a.city)}.</b> ${esc(a.purpose)}</div></div>`:''}
+ ${e?`<div class="sec"><h3>Next purchase</h3><div class="box"><b>${esc(e.p)}, ${money(e.v)}</b><br><span class="sample">${STG[e.st]} · ${esc(e.src)}</span></div></div>`:''}
+ <div class="sec"><h3>Next step</h3><div class="box">${esc(a.next)}</div></div>
+ ${a.churned?'':`<button class="btn pri" id="dLog" type="button" style="margin-top:18px;width:100%;justify-content:center;height:46px">+ Log a decision for ${esc(a.name)}</button>`}`;
+ $('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').scrollTop=0;
+ $('dX').onclick=closeDrawer;const l=$('dLog');if(l)l.onclick=()=>{closeDrawer();goLog(id)};
+}
+function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on')}
+$('scrim').onclick=closeDrawer;
+document.addEventListener('click',e=>{if(e.target.closest('.info'))return;const sb=e.target.closest('[data-sig]');if(sb){closeDrawer();goSig(sb.dataset.sig);return}const r=e.target.closest('[data-a]');if(r&&!e.target.closest('#drawer'))openAcct(r.dataset.a)});
+
+/* Pilots */
+function renderPilots(){
+ const c=calc();$('convNote').textContent=`${H.won} converted, ${H.lost} lost, ${c.pc.toFixed(0)}% vs ${T.pc}% target`;
+ $('hist').innerHTML=Array.from({length:H.won},()=>'<i style="background:var(--acc)" title="Converted"></i>').join('')+Array.from({length:H.lost},()=>'<i style="background:var(--line)" title="Did not convert"></i>').join('');
+ $('pilotGrid').innerHTML=P.map(p=>{const met=p.crit.filter(x=>x[1]).length,all=met===p.crit.length;return `<div class="panel pc"><div class="hd"><div><h3>${esc(p.name)}</h3><span class="sample">${esc(p.prod)} · ${esc(p.reg)}</span></div><span class="chip ${all?'c-good':'c-warn'}">${all?'Ready to convert':met+' of '+p.crit.length+' met'}</span></div>
+ <div class="meta"><div><span>Decision date</span><b class="num">${fmtD(p.dd)}</b> · ${days(p.dd)}d</div><div><span>Proposed ARR</span><b class="num">${money(p.arr)}</b></div><div><span>Conversion owner</span>${esc(p.own)}</div><div><span>Agreed at kickoff</span>Yes, in writing</div></div>
+ <div class="prog"><i style="width:${met/p.crit.length*100}%"></i></div>
+ ${p.crit.map((x,i)=>`<label class="crit ${x[1]?'done':''}"><input type="checkbox" data-c="${p.id}:${i}" ${x[1]?'checked':''}>${esc(x[0])}</label>`).join('')}
+ ${all?`<button class="btn pri" data-conv="${p.id}" type="button" style="justify-content:center;height:46px">Convert to recurring, ${money(p.arr)} ARR</button>`:`<p class="convnote">${p.crit.length-met} criterion${p.crit.length-met>1?'s':''} left before this pilot can convert.</p>`}</div>`}).join('')||'<div class="panel">No live pilots. Every one reached its decision.</div>';
+ $('ctPilots').textContent=P.length||'';
+}
+$('pilotGrid').addEventListener('change',e=>{const k=e.target.dataset.c;if(!k)return;const[id,i]=k.split(':');const p=P.find(p=>p.id===id);p.crit[i][1]=e.target.checked?1:0;renderPilots();renderMonday();if(p.crit.every(x=>x[1])){setPose('cheer',1800);bubble(`${p.name} met every criterion. Time to convert!`)}});
+$('pilotGrid').addEventListener('click',e=>{const id=e.target.dataset.conv;if(!id)return;const i=P.findIndex(p=>p.id===id),p=P[i];P.splice(i,1);H.won++;A.push({id:p.id,name:p.name,prod:p.prod.replace(' pilot',''),reg:p.reg,start:0,cur:p.arr,ren:'2027-12-31',h:80,sponsor:'New account',next:'Kickoff with written success plan',visit:'',city:'',purpose:''});renderAll();setPose('cheer',2200);bubble(`${p.name} is now recurring. Pilot conversion is ${calc().pc.toFixed(0)}%!`);toast(`${p.name} converted. It now appears in Accounts.`)});
+
+/* Decisions */
+let fromSig=null;
+function renderDecisions(){
+ const keep=$('fA').value;
+ $('fA').innerHTML=A.filter(a=>!a.churned).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');if(keep)$('fA').value=keep;
+ $('sigs').innerHTML=SIG.map(s=>`<div class="sig"><div><b>${esc(acct(s.a).name)}</b> · <span class="sample">${esc(s.k)}, ${fmtD(s.d)}</span><p>${esc(s.t)}. Check in with ${esc(s.who)}.</p></div><button class="btn sm pri" type="button" data-sig="${s.id}">Log outcome</button></div>`).join('')||'<p class="sample" style="margin:0">No signals waiting. Every one has a check-in.</p>';
+ $('ctSig').textContent=SIG.length||'';
+ const ds=[...DEC].sort((x,y)=>y.d.localeCompare(x.d)),tot=ds.reduce((s,d)=>s+ +d.v,0);
+ $('feedSum').textContent=`${ds.length} decisions · ${money(tot)}`;
+ $('feed').innerHTML=ds.map(d=>`<div class="fe ${d.fresh?'new':''}"><div class="dt">${fmtD(d.d)}</div><div><b>${esc(d.t)}</b><p>${esc(acct(d.a)?.name||'')} · ${esc(d.c)}</p>${trail(d)}</div><div><div class="v num">${money(+d.v)}</div><span class="chip ${d.s==='confirmed'?'c-good':'c-mute'}">${d.s==='confirmed'?'Signed off':'Estimated'}</span></div></div>`).join('');
+}
+function goLog(id){location.hash='decisions';route();if(id)$('fA').value=id;fromSig=null;$('fromSig').classList.remove('on');$('logForm').scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>$('fD').focus({preventScroll:true}),350)}
+function goSig(sid){const s=SIG.find(x=>x.id===sid);if(!s)return;location.hash='decisions';route();fromSig=sid;$('fA').value=s.a;$('fT').value=s.k;$('fO').value=s.who;$('fromSig').innerHTML=`Logging the outcome of <b>${esc(s.k)}</b> on ${fmtD(s.d)} for ${esc(acct(s.a).name)}. Fill in what they told you in the check-in.`;$('fromSig').classList.add('on');$('logForm').scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>$('fD').focus({preventScroll:true}),350);setPose('point',1600)}
+$('logForm').addEventListener('submit',e=>{e.preventDefault();const t=new Date(),ds0=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`,ds=ds0<'2026-12-08'?'2026-12-08':ds0;
+ const s=fromSig&&SIG.find(x=>x.id===fromSig);
+ DEC.forEach(d=>delete d.fresh);
+ const nd={a:$('fA').value,d:ds,t:$('fD').value.trim(),o:$('fO').value.trim(),c:$('fC').value.trim(),v:Math.max(0,+$('fV').value||0),s:document.querySelector('[name=fS]:checked').value,tr:$('fT').value,td:s?s.d:'',fresh:true};
+ DEC.push(nd);if(s)SIG=SIG.filter(x=>x.id!==s.id);fromSig=null;$('fromSig').classList.remove('on');
+ save();e.target.reset();renderAll();setPose('cheer',2200);bubble(`Logged! ${money(nd.v)} more proof for ${acct(nd.a).name}'s renewal.`);toast(`Saved to ${acct(nd.a).name}. The Monday numbers are updated.`)});
+$('logBtn').onclick=()=>goLog();
+
+/* Expansion */
+function renderExpansion(){
+ const tot=EXP.reduce((s,e)=>s+e.v,0),c=calc();
+ $('exTitle').textContent=`${money(tot)} of expansion in play, enough to lift NRR to ${((c.arr+tot)/c.start*100).toFixed(0)}%`;
+ $('expList').innerHTML=EXP.map(e=>`<div class="ex" data-a="${e.a}"><div><b>${esc(acct(e.a).name)}</b><small>${esc(e.p)}</small></div><div><small>Source</small>${esc(e.src)}</div><div class="num" style="text-align:right"><b>${money(e.v)}</b><small>close ${fmtD(e.close)}</small></div><div class="sc"><div class="stages">${STG.map((s,i)=>`<i class="${i<=e.st?'f':''}" title="${s}"></i>`).join('')}</div><div class="stl"><span>Stage: <b style="color:var(--ink)">${STG[e.st]}</b></span><span>${e.st+1} of 4</span></div></div></div>`).join('');
+}
+
+/* Routing */
+let cur='monday';
+function route(){const v=(location.hash||'#monday').slice(1);cur=['monday','accounts','pilots','decisions','expansion'].includes(v)?v:'monday';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+cur));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));if(cur==='monday')requestAnimationFrame(drawChart)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+function renderAll(){renderMonday();renderAccounts();renderPilots();renderDecisions();renderExpansion()}
+
+let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3000)}
+
+/* Chat */
+const Q=['Which renewal should I worry about?','How do you know what they decided?','Which pilot is closest to converting?','Give me the Monday summary','What did we earn Kestrel this year?'];
+function answer(q){q=q.toLowerCase();const c=calc();
+ if(/how.*(know|decid)|where.*decision|track/.test(q))return `Two halves. The product tells me when: a Sena Decision Maker run, a simulation or a delivered capture shows up as a signal. The customer tells me what: I book a 15-minute check-in with the person who owns the call and ask what they decided, what the data changed and what it is worth. It stays "estimated" until they sign it off. ${SIG.length} signals are waiting for a check-in right now.`;
+ if(/risk|worry|renew|save|churn/.test(q)){const r=A.filter(a=>!a.churned&&a.h<60).sort((a,b)=>days(a.ren)-days(b.ren))[0];return r?`${r.name}. It renews in ${days(r.ren)} days at ${money(r.cur)}, health ${r.h}. ${r.why[0]}. First move: ${r.save[0].toLowerCase()}.`:'Nothing under 60 health right now.'}
+ if(/pilot|convert/.test(q)){const p=[...P].sort((a,b)=>b.crit.filter(x=>x[1]).length/b.crit.length-a.crit.filter(x=>x[1]).length/a.crit.length)[0];if(!p)return 'No live pilots. Every one has reached its decision.';const m=p.crit.filter(x=>x[1]).length;return `${p.name}. ${m} of ${p.crit.length} written criteria are met, decision on ${fmtD(p.dd)}. ${m===p.crit.length?'Ready to convert at '+money(p.arr)+'. Head to Pilots and click the red button.':'Still open: '+p.crit.find(x=>!x[1])[0].toLowerCase()+'.'}`}
+ const hit=A.find(a=>q.includes(a.name.toLowerCase().split(' ')[0]));
+ if(hit){const v=val(hit.id),n=decOf(hit.id).length;return `${hit.name}: ${n} decision${n===1?'':'s'} logged, worth ${money(v)}${hit.cur?', or '+(v/hit.cur).toFixed(1)+'x their '+money(hit.cur)+' contract':''}. ${decOf(hit.id).filter(d=>d.s==='confirmed').length} signed off by the customer.`}
+ if(/summary|monday|week|number|nrr|grr/.test(q))return `GRR ${c.grr.toFixed(1)}% (target ${T.grr}%), NRR ${c.nrr.toFixed(1)}% (target ${T.nrr}%), pilot conversion ${c.pc.toFixed(0)}% (target ${T.pc}%). ${A.filter(a=>!a.churned&&a.h<60).length} accounts need a save plan, ${P.length} pilots are live, ${SIG.length} check-ins to book and ${money(EXP.reduce((s,e)=>s+e.v,0))} of expansion open.`;
+ if(/value|earn|worth/.test(q)){const tv=DEC.reduce((s,d)=>s+ +d.v,0);return `${DEC.length} decisions logged this year, worth ${money(tv)}. That is ${(tv/c.arr).toFixed(1)}x the book's ARR.`}
+ if(/expan|upsell|grow/.test(q))return `${EXP.length} expansions open, ${money(EXP.reduce((s,e)=>s+e.v,0))} total. Brightwell's Sena seats are closest, already in contract.`;
+ if(/saran|who built|built this/.test(q))return "Saran Renganath built this prototype to show how he would run Customer Success at Rwazi. He has 8+ years in customer success.";if(/who are you|your name|tilly|receipt/.test(q))return "I'm Tilly, a receipt. Rwazi's data starts with real receipts people share with consent, and every one gets checked before it counts. I do the same here: every account, pilot and decision, on record and checked.";
+ return "I only know this sample book. Try a renewal, a pilot, an account name, or ask how we know what customers decided.";}
+function say(t,who){const m=document.createElement('div');m.className='m '+who;m.textContent=t;$('msgs').appendChild(m);$('msgs').scrollTop=1e6}
+function ask(t){say(t,'u');const ty=document.createElement('div');ty.className='m t typing';ty.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(ty);$('msgs').scrollTop=1e6;setPose('think');setTimeout(()=>{ty.remove();say(answer(t),'t');setPose('point',1200)},650)}
+$('sugg').innerHTML=Q.map(q=>`<button type="button">${q}</button>`).join('');
+$('sugg').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
+$('cin').onsubmit=e=>{e.preventDefault();const v=$('cq').value.trim();if(v){ask(v);$('cq').value=''}};
+let greeted=false;
+function openChat(){$('chat').classList.add('on');$('bub').classList.remove('on');setPose('wave',1500);if(!greeted){greeted=true;say("Hey, I'm Tilly! Receipts are where Rwazi's data starts, so I keep the receipts here too: every account, pilot and decision in this book. Tap a question below or type your own.",'t')}}
+$('bbtn').onclick=()=>$('chat').classList.contains('on')?($('chat').classList.remove('on'),setPose('idle')):openChat();
+$('chX').onclick=()=>{$('chat').classList.remove('on');setPose('idle')};
+
+/* Welcome */
+if(store.get('mn_hidewel')==='1')$('welcome').style.display='none';
+$('wHide').onclick=()=>{$('welcome').style.display='none';store.set('mn_hidewel','1')};
+
+/* Tour */
+const S=[
+{v:'monday',p:'wave',t:"Hi, I'm Tilly",b:"Welcome to Monday, a retention product Saran Renganath built for the Director of Customer Success role at Rwazi. Give me a minute and I'll walk you through it. Use the arrow keys or the buttons."},
+{v:'monday',s:'#kpis',p:'point',t:'One objective, three numbers',b:'Gross retention, net retention and pilot conversion, against targets agreed in writing. Red means below target. Every ? button explains a number in plain words.'},
+{v:'monday',s:'#trend',p:'point',t:'Twelve weeks of dollar retention',b:'NRR climbs with expansion. GRR dropped when Ostra Telecom left. The chart reads straight from the account record.'},
+{v:'monday',s:'#watch',p:'think',t:'Save plans before renewal day',b:'Any account under 60 health gets a written save plan, well before the renewal conversation. Click a card to open its record.'},
+{v:'monday',s:'#insight',p:'point',t:'The pattern behind churn',b:'Accounts that keep logging decisions stay healthy. The at-risk ones went quiet first, and the one that left had nothing on record.'},
+{v:'accounts',s:'#acctTable',p:'point',t:'The account record',b:'Revenue, renewal date, health, decisions in the last 90 days, value informed and the next step for every account. Click any row.'},
+{v:'accounts',s:'#drawer',open:'hal',p:'think',t:'Every account tells its story',b:'Halden renews in 52 days. You see why it is at risk, the save plan, the decision that proves value and the purpose of the next visit.'},
+{v:'pilots',s:'#pilotGrid',p:'point',t:'Pilots with a decision date',b:'Criteria are written at kickoff and ticked when the customer confirms them. When all are met, the red button converts the pilot.'},
+{v:'decisions',s:'#flow',p:'think',t:'How we know what they decided',b:'The product shows when a decision is close. A 15-minute check-in tells us what they decided. The customer signs off the value.'},
+{v:'decisions',s:'#sigList',p:'point',t:'Signals become check-ins',b:'Click "Log outcome" on a signal. The form fills in the account, the trigger and the owner, and you add what they told you.'},
+{v:'expansion',s:'#expList',p:'point',t:'The next purchase, by account',b:'Expansion opened in capability sessions and on-site reviews, carried to close with Monetization.'},
+{v:'monday',s:'#buddy',p:'wave',t:'Ask me anything',b:"I'll be in the corner. Ask about a renewal, a pilot or an account by name, and I answer from the record."},
+{v:'monday',p:'cheer',t:"That's the tour!",b:'Built to be run, not admired. Every account and figure here is sample data. Thanks for taking a look.'}
+];
+let si=0;const tc=$('tcard'),sp=$('spot');
+function tShow(){const st=S[si];closeDrawer();$('chat').classList.remove('on');pop.classList.remove('on');if(location.hash.slice(1)!==st.v){location.hash=st.v;route()}window.scrollTo(0,0);if(st.open)openAcct(st.open);
+ $('tblock').classList.add('on');
+ const last=si===S.length-1;
+ tc.innerHTML=`<div class="tt"><div class="tm">${MAS(st.p)}</div><div><div class="step">Step ${si+1} of ${S.length}</div><h3>${st.t}</h3><p>${st.b}</p></div></div><div class="tnav"><span class="dots">${S.map((_,i)=>`<i class="${i===si?'on':''}"></i>`).join('')}</span>${last?'':'<button class="sk" id="tSk" type="button">Skip tour</button>'}${si?'<button class="btn" id="tPv" type="button">Back</button>':''}<button class="btn pri" id="tNx" type="button">${last?'Start exploring':si?'Next':'Show me'}</button></div>`;
+ tc.className='tcard on'+(st.s?'':' center');$('tdim').classList.toggle('on',!st.s);
+ $('tNx').onclick=()=>{if(last)tEnd();else{si++;tShow()}};if($('tPv'))$('tPv').onclick=()=>{si--;tShow()};if($('tSk'))$('tSk').onclick=tEnd;
+ $('tNx').focus({preventScroll:true});setTimeout(tPlace,st.open?320:80)}
+function tPlace(){const st=S[si];if(!tc.classList.contains('on'))return;if(!st.s){sp.style.display='none';return}const el=document.querySelector(st.s);if(!el)return;
+ if(!['#drawer','#buddy'].includes(st.s)){const r0=el.getBoundingClientRect();if(r0.top<70||r0.bottom>innerHeight-20)el.scrollIntoView({block:r0.height>innerHeight*.6?'start':'center'})}
+ const r=el.getBoundingClientRect(),pad=6;sp.style.display='block';sp.style.top=Math.max(4,r.top-pad)+'px';sp.style.left=Math.max(4,r.left-pad)+'px';sp.style.width=Math.min(innerWidth-8,r.width+pad*2)+'px';sp.style.height=Math.min(innerHeight-8-Math.max(0,r.top-pad),r.height+pad*2)+'px';
+ if(innerWidth<=640)return;const cw=tc.offsetWidth,ch=tc.offsetHeight;let top,left;
+ if(st.s==='#drawer'){left=Math.max(16,r.left-cw-20);top=120}
+ else if(r.bottom+ch+24<innerHeight){top=r.bottom+16;left=r.left}
+ else if(r.top-ch-24>0){top=r.top-ch-16;left=r.left+r.width-cw}
+ else{top=innerHeight-ch-24;left=r.left+r.width-cw}
+ tc.style.top=top+'px';tc.style.left=Math.min(Math.max(16,left),innerWidth-cw-16)+'px'}
+function tEnd(){tc.className='tcard';sp.style.display='none';$('tdim').classList.remove('on');$('tblock').classList.remove('on');closeDrawer();location.hash='monday';route();window.scrollTo(0,0);store.set('mn_tour2','1');setPose('wave',1800);setTimeout(()=>bubble('Click me any time you have a question.',5000),300)}
+const startTour=()=>{si=0;tShow()};
+$('tourBtn').onclick=startTour;$('wTour').onclick=startTour;
+addEventListener('resize',()=>setTimeout(tPlace,50));
+document.addEventListener('keydown',e=>{if(!tc.classList.contains('on')){if(e.key==='Escape'){closeDrawer();$('chat').classList.remove('on');pop.classList.remove('on')}return}if(e.key==='Escape')tEnd();if(e.key==='ArrowRight'&&si<S.length-1){si++;tShow()}if(e.key==='ArrowLeft'&&si>0){si--;tShow()}});
+
+renderAll();route();
+if(store.get('mn_tour2')!=='1')setTimeout(startTour,600);else setTimeout(()=>bubble('Hi! Click me if you have a question.'),900);
+}
+</script>
+</body>
+</html>
