@@ -113,7 +113,9 @@ button{cursor:pointer}
 .welcome ol{margin:6px 0 0;padding-left:20px;font-size:14.5px}
 .welcome .acts{display:flex;flex-direction:column;gap:8px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surf);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
-.kpi{padding:18px 20px;border-left:1px solid var(--line)}
+.kpi{padding:18px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.kpi .bar{margin-top:auto!important}
+.kpi .d{margin-bottom:12px}
 .kpi:first-child{border-left:0}
 .kpi .l{font-weight:600;font-size:14px;display:flex;align-items:center}
 .kpi .fig-n{font-size:clamp(34px,4vw,48px);font-weight:800;line-height:1.05;margin:6px 0 4px}
@@ -123,7 +125,8 @@ button{cursor:pointer}
 .kpi .bar b{position:absolute;top:-4px;width:2px;height:14px;background:var(--acc)}
 .kpi.alert .fig-n{color:var(--acc)}
 .grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
-.fig{position:relative;min-height:300px}
+.fig{position:relative;min-height:300px;flex:1}
+#trend{display:flex;flex-direction:column}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:13px Inter,sans-serif;fill:var(--mute)}
 .lg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
@@ -140,18 +143,20 @@ button{cursor:pointer}
 .insight .fig-n{font-size:clamp(30px,4vw,44px);font-weight:800;color:#FFF8F0}
 .insight p{margin:0;color:#e9e1d6;max-width:720px}
 .insight p b{color:#FFF8F0}
-.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.mini{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+@media(min-width:1180px){.mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.li>:first-child{min-width:0}.li>:last-child{flex:none}
+.panel h3>span{display:inline-flex;align-items:center}
 .li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
 .li:first-of-type{border-top:0}
 .li span{color:var(--mute)}
-@media(max-width:1100px){.mini{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:900px){.grid2,.mini{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi{border-left:0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0}.insight,.welcome{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-monday">
   <div class="welcome" id="welcome">
-    <div><h2>What you are looking at</h2>A working prototype of how I would run Customer Success at Rwazi, built around one idea: keep receipts on what Rwazi earns each customer, in dollars. Every account is sample data. Three things to try:
-      <ol><li>Click an at-risk account to open its full record and save plan.</li><li>Open the Decision log and turn a product signal into a logged decision.</li><li>Ask Tilly, the guide in the corner, a question, like "Which renewal should I worry about?"</li></ol></div>
+    <div><h2>What you are looking at</h2>A working prototype of how I would run Customer Success at Rwazi: keep receipts on what Rwazi earns each customer, in dollars. All accounts are sample data. Try three things:
+      <ol><li>Open an at-risk account and its save plan.</li><li>Turn a product signal into a logged decision.</li><li>Ask Tilly, bottom right, "Which renewal should I worry about?"</li></ol></div>
     <div class="acts"><button class="btn pri" id="wTour" type="button">▶ Start the 1-minute tour</button><button class="btn" id="wHide" type="button">Hide this note</button></div>
   </div>
   <div class="vh"><div><h1 id="mTitle">Monday</h1><p>Three numbers tell me if CS worked this week: dollars kept, dollars grown, pilots turned into contracts. Tap any <span class="info" style="margin:0 2px" aria-hidden="true">?</span> for a plain explanation.</p></div><span class="sample">Sample book of 8 accounts and 3 live pilots</span></div>
@@ -162,9 +167,9 @@ button{cursor:pointer}
   </div>
   <div class="insight" id="insight"></div>
   <div class="mini">
-    <div class="panel" id="sigPanel"><h3><span>Check-ins to book<button class="info" type="button" data-tip="signals">?</button></span><small>from product signals</small></h3><div id="sigMini"></div></div>
+    <div class="panel" id="sigPanel"><h3><span>Check-ins to book<button class="info" type="button" data-tip="signals">?</button></span><small>from signals</small></h3><div id="sigMini"></div></div>
     <div class="panel"><h3>Pilot decisions due <small>next 45 days</small></h3><div id="dueList"></div></div>
-    <div class="panel"><h3>On-site this month <small>and why we are going</small></h3><div id="visitList"></div></div>
+    <div class="panel"><h3>On-site this month <small>with purpose</small></h3><div id="visitList"></div></div>
   </div>
 </section>
 
@@ -175,7 +180,10 @@ td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
 tbody tr{cursor:pointer}
 tbody tr:hover td{background:color-mix(in srgb,var(--acc) 5%,transparent)}
 td.r,th.r{text-align:right}
+.an{min-width:190px}
 .an b{font-weight:600;display:block}
+.nxs{min-width:170px;max-width:230px}
+td small{font-size:12.5px}
 .an small{color:var(--mute)}
 .dec{display:inline-flex;align-items:center;gap:6px}
 .dec .pip{width:8px;height:8px;border-radius:50%;background:var(--acc)}
@@ -188,8 +196,8 @@ td.r,th.r{text-align:right}
 @media(max-width:760px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}.stack td.an{display:block;text-align:left}.stack td.an::before{content:none}}
 </style>
 <section class="view" id="v-accounts">
-  <div class="vh"><div><h1>The account record</h1><p>One row per customer: what they pay, how much they use, what Rwazi helped them decide and what happens next. Sales and finance read the same record, so nobody argues about the ARR number.</p><div class="how"><b>How to use</b><span>Click any row to open the full record. Use the filters to show one region or only at-risk accounts. The search box at the top finds an account by name.</span></div></div><div class="filters" id="filters"></div></div>
-  <div class="panel scroll" id="acctTable" style="padding:6px 8px"><table class="stack"><thead><tr><th>Account</th><th>Region</th><th class="r">ARR</th><th>Active users/wk <button class="info" type="button" data-tip="usage">?</button></th><th>Renewal</th><th>Health <button class="info" type="button" data-tip="health">?</button></th><th>Decisions, 90d <button class="info" type="button" data-tip="decisions">?</button></th><th class="r">Value informed <button class="info" type="button" data-tip="value">?</button></th><th>Next step</th><th></th></tr></thead><tbody id="acctBody"></tbody></table></div>
+  <div class="vh"><div><h1>The account record</h1><p>One row per customer: what they pay, how much they use and what Rwazi helped them decide. Open a row for the next step. Sales and finance read the same record.</p><div class="how"><b>How to use</b><span>Click a row to open the full record. Filter by region, or show only at-risk accounts.</span></div></div><div class="filters" id="filters"></div></div>
+  <div class="panel scroll" id="acctTable" style="padding:6px 8px"><table class="stack"><thead><tr><th>Account</th><th class="r">ARR</th><th>Users/wk <button class="info" type="button" data-tip="usage">?</button></th><th>Renewal</th><th>Health <button class="info" type="button" data-tip="health">?</button></th><th>Decisions <button class="info" type="button" data-tip="decisions">?</button></th><th class="r">Value <button class="info" type="button" data-tip="value">?</button></th></tr></thead><tbody id="acctBody"></tbody></table></div>
   <p class="sample" style="margin-top:10px">All accounts are sample data.</p>
 </section>
 
@@ -198,6 +206,8 @@ td.r,th.r{text-align:right}
 .pc{display:flex;flex-direction:column;gap:12px}
 .pc .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .pc h3{margin:0;font-size:18px}
+.sub1{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc>:last-child{margin-top:auto}
 .pc .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px}
 .pc .meta span{display:block;color:var(--mute);font-size:12.5px}
 .crit{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;background:var(--bg);min-height:44px}
@@ -211,7 +221,7 @@ td.r,th.r{text-align:right}
 @media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-pilots">
-  <div class="vh"><div><h1>Pilots with written criteria</h1><p>A pilot is a sale with a deadline. Before kickoff, the customer writes down what success looks like and the date they will decide, and one person on our side owns getting to yes.</p><div class="how"><b>How to use</b><span>Tick a criterion when the customer confirms it. When all criteria are met, the red button appears: click it to convert the pilot into a recurring account and watch the pilot conversion number update.</span></div></div></div>
+  <div class="vh"><div><h1>Pilots with written criteria</h1><p>A pilot is a sale with a deadline. What success looks like and the decision date are written down before kickoff, and one person owns the yes.</p><div class="how"><b>How to use</b><span>Tick a criterion when the customer confirms it. When all are met, convert the pilot with the red button.</span></div></div></div>
   <div class="panel" style="margin-bottom:16px"><h3><span>Pilot outcomes this year<button class="info" type="button" data-tip="pilot">?</button></span><small id="convNote"></small></h3><div class="hist" id="hist"></div><p class="sample" style="margin:0">Each square is one pilot that reached its decision date. Red converted, grey did not.</p></div>
   <div class="pgrid" id="pilotGrid"></div>
 </section>
@@ -289,7 +299,7 @@ form textarea{min-height:70px;resize:vertical}
 .stages i{flex:1;height:8px;border-radius:4px;background:var(--line)}
 .stages i.f{background:var(--acc)}
 .stl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
-@media(max-width:760px){.ex{grid-template-columns:minmax(0,1fr) auto}.ex .sc{grid-column:1/-1}}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'n v' 's s' 'b b';row-gap:8px}.ex .en{grid-area:n}.ex .ev{grid-area:v}.ex .es{grid-area:s}.ex .sc{grid-area:b}}
 </style>
 
 <style>
@@ -307,7 +317,7 @@ form textarea{min-height:70px;resize:vertical}
 @media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-sessions">
-  <div class="vh"><div><h1 id="seTitle">Sessions</h1><p>Getting customers live fast, training the people who actually use the product, and briefing each account on new products that match the decisions they already make.</p><div class="how"><b>How to use</b><span>In the grid, a tick means the account was briefed. A red "Book briefing" button means the product fits a decision they make often (hover or tap for why). Click it to mark the briefing as booked.</span></div></div></div>
+  <div class="vh"><div><h1 id="seTitle">Sessions</h1><p>Get customers live fast, train the people who use it, and brief each account only on products that fit decisions they already make.</p><div class="how"><b>How to use</b><span>A tick means briefed. A red button means the product fits a decision they make often. Hover for why, click to book.</span></div></div></div>
   <div class="panel scroll" id="matrix" style="padding:10px 12px"><h3 style="padding:4px 6px 0">Product briefings by account <small>fit comes from each account's decision log</small></h3><table class="mx"><thead><tr id="mxHead"></tr></thead><tbody id="mxBody"></tbody></table></div>
   <div class="sgrid">
     <div class="panel"><h3>Signature to live <small id="onbMed"></small></h3><div id="onb"></div></div>
@@ -329,7 +339,7 @@ form textarea{min-height:70px;resize:vertical}
 @media(max-width:800px){.lad{grid-template-columns:repeat(2,minmax(0,1fr))}.rc{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-receipts">
-  <div class="vh"><div><h1 id="rcTitle">Receipts</h1><p>Rwazi's data starts with receipts. So does proof. Every decision a customer signs off can become a reference, then a case study sales can actually use.</p><div class="how"><b>How to use</b><span>Each signed-off decision climbs four steps. Click "Move to next step" when it happens. Logging a new signed-off decision adds it here automatically.</span></div></div></div>
+  <div class="vh"><div><h1 id="rcTitle">Receipts</h1><p>Rwazi's data starts with receipts. So does proof. Every decision a customer signs off can become a reference, then a case study sales can actually use.</p><div class="how"><b>How to use</b><span>Click "Move to next step" as each one happens. New signed-off decisions appear here on their own.</span></div></div></div>
   <div class="lad" id="ladder"></div>
   <div class="panel" id="rcList"></div>
 </section>
@@ -338,7 +348,7 @@ form textarea{min-height:70px;resize:vertical}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .rcol h3{font-size:18px;margin-bottom:2px}
 .rcol .sub{font-size:13.5px;color:var(--mute);margin-bottom:12px}
-.ri{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.ri{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
 .ri:first-of-type{border-top:0}
 .ri .ck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:1.5px solid var(--line);color:var(--mute)}
 .ri.done .ck{background:var(--good);border-color:var(--good);color:#fff}
@@ -357,13 +367,13 @@ form textarea{min-height:70px;resize:vertical}
 @media(max-width:1000px){.rgrid,.tgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-ramp">
-  <div class="vh"><div><h1 id="rpTitle">First 90 days</h1><p>How I would ramp: learn the book, stop the leaks, then prove it in dollars. Each line checks itself against the data in this product, so the plan cannot drift into a slide.</p></div></div>
+  <div class="vh"><div><h1 id="rpTitle">First 90 days</h1><p>Learn the book, stop the leaks, prove it in dollars. Each line checks itself against the data here, so the plan cannot drift into a slide.</p></div></div>
   <div class="panel" id="ramp"><div class="rprog"><b id="rpPct" class="num" style="font:800 28px Manrope,sans-serif"></b><div class="budget"><i id="rpBar" style="background:var(--acc)"></i></div></div><div class="rgrid" id="rgrid"></div></div>
   <div class="tgrid" id="team"></div>
 </section>
 
 <section class="view" id="v-expansion">
-  <div class="vh"><div><h1 id="exTitle">Expansion pipeline</h1><p>Where each account buys next, which conversation started it, and who on the sales side closes it with us.</p><div class="how"><b>How to read it</b><span>The four bars are the stages: discovery, qualified, proposal, in contract. "Started in" shows the conversation that opened the deal, and who in sales closes it with us. Click a row to open that account.</span></div></div></div>
+  <div class="vh"><div><h1 id="exTitle">Expansion pipeline</h1><p>Where each account buys next, which conversation started it, and who on the sales side closes it with us.</p><div class="how"><b>How to read it</b><span>Bars show the stage: discovery, qualified, proposal, in contract. Click a row to open the account.</span></div></div></div>
   <div class="panel" id="expList"></div>
 </section>
 </div>
@@ -505,10 +515,10 @@ signals:['Product signals','Activity in the product that means a decision is clo
 };
 
 const A=[
-{id:'kes',name:'Kestrel Foods',prod:'Data programme, Sena',reg:'EMEA',start:240000,cur:276000,ren:'2027-03-31',h:82,sponsor:'Head of Insights, Europe',next:'Capability session: Simulations for Q1 pricing',visit:'14 Dec',city:'London',purpose:'Train the category team on price tests before Q1 pricing week.'},
-{id:'hal',name:'Halden Beverages',prod:'Retail mapping',reg:'Africa',start:180000,cur:180000,ren:'2027-01-29',h:46,sponsor:'Head of Trade Marketing, new since Oct',next:'On-site with new sponsor before 19 Dec',visit:'16 Dec',city:'Nairobi',purpose:'Meet the new sponsor and walk through the cooler decision and its outcome.',why:['No decision logged in 71 days','No product signals in 40 days either','Original sponsor moved to a global role'],save:['Book on-site with the new sponsor in Nairobi before 19 Dec','Bring the cooler placement decision, $75K, signed off, as proof','Put their Q1 route-to-market review on the data calendar']},
+{id:'kes',name:'Kestrel Foods',prod:'Data programme, Sena',reg:'EMEA',start:240000,cur:276000,ren:'2027-03-31',h:82,sponsor:'Head of Insights, Europe',next:'Capability session: Simulations for Q1 pricing',visit:'14 Dec',city:'London',purpose:'Price-test training before Q1 pricing week'},
+{id:'hal',name:'Halden Beverages',prod:'Retail mapping',reg:'Africa',start:180000,cur:180000,ren:'2027-01-29',h:46,sponsor:'Head of Trade Marketing, new since Oct',next:'On-site with new sponsor before 19 Dec',visit:'16 Dec',city:'Nairobi',purpose:'Meet the new sponsor, show the cooler win',why:['No decision logged in 71 days','No product signals in 40 days either','Original sponsor moved to a global role'],save:['Book on-site with the new sponsor in Nairobi before 19 Dec','Bring the cooler placement decision, $75K, signed off, as proof','Put their Q1 route-to-market review on the data calendar']},
 {id:'nov',name:'Novapay',prod:'Consumer insights, Sena',reg:'LATAM',start:96000,cur:120000,ren:'2027-06-30',h:76,sponsor:'VP Growth',next:'Check-in on the Brazil simulation',visit:'',city:'',purpose:''},
-{id:'mar',name:'Marrow & Co Home',prod:'Sena',reg:'North America',start:60000,cur:54000,ren:'2027-02-15',h:55,sponsor:'Director, Merchandising',next:'Train 4 more planners on Sena',visit:'11 Dec',city:'Atlanta',purpose:'Train four category planners so usage is not two analysts deep.',why:['Seats cut from 12 to 10 in Sept','Usage sits with two analysts','Last decision logged 67 days ago'],save:['Train four more planners on site in Atlanta','Check in on the spring range Decision Maker run','Log the sofa pause outcome with their finance lead']},
+{id:'mar',name:'Marrow & Co Home',prod:'Sena',reg:'North America',start:60000,cur:54000,ren:'2027-02-15',h:55,sponsor:'Director, Merchandising',next:'Train 4 more planners on Sena',visit:'11 Dec',city:'Atlanta',purpose:'Train four more planners on Sena',why:['Seats cut from 12 to 10 in Sept','Usage sits with two analysts','Last decision logged 67 days ago'],save:['Train four more planners on site in Atlanta','Check in on the spring range Decision Maker run','Log the sofa pause outcome with their finance lead']},
 {id:'bri',name:'Brightwell Personal Care',prod:'Retail mapping, Data programme',reg:'APAC',start:210000,cur:252000,ren:'2027-09-30',h:88,sponsor:'Regional Sales Director',next:'Send Sena seat proposal',visit:'',city:'',purpose:''},
 {id:'ost',name:'Ostra Telecom',prod:'Consumer insights',reg:'Africa',start:72000,cur:0,ren:'2026-11-01',h:0,churned:true,sponsor:'Budget moved to an in-house panel',next:'Win-back review in Q2',visit:'',city:'',purpose:''},
 {id:'sel',name:'Selwyn Spirits',prod:'Data programme',reg:'EMEA',start:150000,cur:150000,ren:'2027-05-20',h:70,sponsor:'Global Insights Manager',next:'Check-in on the duty-free capture',visit:'',city:'',purpose:''},
@@ -606,11 +616,11 @@ function renderMonday(){
  const c=calc(),risk=A.filter(a=>!a.churned&&a.h<60).sort((a,b)=>days(a.ren)-days(b.ren));
  $('mTitle').textContent=`NRR is ${c.nrr.toFixed(0)}%. ${risk[0]?risk[0].name+' is the renewal to save.':'No renewal at risk.'}`;
  const k=(key,l,v,t,d)=>`<div class="kpi ${v<t?'alert':''}"><div class="l">${l}<button class="info" type="button" data-tip="${key}">?</button></div><div class="fig-n num">${v.toFixed(key==='pilot'?0:1)}%</div><div class="d">${d}</div><div class="bar"><i style="width:${Math.min(100,v/(t*1.2)*100)}%"></i><b style="left:${100/1.2}%" title="Target"></b></div></div>`;
- $('kpis').innerHTML=k('grr','Gross revenue retention',c.grr,T.grr,`Target ${T.grr}%. Down ${(GW[0]-c.grr).toFixed(1)} pts in 12 weeks, after Ostra churned`)+k('nrr','Net revenue retention',c.nrr,T.nrr,`Target ${T.nrr}%. Up ${(c.nrr-NW[0]).toFixed(1)} pts in 12 weeks`)+k('pilot','Pilot conversion',c.pc,T.pc,`${H.won} of ${H.won+H.lost} decided pilots converted. Target ${T.pc}%`);
+ $('kpis').innerHTML=k('grr','Gross revenue retention',c.grr,T.grr,`Target ${T.grr}%. Ostra's churn cost ${(GW[0]-c.grr).toFixed(1)} pts`)+k('nrr','Net revenue retention',c.nrr,T.nrr,`Target ${T.nrr}%. Up ${(c.nrr-NW[0]).toFixed(1)} pts in 12 weeks`)+k('pilot','Pilot conversion',c.pc,T.pc,`Target ${T.pc}%. ${H.won} of ${H.won+H.lost} pilots converted`);
  $('watchList').innerHTML=risk.map(a=>`<button class="wi" type="button" data-a="${a.id}"><div class="row"><b>${esc(a.name)}</b>${hl(a)}</div><p>${money(a.cur)} ARR · renews in ${days(a.ren)} days · ${esc(a.why[0])}</p><ol>${a.save.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><span class="open">Open the full record →</span></button>`).join('')||'<p class="sample">No account is under 60 health.</p>';
  const live=A.filter(a=>!a.churned),tv=live.reduce((s,a)=>s+val(a.id),0),withDec=live.filter(a=>lastDec(a.id)!==undefined&&lastDec(a.id)<=60).length;
- $('insight').innerHTML=`<div class="fig-n num">${money(tv)}</div><p><b>Customer decisions informed by Rwazi this year, ${(tv/c.arr).toFixed(1)}x the book's ARR.</b> ${withDec} of ${live.length} live accounts logged a decision in the last 60 days. Both at-risk accounts went quiet first, and Ostra Telecom logged nothing after onboarding before it left.</p>`;
- $('sigMini').innerHTML=SIG.map(s=>`<div class="li"><div><b>${esc(acct(s.a).name)}</b><br><span>${esc(s.k)}, ${fmtD(s.d)}</span></div><button class="btn sm" type="button" data-sig="${s.id}">Log outcome</button></div>`).join('')||'<p class="sample" style="margin:0">Every signal has a check-in. Nice.</p>';
+ $('insight').innerHTML=`<div class="fig-n num">${money(tv)}</div><p><b>Customer decisions informed by Rwazi this year, ${(tv/c.arr).toFixed(1)}x the book's ARR.</b> ${withDec} of ${live.length} accounts logged one in the last 60 days. The at-risk accounts went quiet first. Ostra logged nothing, then left.</p>`;
+ $('sigMini').innerHTML=SIG.map(s=>`<div class="li"><div><b>${esc(acct(s.a).name)}</b><br><span>${esc(s.k.replace('Sena ','').replace('Data capture','Capture'))}, ${fmtD(s.d)}</span></div><button class="btn sm" type="button" data-sig="${s.id}">Log outcome</button></div>`).join('')||'<p class="sample" style="margin:0">Every signal has a check-in. Nice.</p>';
  $('dueList').innerHTML=P.map(p=>`<div class="li"><div><b>${esc(p.name)}</b><br><span>${p.crit.filter(x=>x[1]).length} of ${p.crit.length} criteria met</span></div><div class="num" style="text-align:right">${fmtD(p.dd)}<br><span>${days(p.dd)} days</span></div></div>`).join('')||'<p class="sample" style="margin:0">No pilots due.</p>';
  $('visitList').innerHTML=A.filter(a=>a.visit).map(a=>`<div class="li"><div><b>${esc(a.name)}</b>, ${esc(a.city)}<br><span>${esc(a.purpose)}</span></div><div class="num">${a.visit}</div></div>`).join('');
  drawChart();
@@ -622,7 +632,7 @@ function drawChart(){
  const m={l:40,r:W<520?44:64,t:14,b:28},lo=88,hi=112,x=i=>m.l+i*(W-m.l-m.r)/11,y=v=>m.t+(hi-v)/(hi-lo)*(Hh-m.t-m.b);
  let s='';for(let v=lo;v<=hi;v+=4){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
  [T.grr,T.nrr].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`});
- if(W>=520)s+=`<text x="${m.l+6}" y="${y(T.nrr)-6}">NRR target 110</text><text x="${m.l+6}" y="${y(T.grr)-6}">GRR target 95</text>`;
+ if(W>=520)s+=`<text x="${W-m.r-4}" y="${y(T.nrr)-6}" text-anchor="end">NRR target 110</text><text x="${W-m.r-4}" y="${y(T.grr)-6}" text-anchor="end">GRR target 95</text>`;
  [1,3,5,7,9,11].forEach((i,j)=>{if(W<520&&j%2===0)return;s+=`<text x="${x(i)}" y="${Hh-8}" text-anchor="middle">${['28 Sep','12 Oct','26 Oct','9 Nov','23 Nov','7 Dec'][j]}</text>`});
  const pl=(a,col,w)=>`<polyline fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" points="${a.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
  s+=`<path d="M${x(0)},${y(n[0])} ${n.map((v,i)=>'L'+x(i)+','+y(v)).join(' ')} L${x(11)},${y(lo)} L${x(0)},${y(lo)}Z" fill="var(--acc)" opacity=".07"/>`;
@@ -641,7 +651,7 @@ function renderAccounts(){
  $('filters').innerHTML='<span class="sample">Show:</span>'+regs.map(r=>`<button class="fbtn ${r===F?'on':''}" data-f="${esc(r)}" type="button">${esc(r)}</button>`).join('');
  const q=$('q').value.trim().toLowerCase();
  const rows=A.filter(a=>(F==='All'||a.reg===F||(F==='At risk'&&!a.churned&&a.h<60))&&(!q||a.name.toLowerCase().includes(q)));
- $('acctBody').innerHTML=rows.map(a=>{const ch=a.cur-a.start,n=d90(a.id);return `<tr data-a="${a.id}"><td class="an" data-l="Account"><b>${esc(a.name)}</b><small>${esc(a.prod)}</small></td><td data-l="Region">${esc(a.reg)}</td><td class="r num" data-l="ARR">${money(a.cur)}<small style="display:block;color:${ch<0?'var(--acc)':ch>0?'var(--good)':'var(--mute)'}">${ch>0?'+':ch<0?'−':''}${ch?money(Math.abs(ch)):'flat'} vs start</small></td><td data-l="Active users/wk">${a.churned?'<span class="sample">None</span>':spark(a.wau)}</td><td class="num" data-l="Renewal">${a.churned?'Lapsed':fmtD(a.ren)+' · '+days(a.ren)+'d'}</td><td data-l="Health">${hl(a)}</td><td data-l="Decisions, 90d"><span class="dec">${[0,1,2].map(i=>`<i class="pip ${i<n?'':'z'}"></i>`).join('')} ${n}</span></td><td class="r num" data-l="Value informed">${val(a.id)?money(val(a.id)):'None'}</td><td data-l="Next step">${esc(a.next)}</td><td data-l=""><span class="opn">Open →</span></td></tr>`}).join('')||'<tr><td colspan="10">No accounts match. Clear the search or pick "All".</td></tr>';
+ $('acctBody').innerHTML=rows.map(a=>{const ch=a.cur-a.start,n=d90(a.id);return `<tr data-a="${a.id}"><td class="an" data-l="Account"><b>${esc(a.name)}</b><small>${esc(a.reg)} · ${esc(a.prod)}</small></td><td class="r num" data-l="ARR"><span>${money(a.cur)}<small style="display:block;color:${ch<0?'var(--acc)':ch>0?'var(--good)':'var(--mute)'}">${ch>0?'+':ch<0?'−':''}${ch?money(Math.abs(ch)):'flat'} vs start</small></span></td><td data-l="Users/wk">${a.churned?'<span class="sample">None</span>':spark(a.wau)}</td><td class="num" data-l="Renewal"><span>${a.churned?'Lapsed':fmtD(a.ren)+'<small style="display:block;color:var(--mute)">in '+days(a.ren)+' days</small>'}</span></td><td data-l="Health">${hl(a)}</td><td data-l="Decisions, 90d"><span class="dec">${[0,1,2].map(i=>`<i class="pip ${i<n?'':'z'}"></i>`).join('')} ${n}</span></td><td class="r num" data-l="Value informed">${val(a.id)?money(val(a.id)):'None'}</td></tr>`}).join('')||'<tr><td colspan="7">No accounts match. Clear the search or pick "All".</td></tr>';
 }
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){F=b.dataset.f;renderAccounts()}});
 $('q').addEventListener('input',()=>{if(cur!=='accounts')location.hash='accounts';renderAccounts()});
@@ -672,11 +682,11 @@ document.addEventListener('click',e=>{if(e.target.closest('.info'))return;const 
 function renderPilots(){
  const c=calc();$('convNote').textContent=`${H.won} converted, ${H.lost} lost, ${c.pc.toFixed(0)}% vs ${T.pc}% target`;
  $('hist').innerHTML=Array.from({length:H.won},()=>'<i style="background:var(--acc)" title="Converted"></i>').join('')+Array.from({length:H.lost},()=>'<i style="background:var(--line)" title="Did not convert"></i>').join('');
- $('pilotGrid').innerHTML=P.map(p=>{const met=p.crit.filter(x=>x[1]).length,all=met===p.crit.length;return `<div class="panel pc"><div class="hd"><div><h3>${esc(p.name)}</h3><span class="sample">${esc(p.prod)} · ${esc(p.reg)}</span></div><span class="chip ${all?'c-good':'c-warn'}">${all?'Ready to convert':met+' of '+p.crit.length+' met'}</span></div>
+ $('pilotGrid').innerHTML=P.map(p=>{const met=p.crit.filter(x=>x[1]).length,all=met===p.crit.length;return `<div class="panel pc"><div><span class="chip ${all?'c-good':'c-warn'}">${all?'Ready to convert':met+' of '+p.crit.length+' criteria met'}</span><h3 style="margin-top:8px">${esc(p.name)}</h3><span class="sample sub1">${esc(p.prod)} · ${esc(p.reg)}</span></div>
  <div class="meta"><div><span>Decision date</span><b class="num">${fmtD(p.dd)}</b> · ${days(p.dd)}d</div><div><span>Proposed ARR</span><b class="num">${money(p.arr)}</b></div><div><span>Conversion owner</span>${esc(p.own)}</div><div><span>Agreed at kickoff</span>Yes, in writing</div></div>
  <div class="prog"><i style="width:${met/p.crit.length*100}%"></i></div>
  ${p.crit.map((x,i)=>`<label class="crit ${x[1]?'done':''}"><input type="checkbox" data-c="${p.id}:${i}" ${x[1]?'checked':''}>${esc(x[0])}</label>`).join('')}
- ${all?`<button class="btn pri" data-conv="${p.id}" type="button" style="justify-content:center;height:46px">Convert to recurring, ${money(p.arr)} ARR</button>`:`<p class="convnote">${p.crit.length-met} criterion${p.crit.length-met>1?'s':''} left before this pilot can convert.</p>`}</div>`}).join('')||'<div class="panel">No live pilots. Every one reached its decision.</div>';
+ ${all?`<button class="btn pri" data-conv="${p.id}" type="button" style="justify-content:center;height:46px">Convert to recurring, ${money(p.arr)} ARR</button>`:`<p class="convnote">${p.crit.length-met} ${p.crit.length-met>1?'criteria':'criterion'} left before this pilot can convert.</p>`}</div>`}).join('')||'<div class="panel">No live pilots. Every one reached its decision.</div>';
  $('ctPilots').textContent=P.length||'';
 }
 $('pilotGrid').addEventListener('change',e=>{const k=e.target.dataset.c;if(!k)return;const[id,i]=k.split(':');const p=P.find(p=>p.id===id);p.crit[i][1]=e.target.checked?1:0;renderPilots();renderMonday();if(p.crit.every(x=>x[1])){setPose('cheer',1800);bubble(`${p.name} met every criterion. Time to convert!`)}});
@@ -687,7 +697,7 @@ let fromSig=null;
 function renderDecisions(){
  const keep=$('fA').value;
  $('fA').innerHTML=A.filter(a=>!a.churned).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');if(keep)$('fA').value=keep;
- $('sigs').innerHTML=SIG.map(s=>`<div class="sig"><div><b>${esc(acct(s.a).name)}</b> · <span class="sample">${esc(s.k)}, ${fmtD(s.d)}</span><p>${esc(s.t)}. Check in with ${esc(s.who)}.</p></div><button class="btn sm pri" type="button" data-sig="${s.id}">Log outcome</button></div>`).join('')||'<p class="sample" style="margin:0">No signals waiting. Every one has a check-in.</p>';
+ $('sigs').innerHTML=SIG.map(s=>`<div class="sig"><div><b>${esc(acct(s.a).name)}</b><p style="margin:2px 0 0;color:var(--ink);font-size:13px">${esc(s.k)}, ${fmtD(s.d)}</p><p>${esc(s.t)}. Check in with ${esc(s.who)}.</p></div><button class="btn sm pri" type="button" data-sig="${s.id}">Log outcome</button></div>`).join('')||'<p class="sample" style="margin:0">No signals waiting. Every one has a check-in.</p>';
  $('ctSig').textContent=SIG.length||'';
  const ds=[...DEC].sort((x,y)=>y.d.localeCompare(x.d)),tot=ds.reduce((s,d)=>s+ +d.v,0);
  $('feedSum').textContent=`${ds.length} decisions · ${money(tot)}`;
@@ -707,7 +717,7 @@ $('logBtn').onclick=()=>goLog();
 function renderExpansion(){
  const tot=EXP.reduce((s,e)=>s+e.v,0),c=calc();
  $('exTitle').textContent=`${money(tot)} of expansion in play, enough to lift NRR to ${((c.arr+tot)/c.start*100).toFixed(0)}%`;
- $('expList').innerHTML=EXP.map(e=>`<div class="ex" data-a="${e.a}"><div><b>${esc(acct(e.a).name)}</b><small>${esc(e.p)}</small></div><div><small>Started in</small>${esc(e.src.replace(/^Opened in |^Raised by /,''))}<small>Closing with ${esc(e.w)}</small></div><div class="num" style="text-align:right"><b>${money(e.v)}</b><small>close ${fmtD(e.close)}</small></div><div class="sc"><div class="stages">${STG.map((s,i)=>`<i class="${i<=e.st?'f':''}" title="${s}"></i>`).join('')}</div><div class="stl"><span>Stage: <b style="color:var(--ink)">${STG[e.st]}</b></span><span>${e.st+1} of 4</span></div></div></div>`).join('');
+ $('expList').innerHTML=EXP.map(e=>`<div class="ex" data-a="${e.a}"><div class="en"><b>${esc(acct(e.a).name)}</b><small>${esc(e.p)}</small></div><div class="es"><small>Started in</small>${esc(e.src.replace(/^Opened in |^Raised by /,''))}<small>Closing with ${esc(e.w)}</small></div><div class="num ev" style="text-align:right"><b>${money(e.v)}</b><small>close ${fmtD(e.close)}</small></div><div class="sc"><div class="stages">${STG.map((s,i)=>`<i class="${i<=e.st?'f':''}" title="${s}"></i>`).join('')}</div><div class="stl"><span>Stage: <b style="color:var(--ink)">${STG[e.st]}</b></span><span>${e.st+1} of 4</span></div></div></div>`).join('');
 }
 
 
@@ -727,7 +737,7 @@ function renderSessions(){
  $('mxHead').innerHTML='<th>Account</th>'+FEATS.map(f=>`<th>${f}${f==='Orchestration'?'<small style="display:block;font-weight:400">early access</small>':''}</th>`).join('');
  $('mxBody').innerHTML=A.filter(a=>!a.churned&&BR[a.id]).map(a=>`<tr><td><b>${esc(a.name)}</b></td>${FEATS.map(f=>{const v=(BR[a.id]||{})[f];if(!v)return '<td><span class="dash">·</span></td>';if(v.startsWith('b:'))return `<td><span class="ok">✓ ${esc(v.slice(2))}</span></td>`;return `<td><button class="nx" type="button" data-bk="${a.id}|${f}" title="${esc(v.slice(2))}">Book briefing</button></td>`}).join('')}</tr>`).join('');
  const open=Object.values(BR).reduce((s,m)=>s+Object.values(m).filter(v=>v.startsWith('n:')).length,0);
- $('seTitle').textContent=`${open} product briefings to book, each tied to a decision the customer already makes`;
+ $('seTitle').textContent=`${open} briefings to book, each tied to a decision the customer already makes`;
  const ds=ONB.map(o=>o.d).sort((a,b)=>a-b),med=(ds[1]+ds[2])/2;
  $('onbMed').textContent=`median ${med} days`;
  $('onb').innerHTML=ONB.map(o=>`<div class="li"><div><b>${esc(o.n)}</b><br><span>${esc(o.w)} · ${o.t} people trained · ${esc(o.m)}</span></div><div class="num" style="text-align:right"><b>${o.d} days</b><br><span>to live</span></div></div>`).join('');
@@ -776,11 +786,11 @@ function renderRamp(){
   {t:'One expansion that started in a client session, signed',v:EXP.some(e=>e.st===3)},
   {t:'Two customer-approved case studies',v:[Math.min(approved,2),2]}]}];
  let done=0,tot=0;
- $('rgrid').innerHTML=C.map(col=>`<div class="rcol"><h3>${col.t}</h3><div class="sub">${col.s}</div>${col.i.map(it=>{const arr=Array.isArray(it.v),ok=arr?it.v[0]>=it.v[1]:it.v,part=arr&&!ok&&it.v[0]>0;tot++;if(ok)done++;return `<div class="ri ${ok?'done':part?'part':''}"><span class="ck">${ok?'✓':arr?it.v[0]:'·'}</span><div>${esc(it.t)}${arr?` <b class="num">${it.v[0]} of ${it.v[1]}</b>`:''}${it.n?`<small>${esc(it.n)}</small>`:''}</div></div>`}).join('')}</div>`).join('');
+ $('rgrid').innerHTML=C.map(col=>`<div class="rcol"><h3>${col.t}</h3><div class="sub">${col.s}</div>${col.i.map(it=>{const arr=Array.isArray(it.v),ok=arr?it.v[0]>=it.v[1]:it.v,part=arr&&!ok&&it.v[0]>0;tot++;if(ok)done++;return `<div class="ri ${ok?'done':part?'part':''}"><span class="ck">${ok?'✓':''}</span><div>${esc(it.t)}${it.n?`<small>${esc(it.n)}</small>`:''}</div><b class="num" style="font-size:13.5px;color:${ok?'var(--good)':'var(--warn)'}">${arr?it.v[0]+' of '+it.v[1]:ok?'Done':'Open'}</b></div>`}).join('')}</div>`).join('');
  $('rpPct').textContent=`${done} of ${tot}`;$('rpBar').style.width=done/tot*100+'%';
  $('rpTitle').textContent=`First 90 days: ${done} of ${tot} milestones met, checked live`;
  const n=live.length,arr=c.arr;
- $('team').innerHTML=`<div class="panel tc"><h3>Saran R. <small>Director, hands-on</small></h3><span class="sample">Carries the whole book for now: ${n} accounts, ${money(arr)} ARR.</span><div class="k3"><div><span>GRR</span><b class="num">${c.grr.toFixed(1)}%</b></div><div><span>NRR</span><b class="num">${c.nrr.toFixed(1)}%</b></div><div><span>Pilot rate</span><b class="num">${c.pc.toFixed(0)}%</b></div></div></div>
+ $('team').innerHTML=`<div class="panel tc"><h3>Saran R. <small>Director, hands-on</small></h3><span class="sample">Carries the whole book for now: ${n} accounts, ${money(arr)} ARR.</span><div class="k3"><div><span>GRR</span><b class="num">${c.grr.toFixed(1)}%</b></div><div><span>NRR</span><b class="num">${c.nrr.toFixed(1)}%</b></div><div><span>Pilot rate</span><b class="num">${c.pc.toFixed(0)}%</b></div></div><div class="trig">Time this quarter<div class="budget"><i style="width:35%;background:var(--acc)"></i><i style="width:35%;background:var(--ink)"></i><i style="width:15%;background:var(--warn)"></i></div><span class="sample">35% on site, 35% reviews and briefings, 15% hiring, 15% reporting</span></div></div>
  <div class="panel tc" style="border-style:dashed"><h3>Open seat: CSM <small>first hire</small></h3><span class="sample">Opens when the book passes 12 accounts or $1.5M ARR, whichever comes first, so every account still gets its visits. The new CSM gets the same three numbers on their own accounts.</span><div class="trig">Accounts: <b class="num">${n} of 12</b><div class="budget"><i style="width:${Math.min(100,n/12*100)}%;background:var(--ink)"></i></div>ARR: <b class="num">${money(arr)} of $1.50M</b><div class="budget"><i style="width:${Math.min(100,arr/1.5e6*100)}%;background:var(--acc)"></i></div></div></div>`;
 }
 
