@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay for SuiteOp</title>
+<meta name="description" content="Relay: an ANZ go-live desk for SuiteOp customer success. Contract to go-live board, stuck signals, async handoff notes between APAC and New York, and customer feedback grouped for Engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F0;--surf:#ffffff;--ink:#1E1E24;--mute:#6a635c;--line:#ecdfd0;--acc:#92140C;--accs:#f7e4df;--good:#2f6b4a;--goods:#e3f0e8;--warn:#9a5a00;--warns:#fbefd9;--side:#1E1E24;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:var(--side);color:#FFF8F0;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;margin:0 6px 22px}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--acc);display:grid;place-items:center;font:800 15px Manrope}
+.brand b{font:800 17px Manrope;letter-spacing:-.02em}
+.brand small{display:block;color:#b9b2a8;font-size:11.5px;margin-top:-2px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:#d9d2c8;padding:9px 10px;border-radius:10px;text-align:left;font-weight:500}
+.nav:hover{background:#2a2a32;color:#fff}
+.nav[aria-current=page]{background:#FFF8F0;color:var(--ink)}
+.nav .ct{margin-left:auto;font-size:11.5px;background:var(--acc);color:#fff;border-radius:99px;padding:0 7px}
+.side .foot{margin-top:auto;font-size:12px;color:#b9b2a8;line-height:1.45;padding:0 6px}
+.side .foot a{color:#FFF8F0;overflow-wrap:anywhere}
+
+main{padding:26px 30px 60px;max-width:1320px;width:100%}
+.top{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:28px;line-height:1.15;margin-top:4px}
+.sub{color:var(--mute);margin-top:4px;max-width:640px}
+.btn{border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:8px 13px;font-weight:600;font-size:13.5px}
+.btn:hover{border-color:#d6c4b0}
+.btn.pri{background:var(--ink);color:#FFF8F0;border-color:var(--ink)}
+.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kpi .l{font-size:12.5px;color:var(--mute)}
+.kpi .big{font-size:30px;margin-top:2px}
+.kpi .h{font-size:12px;color:var(--mute)}
+.kpi.red .big{color:var(--acc)}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.seg{display:inline-flex;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:5px 11px;border-radius:7px;font-size:13px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#FFF8F0}
+.search{border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:7px 11px;width:220px}
+
+.board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:#f6ecdf;border-radius:var(--r);padding:10px;min-height:200px}
+.col h3{font-size:13.5px;display:flex;justify-content:space-between;padding:2px 4px 10px}
+.col h3 span{color:var(--mute);font-family:Inter;font-weight:500}
+.col .hint{font-size:11.5px;color:var(--mute);margin:-6px 4px 10px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px;width:100%;text-align:left;display:block}
+.card:hover{border-color:#cdb7a0;box-shadow:0 4px 14px rgba(30,30,36,.06)}
+.card.stuck{border-left:3px solid var(--acc)}
+.card.watch{border-left:3px solid #d69a3a}
+.card b{font-size:14px;display:block}
+.card .meta{font-size:12px;color:var(--mute);margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-size:11px;font-weight:600;border-radius:99px;padding:2px 8px;background:#f3ece4;color:var(--mute)}
+.chip.red{background:var(--accs);color:var(--acc)}
+.chip.amb{background:var(--warns);color:var(--warn)}
+.chip.grn{background:var(--goods);color:var(--good)}
+.own{font-size:10.5px;font-weight:700;letter-spacing:.05em;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mute)}
+.mods{display:flex;gap:4px;margin-top:9px}
+.mods i{height:5px;flex:1;border-radius:4px;background:#eadfd2}
+.mods i.done{background:var(--good)}.mods i.doing{background:#d69a3a}.mods i.blocked{background:var(--acc)}
+
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.panel h2{font-size:18px}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+
+.clock{display:grid;gap:9px;margin-top:6px}
+.tzr{display:grid;grid-template-columns:120px 1fr 62px;gap:10px;align-items:center;font-size:13px}
+.tzr .t{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.bar{position:relative;height:22px;background:#f3ece4;border-radius:6px;overflow:hidden}
+.bar .w{position:absolute;top:0;bottom:0;background:var(--ink);opacity:.85;border-radius:4px}
+.bar .now{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--acc)}
+.scale{display:grid;grid-template-columns:120px 1fr 62px;gap:10px;font-size:11px;color:var(--mute)}
+.scale div:nth-child(2){display:flex;justify-content:space-between}
+.callout{background:var(--accs);color:#5d0d07;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+
+textarea.note{width:100%;min-height:360px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fffdf9;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+
+.theme{border-top:1px solid var(--line);padding:14px 0}
+.theme:first-of-type{border-top:0}
+.theme .th{display:flex;align-items:baseline;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.theme h3{font-size:15.5px}
+.meter{height:6px;background:#f3ece4;border-radius:6px;margin:8px 0;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.quote{font-size:13px;color:#3d3a37;border-left:2px solid var(--line);padding-left:10px;margin:6px 0}
+.quote small{color:var(--mute)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tblwrap{overflow-x:auto}
+
+.drawer{position:fixed;inset:0;background:rgba(30,30,36,.35);display:none;justify-content:flex-end;z-index:30}
+.drawer.open{display:flex}
+.dpanel{background:var(--bg);width:min(520px,100%);height:100%;overflow:auto;padding:22px 24px 40px;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+.dpanel h2{font-size:22px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin:12px 0 4px}
+.in{width:100%;border:1px solid var(--line);background:var(--surf);border-radius:9px;padding:8px 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modrow{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.modrow small{display:block;color:var(--mute);font-size:11.5px}
+.sig{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px}
+.sig b{color:var(--acc)}
+
+.modal{position:fixed;inset:0;background:rgba(30,30,36,.5);display:none;place-items:center;z-index:40;padding:16px}
+.modal.open{display:grid}
+.mbox{background:var(--bg);border-radius:18px;max-width:560px;width:100%;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.mbox h2{font-size:24px;line-height:1.2}
+.mbox ol{padding-left:18px;margin:14px 0;color:#3d3a37}
+.mbox li{margin:6px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#FFF8F0;padding:9px 16px;border-radius:10px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+.sample{font-size:11.5px;background:var(--warns);color:var(--warn);border-radius:99px;padding:2px 9px;font-weight:600}
+.mob{display:none}
+
+@media (max-width:900px){
+ .app{grid-template-columns:1fr}
+ .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px;gap:4px}
+ .brand{margin:0 8px 0 2px;width:100%}
+ .nav{width:auto;padding:7px 10px;font-size:13px}
+ .side .foot{display:none}
+ main{padding:18px 14px 50px}
+ .kpis{grid-template-columns:1fr 1fr}
+ .grid2{grid-template-columns:1fr}
+ .tzr,.scale{grid-template-columns:86px 1fr 50px}
+ .board{grid-template-columns:1fr;overflow:visible}
+ .col{min-height:0}
+ .search{width:100%}
+ h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side" aria-label="Main">
+  <div class="brand"><div class="mark">R</div><div><b>Relay</b><small>ANZ go-live desk for SuiteOp</small></div></div>
+  <button class="nav" data-view="board" aria-current="page">Go-live board <span class="ct" id="navStuck">0</span></button>
+  <button class="nav" data-view="handoff">Handoff note</button>
+  <button class="nav" data-view="signals">Signals for Engineering</button>
+  <button class="nav" data-view="data">Your data</button>
+  <div class="foot">Built by Saran Renganath for Allie Meserve and the SuiteOp CS team.<br><a href="mailto:customersuccess@saranrenganath.com">customersuccess@saranrenganath.com</a><br><a href="https://saranrenganath.com" target="_blank" rel="noopener">saranrenganath.com</a></div>
+ </aside>
+
+ <main>
+  <!-- BOARD -->
+  <section id="v-board">
+   <div class="top">
+    <div><div class="eyebrow">Contract to go-live · Australia &amp; New Zealand</div>
+     <h1>Every ANZ account, and the one thing it's waiting on</h1>
+     <div class="sub">Relay reads each account's setup and flags it before it stalls, so nobody in New York finds out about a stuck lock pairing a day late. <span class="sample" id="sampleTag">Sample accounts</span></div></div>
+    <div class="row"><button class="btn" id="tourBtn">How it works</button><button class="btn pri" id="addBtn">+ Add account</button></div>
+   </div>
+   <div class="kpis">
+    <div class="kpi"><div class="l">In onboarding</div><div class="big num" id="kOn">0</div><div class="h" id="kOnH"></div></div>
+    <div class="kpi red"><div class="l">Stuck right now</div><div class="big num" id="kStuck">0</div><div class="h">a blocked module, or 2+ signals</div></div>
+    <div class="kpi"><div class="l">Going live in 7 days</div><div class="big num" id="kSoon">0</div><div class="h" id="kSoonH"></div></div>
+    <div class="kpi"><div class="l">Avg days in onboarding</div><div class="big num" id="kAvg">0</div><div class="h">from signed contract</div></div>
+   </div>
+   <div class="filters">
+    <div class="seg" id="fOwner" role="group" aria-label="Owner"><button aria-pressed="true" data-v="all">All</button><button aria-pressed="false" data-v="APAC">APAC desk</button><button aria-pressed="false" data-v="NY">New York</button></div>
+    <div class="seg" id="fHealth" role="group" aria-label="Health"><button aria-pressed="true" data-v="all">Any health</button><button aria-pressed="false" data-v="stuck">Stuck</button><button aria-pressed="false" data-v="watch">Watch</button></div>
+    <input class="search" id="q" placeholder="Search operator or city" aria-label="Search">
+   </div>
+   <div class="board" id="board"></div>
+  </section>
+
+  <!-- HANDOFF -->
+  <section id="v-handoff" hidden>
+   <div class="top"><div><div class="eyebrow">Follow the sun</div><h1>The handoff note writes itself</h1>
+    <div class="sub">Sydney's morning is New York's evening, so most handoffs can't be a call. Relay drafts the note from the board at the end of each shift. Edit it, copy it, drop it in Slack.</div></div></div>
+   <div class="grid2">
+    <div class="panel">
+     <div class="ph"><h2>Tonight's note</h2>
+      <div class="row"><div class="seg" id="dir" role="group" aria-label="Direction"><button aria-pressed="true" data-v="APAC">APAC → New York</button><button aria-pressed="false" data-v="NY">New York → APAC</button></div><button class="btn acc" id="copyNote">Copy</button></div></div>
+     <textarea class="note" id="note" aria-label="Handoff note"></textarea>
+    </div>
+    <div class="panel">
+     <h2>Who's awake right now</h2>
+     <div class="sub" style="margin-bottom:10px">Business hours (9 to 6) in each city, on today's UTC timeline. Red line is now.</div>
+     <div class="clock" id="clock"></div>
+     <div class="callout" id="overlapNote"></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- SIGNALS -->
+  <section id="v-signals" hidden>
+   <div class="top"><div><div class="eyebrow">Voice of the operator</div><h1>What ANZ onboarding is telling Engineering</h1>
+    <div class="sub">Every blocker and comment logged on an account lands here, grouped by theme and ranked by how many go-lives it's holding up. One click turns it into a brief.</div></div>
+    <div class="row"><button class="btn" id="addFb">+ Log feedback</button><button class="btn acc" id="copyBrief">Copy Engineering brief</button></div></div>
+   <div class="panel" id="themes"></div>
+  </section>
+
+  <!-- DATA -->
+  <section id="v-data" hidden>
+   <div class="top"><div><div class="eyebrow">Make it yours</div><h1>Try it with your own accounts</h1>
+    <div class="sub">Everything stays in this browser. Nothing is sent anywhere. Paste a CSV export from HubSpot or a sheet, or edit the sample accounts directly.</div></div></div>
+   <div class="grid2">
+    <div class="panel">
+     <h2>Import a CSV</h2>
+     <div class="sub" style="margin:4px 0 10px">Columns: <code>name, city, country, units, contract_date, target_golive, owner, stage</code>. Stage is one of Kickoff, Configure, Train, Launch, Live. Dates as YYYY-MM-DD.</div>
+     <textarea class="in" id="csv" rows="8" placeholder="name,city,country,units,contract_date,target_golive,owner,stage&#10;Coastline Stays,Byron Bay,AU,42,2026-12-01,2026-12-20,APAC,Configure"></textarea>
+     <div class="row" style="margin-top:10px"><button class="btn pri" id="doImport">Import and replace</button><button class="btn" id="doAppend">Import and add</button></div>
+    </div>
+    <div class="panel">
+     <h2>Back up or start over</h2>
+     <div class="row" style="margin-top:12px"><button class="btn" id="exp">Download JSON backup</button><label class="btn" style="margin:0;color:var(--ink);font-size:13.5px">Restore JSON<input type="file" id="imp" accept=".json" hidden></label></div>
+     <div class="row" style="margin-top:10px"><button class="btn" id="reset">Reload sample accounts</button><button class="btn" id="clear">Clear everything</button></div>
+     <h2 style="margin-top:24px">How the stuck signals work</h2>
+     <table style="margin-top:8px"><tbody id="rules"></tbody></table>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true"><div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="dTitle" id="dpanel"></div></div>
+
+<div class="modal" id="tour"><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+ <div class="eyebrow">For Allie, from Saran</div>
+ <h2 id="tTitle">ANZ onboarding runs while New York sleeps. Relay is built for that.</h2>
+ <ol>
+  <li><b>Go-live board.</b> Each operator from signed contract to live, across the SuiteOp modules being switched on. Stuck accounts surface on their own.</li>
+  <li><b>Handoff note.</b> Sydney and New York share an hour at best, so Relay writes the end-of-shift note for whoever wakes up next.</li>
+  <li><b>Signals for Engineering.</b> Blockers grouped by theme and ranked by how many go-lives they hold up.</li>
+ </ol>
+ <p class="sub">The accounts are made up. Click any card to edit it, or load your own under Your data.</p>
+ <div class="row" style="margin-top:16px"><button class="btn pri" id="tourClose">Open the board</button></div>
+</div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const STAGES=["Kickoff","Configure","Train","Launch","Live"];
+const HINTS=["Contract signed, kickoff booked","PMS, locks, verification","Team and cleaners trained","Portal live to first guests","Handed to steady state"];
+const MODS=[["pms","PMS sync","Listings and reservations mapped"],["verify","Guest verification","ID and screening rules on"],["devices","Smart devices","Locks and sensors paired"],["portal","Guest portal","Branded, sent with bookings"],["ops","Operations","Cleaning tasks auto-created"]];
+const MSTATE=["todo","doing","done","blocked"];
+const MLABEL={todo:"Not started",doing:"In progress",done:"Done",blocked:"Blocked"};
+const THEMES=["PMS mapping","Lock pairing","Verification rules","Guest portal","Cleaning tasks","Opal / AI messages","Billing and plans","Other"];
+const KEY="relay-suiteop-v1";
+const DAY=864e5;
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const iso=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const off=n=>iso(today().getTime()+n*DAY);
+const days=(a,b)=>Math.round((new Date(b)-new Date(a))/DAY);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+function sample(){
+ const m=(p,v,d,po,o)=>({pms:p,verify:v,devices:d,portal:po,ops:o});
+ const A=[
+  ["Harbourline Stays","Sydney","AU",64,-9,6,"APAC",1,m("done","doing","blocked","todo","todo"),"Lock brand on 12 units isn't pairing over the hub","Vendor ticket open; ask NY if the hub firmware fix shipped",-1,"Head of Ops"],
+  ["Kauri Coast Rentals","Northland","NZ",23,-5,10,"APAC",1,m("doing","todo","todo","todo","todo"),"","Finish listing map, 4 duplicates to merge",-1,"Owner"],
+  ["Southbank Serviced Apartments","Melbourne","AU",118,-15,2,"NY",2,m("done","done","done","doing","todo"),"Cleaners not using the task app yet","Train the cleaning lead in a 20 min session",-5,"GM"],
+  ["Noosa Hinterland Escapes","Sunshine Coast","AU",31,-3,14,"APAC",0,m("todo","todo","todo","todo","todo"),"","Kickoff Thursday 9am AEST",0,"Founder"],
+  ["Queenstown Alpine Lodges","Queenstown","NZ",47,-12,4,"APAC",3,m("done","done","done","doing","done"),"","Portal copy sign-off, then send to next 10 arrivals",-1,"Guest Experience Lead"],
+  ["Fremantle Boutique Hotel","Perth","AU",38,-20,-2,"NY",2,m("done","blocked","done","todo","doing"),"Verification rules reject overseas licences","Engineering question logged; workaround is manual approval",-6,"Front Office Manager"],
+  ["Wellington Waterfront Suites","Wellington","NZ",56,-7,9,"APAC",1,m("doing","doing","todo","todo","todo"),"","Second PMS property to connect",-2,"Ops Manager"],
+  ["Gold Coast Holiday Homes","Gold Coast","AU",142,-26,-12,"NY",4,m("done","done","done","done","done"),"","Live. First QBR in 60 days",-3,"Director"],
+  ["Barossa Vineyard Cottages","Adelaide","AU",15,-4,12,"APAC",1,m("todo","todo","todo","todo","todo"),"PMS API key not shared yet","Nudge owner; offer a 10 min screen share",-4,"Owner"],
+  ["Christchurch Garden Villas","Christchurch","NZ",29,-18,1,"APAC",3,m("done","done","done","done","doing"),"","Watch first 5 automated cleans",0,"Owner"],
+  ["Hobart Heritage Rooms","Hobart","AU",19,-11,5,"NY",2,m("done","doing","done","todo","todo"),"Wants Opal replies to sound less formal","Share tone settings; log for product",-3,"Owner"],
+  ["Cairns Reef Retreats","Cairns","AU",77,-30,-18,"APAC",4,m("done","done","done","done","done"),"","Live. Expansion: 20 more units in Port Douglas",-7,"CEO"]
+ ];
+ const accts=A.map(a=>({id:uid(),name:a[0],city:a[1],country:a[2],units:a[3],contract:off(a[4]),target:off(a[5]),owner:a[6],stage:a[7],mods:a[8],blocker:a[9],next:a[10],lastTouch:off(a[11]),champion:a[12]}));
+ const by=n=>accts.find(a=>a.name.startsWith(n)).id;
+ const F=[
+  ["Lock pairing","Hub shows paired, lock shows offline after 10 minutes",by("Harbourline"),-1],
+  ["Lock pairing","Need a bulk pair option, doing 64 units one by one",by("Harbourline"),-2],
+  ["Lock pairing","Older lock model not on the supported list in the setup flow",by("Queenstown"),-9],
+  ["Verification rules","Overseas driver licences fail the ID check",by("Fremantle"),-6],
+  ["Verification rules","Want a softer rule for repeat guests",by("Southbank"),-8],
+  ["PMS mapping","Duplicate listings after sync, had to merge by hand",by("Kauri"),-2],
+  ["PMS mapping","Second property under the same PMS account didn't come through",by("Wellington"),-2],
+  ["PMS mapping","Couldn't find where to paste the API key",by("Barossa"),-4],
+  ["Opal / AI messages","Replies read too formal for a small B&B",by("Hobart"),-3],
+  ["Cleaning tasks","Cleaners want the task list in fewer taps",by("Southbank"),-5],
+  ["Guest portal","Wants AUD and local date format on the portal",by("Christchurch"),-6]
+ ];
+ const fb=F.map(f=>({id:uid(),theme:f[0],text:f[1],acct:f[2],date:off(f[3])}));
+ return {accts,fb,isSample:true};
+}
+
+let S;
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return}}catch(e){}S=sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function signals(a){
+ const out=[];if(a.stage>=4)return out;
+ const t=iso(today());const age=days(a.contract,t);const left=days(t,a.target);const quiet=days(a.lastTouch,t);
+ if(a.mods.pms!=="done"&&age>=4)out.push(["No PMS sync by day "+age,"PMS sync should land in the first 3 days. Everything else waits on it."]);
+ MODS.forEach(([k,l])=>{if(a.mods[k]==="blocked")out.push([l+" blocked",a.blocker||"Marked blocked with no note."])});
+ if(left<0)out.push(["Past target by "+(-left)+"d","Agree a new go-live date with "+(a.champion||"the champion")+" before it drifts again."]);
+ else if(left<=5&&a.stage<3)out.push(["Go-live in "+left+"d, still in "+STAGES[a.stage],"Two stages left with under a week to go."]);
+ if(quiet>=4)out.push(["Quiet for "+quiet+" days","No touch logged. Silence in week one is the early churn signal."]);
+ if(a.stage>=2&&a.mods.portal==="todo")out.push(["Portal not started","Training is under way but guests still won't see SuiteOp."]);
+ return out;
+}
+function health(a){if(a.stage>=4)return"live";const n=signals(a).length;const blocked=MODS.some(([k])=>a.mods[k]==="blocked");return blocked||n>=2?"stuck":n===1?"watch":"ok"}
+
+let fOwner="all",fHealth="all",q="",dirV="APAC";
+const $=id=>document.getElementById(id);
+
+function renderBoard(){
+ const t=iso(today());
+ const vis=S.accts.filter(a=>(fOwner==="all"||a.owner===fOwner)&&(fHealth==="all"||health(a)===fHealth)&&(!q||(a.name+" "+a.city).toLowerCase().includes(q)));
+ $("board").innerHTML=STAGES.map((s,i)=>{
+  const list=vis.filter(a=>a.stage===i).sort((x,y)=>signals(y).length-signals(x).length);
+  return `<div class="col"><h3>${s} <span>${list.length}</span></h3><div class="hint">${HINTS[i]}</div>${list.map(a=>{
+   const sg=signals(a),h=health(a),age=days(a.contract,t),left=days(t,a.target);
+   return `<button class="card ${h==="stuck"?"stuck":h==="watch"?"watch":""}" data-id="${a.id}">
+    <div class="row" style="justify-content:space-between"><b>${esc(a.name)}</b><span class="own">${a.owner==="NY"?"NY":"APAC"}</span></div>
+    <div class="meta">${esc(a.city)}, ${esc(a.country)} · ${a.units} units · day ${age}</div>
+    <div class="mods" aria-label="Module progress">${MODS.map(([k,l])=>`<i class="${a.mods[k]}" title="${l}: ${MLABEL[a.mods[k]]}"></i>`).join("")}</div>
+    <div class="chips">${a.stage>=4?'<span class="chip grn">Live</span>':sg.slice(0,2).map(x=>`<span class="chip ${h==="stuck"?"red":"amb"}">${esc(x[0])}</span>`).join("")||`<span class="chip grn">On track · ${left>=0?left+"d to go-live":"past target"}</span>`}${sg.length>2?`<span class="chip">+${sg.length-2}</span>`:""}</div>
+   </button>`}).join("")}</div>`}).join("");
+ const on=S.accts.filter(a=>a.stage<4);const stuck=on.filter(a=>health(a)==="stuck");
+ const soon=on.filter(a=>{const l=days(t,a.target);return l>=0&&l<=7});
+ $("kOn").textContent=on.length;$("kOnH").textContent=on.reduce((s,a)=>s+(+a.units||0),0)+" units waiting to go live";
+ $("kStuck").textContent=stuck.length;$("navStuck").textContent=stuck.length;$("navStuck").style.display=stuck.length?"":"none";
+ $("kSoon").textContent=soon.length;$("kSoonH").textContent=soon.length?soon.map(a=>a.name.split(" ")[0]).join(", "):"none this week";
+ $("kAvg").textContent=on.length?Math.round(on.reduce((s,a)=>s+days(a.contract,t),0)/on.length):0;
+ $("sampleTag").style.display=S.isSample?"":"none";
+}
+
+function field(l,id,v,type="text"){return `<label for="${id}">${l}</label><input class="in" id="${id}" type="${type}" value="${esc(v)}">`}
+function openDrawer(id){
+ const isNew=!id;const a=isNew?{id:uid(),name:"",city:"",country:"AU",units:10,contract:iso(today()),target:off(21),owner:"APAC",stage:0,mods:{pms:"todo",verify:"todo",devices:"todo",portal:"todo",ops:"todo"},blocker:"",next:"",lastTouch:iso(today()),champion:""}:S.accts.find(x=>x.id===id);
+ const sg=isNew?[]:signals(a);
+ $("dpanel").innerHTML=`<div class="row" style="justify-content:space-between"><div class="eyebrow">${isNew?"New account":STAGES[a.stage]}</div><button class="btn" id="dClose">Close</button></div>
+ <h2 id="dTitle" style="margin-top:6px">${isNew?"Add an operator":esc(a.name)}</h2>
+ ${sg.length?`<div style="margin-top:10px">${sg.map(s=>`<div class="sig"><b>${esc(s[0])}</b><br>${esc(s[1])}</div>`).join("")}</div>`:""}
+ ${field("Operator","fName",a.name)}
+ <div class="two"><div>${field("City","fCity",a.city)}</div><div><label for="fCountry">Country</label><select class="in" id="fCountry"><option ${a.country==="AU"?"selected":""}>AU</option><option ${a.country==="NZ"?"selected":""}>NZ</option></select></div></div>
+ <div class="two"><div>${field("Units","fUnits",a.units,"number")}</div><div>${field("Champion","fChamp",a.champion)}</div></div>
+ <div class="two"><div>${field("Contract signed","fContract",a.contract,"date")}</div><div>${field("Target go-live","fTarget",a.target,"date")}</div></div>
+ <div class="two"><div><label for="fStage">Stage</label><select class="in" id="fStage">${STAGES.map((s,i)=>`<option value="${i}" ${a.stage===i?"selected":""}>${s}</option>`).join("")}</select></div><div><label for="fOwner2">Owner</label><select class="in" id="fOwner2"><option value="APAC" ${a.owner==="APAC"?"selected":""}>APAC desk</option><option value="NY" ${a.owner==="NY"?"selected":""}>New York</option></select></div></div>
+ <label>SuiteOp modules</label>${MODS.map(([k,l,d])=>`<div class="modrow"><div>${l}<small>${d}</small></div><select class="in" data-mod="${k}">${MSTATE.map(s=>`<option value="${s}" ${a.mods[k]===s?"selected":""}>${MLABEL[s]}</option>`).join("")}</select></div>`).join("")}
+ <label for="fBlock">Blocker</label><textarea class="in" id="fBlock" rows="2">${esc(a.blocker)}</textarea>
+ <label for="fNext">Next step</label><textarea class="in" id="fNext" rows="2">${esc(a.next)}</textarea>
+ ${field("Last touch","fTouch",a.lastTouch,"date")}
+ <div class="row" style="margin-top:18px"><button class="btn pri" id="dSave">${isNew?"Add account":"Save"}</button>${isNew?"":`<button class="btn" id="dTouch">Log a touch today</button><button class="btn" id="dDel" style="margin-left:auto;color:var(--acc)">Delete</button>`}</div>`;
+ const dr=$("drawer");dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("dClose").focus();
+ $("dClose").onclick=closeDrawer;
+ $("dSave").onclick=()=>{
+  const v=x=>$(x).value.trim();
+  if(!v("fName")){toast("Give the operator a name");return}
+  Object.assign(a,{name:v("fName"),city:v("fCity"),country:v("fCountry"),units:+v("fUnits")||0,champion:v("fChamp"),contract:v("fContract")||iso(today()),target:v("fTarget")||off(21),stage:+v("fStage"),owner:v("fOwner2"),blocker:v("fBlock"),next:v("fNext"),lastTouch:v("fTouch")||iso(today())});
+  document.querySelectorAll("[data-mod]").forEach(s=>a.mods[s.dataset.mod]=s.value);
+  if(isNew)S.accts.push(a);S.isSample=false;save();closeDrawer();renderAll();toast(isNew?"Account added":"Saved");
+ };
+ if(!isNew){
+  $("dTouch").onclick=()=>{a.lastTouch=iso(today());S.isSample=false;save();openDrawer(a.id);renderAll();toast("Touch logged")};
+  $("dDel").onclick=()=>{S.accts=S.accts.filter(x=>x.id!==a.id);S.isSample=false;save();closeDrawer();renderAll();toast("Deleted")};
+ }
+}
+function closeDrawer(){const dr=$("drawer");dr.classList.remove("open");dr.setAttribute("aria-hidden","true")}
+
+function buildNote(){
+ const t=iso(today());const to=dirV==="APAC"?"New York":"APAC desk";const from=dirV==="APAC"?"APAC desk":"New York";
+ const on=S.accts.filter(a=>a.stage<4);
+ const stuck=on.filter(a=>health(a)==="stuck");const watch=on.filter(a=>health(a)==="watch");
+ const soon=on.filter(a=>{const l=days(t,a.target);return l>=0&&l<=7}).sort((x,y)=>new Date(x.target)-new Date(y.target));
+ const theirs=on.filter(a=>a.owner===(dirV==="APAC"?"NY":"APAC")&&a.blocker);
+ const live=S.accts.filter(a=>a.stage===4&&days(a.lastTouch,t)<=7);
+ const d=new Date().toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"});
+ let s=`ANZ go-live handoff · ${from} to ${to} · ${d}\n\n`;
+ s+=`${on.length} accounts in onboarding, ${stuck.length} stuck, ${soon.length} going live this week.\n\n`;
+ s+=`NEEDS YOU WHILE WE SLEEP\n`;
+ s+=stuck.length?stuck.map(a=>`• ${a.name} (${a.city}): ${signals(a).map(x=>x[0]).join("; ")}\n  Next: ${a.next||"no next step logged"}`).join("\n"):"• Nothing stuck. Quiet shift.";
+ s+=`\n\nGOING LIVE THIS WEEK\n`;
+ s+=soon.length?soon.map(a=>`• ${a.name}: ${new Date(a.target).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"})}, now in ${STAGES[a.stage]}`).join("\n"):"• None.";
+ s+=`\n\nKEEP AN EYE ON\n`;
+ s+=watch.length?watch.map(a=>`• ${a.name}: ${signals(a)[0][0]}`).join("\n"):"• Nothing.";
+ if(theirs.length){s+=`\n\nYOUR ACCOUNTS WITH AN OPEN BLOCKER\n`+theirs.map(a=>`• ${a.name}: ${a.blocker}`).join("\n")}
+ if(live.length){s+=`\n\nWINS\n`+live.map(a=>`• ${a.name} is live (${a.units} units)`).join("\n")}
+ s+=`\n\nReply in thread with anything you unblock so the next shift starts from it.`;
+ $("note").value=s;
+}
+
+const CITIES=[["Sydney","Australia/Sydney"],["Auckland","Pacific/Auckland"],["Manila","Asia/Manila"],["New York","America/New_York"]];
+function tzOff(tz,d){const p=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(d).reduce((o,x)=>(o[x.type]=x.value,o),{});const asUTC=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute);return Math.round((asUTC-d.getTime())/6e4)}
+function renderClock(){
+ const now=new Date();const nowMin=now.getUTCHours()*60+now.getUTCMinutes();
+ const wins={};
+ const rows=CITIES.map(([n,tz])=>{const o=tzOff(tz,now);const st=((9*60-o)%1440+1440)%1440;const en=st+540;wins[n]=[st,en];
+  const seg=(a,b)=>`<div class="w" style="left:${a/14.4}%;width:${(b-a)/14.4}%"></div>`;
+  const bars=en<=1440?seg(st,en):seg(st,1440)+seg(0,en-1440);
+  const tl=now.toLocaleTimeString("en-AU",{timeZone:tz,hour:"numeric",minute:"2-digit"});
+  return `<div class="tzr"><div>${n}</div><div class="bar">${bars}<div class="now" style="left:${nowMin/14.4}%"></div></div><div class="t">${tl}</div></div>`}).join("");
+ $("clock").innerHTML=rows+`<div class="scale"><div></div><div><span>00 UTC</span><span>06</span><span>12</span><span>18</span><span>24</span></div><div></div></div>`;
+ const ov=(a,b)=>{let tot=0;for(const sh of [-1440,0,1440]){const s=Math.max(a[0],b[0]+sh),e=Math.min(a[1],b[1]+sh);if(e>s)tot+=e-s}return tot};
+ const sn=ov(wins["Sydney"],wins["New York"]),mn=ov(wins["Manila"],wins["New York"]);
+ const hrs=m=>m?(m/60).toFixed(m%60?1:0)+" h":"zero";
+ $("overlapNote").innerHTML=`Shared working hours today: Sydney and New York <b>${hrs(sn)}</b>, Manila and New York <b>${hrs(mn)}</b>. Anything that misses that window waits a full day unless the answer is already written down. The note on the left is that written answer.`;
+}
+
+function renderSignals(){
+ const t=iso(today());const name=id=>(S.accts.find(a=>a.id===id)||{}).name||"Unlinked";
+ const groups=THEMES.map(th=>{const items=S.fb.filter(f=>f.theme===th);const accts=[...new Set(items.map(f=>f.acct))];
+  const blocking=accts.filter(id=>{const a=S.accts.find(x=>x.id===id);return a&&a.stage<4&&health(a)!=="ok"});
+  return {th,items,accts,blocking}}).filter(g=>g.items.length).sort((a,b)=>b.blocking.length-a.blocking.length||b.items.length-a.items.length);
+ const max=Math.max(1,...groups.map(g=>g.items.length));
+ $("themes").innerHTML=groups.length?groups.map(g=>`<div class="theme"><div class="th"><h3>${g.th}</h3><div class="row"><span class="chip ${g.blocking.length?"red":""}">${g.blocking.length} go-live${g.blocking.length===1?"":"s"} held up</span><span class="chip">${g.items.length} mention${g.items.length===1?"":"s"} · ${g.accts.length} operator${g.accts.length===1?"":"s"}</span></div></div>
+  <div class="meter"><i style="width:${g.items.length/max*100}%"></i></div>
+  ${g.items.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).map(f=>`<div class="quote">${esc(f.text)}<br><small>${esc(name(f.acct))} · ${days(f.date,t)}d ago <button class="btn" data-delfb="${f.id}" style="padding:0 6px;font-size:11px;margin-left:6px">remove</button></small></div>`).join("")}</div>`).join(""):`<div class="sub">No feedback logged yet. Use + Log feedback after your next onboarding call.</div>`;
+}
+function brief(){
+ const name=id=>(S.accts.find(a=>a.id===id)||{}).name||"Unlinked";
+ const groups=THEMES.map(th=>({th,items:S.fb.filter(f=>f.theme===th)})).filter(g=>g.items.length).sort((a,b)=>b.items.length-a.items.length);
+ return `ANZ onboarding: what operators are hitting (${new Date().toLocaleDateString("en-AU")})\n\n`+groups.map((g,i)=>`${i+1}. ${g.th} (${g.items.length} mentions, ${new Set(g.items.map(f=>f.acct)).size} operators)\n`+g.items.map(f=>`   - "${f.text}" (${name(f.acct)})`).join("\n")).join("\n\n");
+}
+function fbModal(){
+ $("dpanel").innerHTML=`<div class="row" style="justify-content:space-between"><div class="eyebrow">Voice of the operator</div><button class="btn" id="dClose">Close</button></div>
+ <h2 id="dTitle" style="margin-top:6px">Log feedback</h2>
+ <label for="fbA">Operator</label><select class="in" id="fbA">${S.accts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select>
+ <label for="fbT">Theme</label><select class="in" id="fbT">${THEMES.map(t=>`<option>${t}</option>`).join("")}</select>
+ <label for="fbX">What they said</label><textarea class="in" id="fbX" rows="3" placeholder="In their words, as close as you can"></textarea>
+ <div class="row" style="margin-top:16px"><button class="btn pri" id="fbSave">Log it</button></div>`;
+ const dr=$("drawer");dr.classList.add("open");dr.setAttribute("aria-hidden","false");
+ $("dClose").onclick=closeDrawer;
+ $("fbSave").onclick=()=>{const x=$("fbX").value.trim();if(!x){toast("Add what they said");return}S.fb.push({id:uid(),theme:$("fbT").value,text:x,acct:$("fbA").value,date:iso(today())});S.isSample=false;save();closeDrawer();renderAll();toast("Logged")};
+}
+
+function renderRules(){
+ const R=[["No PMS sync by day 4","Everything downstream waits on listings and reservations."],["Any module blocked","Lock, verification or portal marked blocked."],["Go-live within 5 days, before Train","Two stages left with under a week."],["Past target date","Needs a new date agreed with the champion."],["No touch in 4+ days","Silence in week one predicts a slow go-live."],["Training started, portal untouched","Guests still won't see SuiteOp."]];
+ $("rules").innerHTML=R.map(r=>`<tr><td><b>${r[0]}</b></td><td style="color:var(--mute)">${r[1]}</td></tr>`).join("")+`<tr><td colspan="2" style="color:var(--mute)">1 signal = Watch. A blocked module, or 2 or more signals = Stuck.</td></tr>`;
+}
+
+function parseCSV(txt){
+ const lines=txt.trim().split(/\r?\n/).filter(Boolean);if(lines.length<2)return[];
+ const split=l=>{const o=[];let c="",qd=false;for(const ch of l){if(ch==='"')qd=!qd;else if(ch===","&&!qd){o.push(c);c=""}else c+=ch}o.push(c);return o.map(x=>x.trim())};
+ const h=split(lines[0]).map(x=>x.toLowerCase());const ix=k=>h.indexOf(k);
+ return lines.slice(1).map(l=>{const c=split(l);const g=k=>ix(k)>=0?c[ix(k)]:"";const st=STAGES.findIndex(s=>s.toLowerCase()===(g("stage")||"").toLowerCase());
+  return {id:uid(),name:g("name")||"Unnamed",city:g("city"),country:(g("country")||"AU").toUpperCase(),units:+g("units")||0,contract:g("contract_date")||iso(today()),target:g("target_golive")||off(21),owner:(g("owner")||"APAC").toUpperCase()==="NY"?"NY":"APAC",stage:st<0?0:st,mods:{pms:"todo",verify:"todo",devices:"todo",portal:"todo",ops:"todo"},blocker:"",next:"",lastTouch:iso(today()),champion:""}});
+}
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1800)}
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(msg)}catch(_){toast("Select and copy manually")}ta.remove()}}
+
+function renderAll(){renderBoard();buildNote();renderSignals()}
+function show(v){["board","handoff","signals","data"].forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".nav").forEach(n=>{if(n.dataset.view===v)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")});if(v==="handoff"){buildNote();renderClock()}window.scrollTo(0,0)}
+
+function segs(id,cb){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.dataset.v)})}
+
+load();renderRules();renderAll();
+document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>show(n.dataset.view));
+segs("fOwner",v=>{fOwner=v;renderBoard()});segs("fHealth",v=>{fHealth=v;renderBoard()});segs("dir",v=>{dirV=v;buildNote()});
+$("q").oninput=e=>{q=e.target.value.toLowerCase().trim();renderBoard()};
+$("board").onclick=e=>{const c=e.target.closest(".card");if(c)openDrawer(c.dataset.id)};
+$("addBtn").onclick=()=>openDrawer(null);
+$("drawer").onclick=e=>{if(e.target.id==="drawer")closeDrawer()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();$("tour").classList.remove("open")}});
+$("copyNote").onclick=()=>copy($("note").value,"Handoff note copied");
+$("copyBrief").onclick=()=>copy(brief(),"Engineering brief copied");
+$("addFb").onclick=fbModal;
+$("themes").onclick=e=>{const b=e.target.closest("[data-delfb]");if(b){S.fb=S.fb.filter(f=>f.id!==b.dataset.delfb);S.isSample=false;save();renderSignals()}};
+$("doImport").onclick=()=>{const r=parseCSV($("csv").value);if(!r.length){toast("Couldn't read that CSV");return}S={accts:r,fb:[],isSample:false};save();renderAll();show("board");toast(r.length+" accounts imported")};
+$("doAppend").onclick=()=>{const r=parseCSV($("csv").value);if(!r.length){toast("Couldn't read that CSV");return}S.accts.push(...r);S.isSample=false;save();renderAll();show("board");toast(r.length+" accounts added")};
+$("exp").onclick=()=>{const b=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download="relay-backup.json";a.click();URL.revokeObjectURL(u)};
+$("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.accts))throw 0;S=d;S.fb=S.fb||[];save();renderAll();toast("Restored")}catch(_){toast("That file isn't a Relay backup")}})};
+$("reset").onclick=()=>{S=sample();save();renderAll();toast("Sample accounts reloaded")};
+$("clear").onclick=()=>{S={accts:[],fb:[],isSample:false};save();renderAll();toast("Cleared")};
+$("tourBtn").onclick=()=>$("tour").classList.add("open");
+$("tourClose").onclick=()=>$("tour").classList.remove("open");
+let seen=false;try{seen=localStorage.getItem(KEY+"-tour")==="1";localStorage.setItem(KEY+"-tour","1")}catch(e){}
+if(!seen)$("tour").classList.add("open");
+setInterval(()=>{if(!$("v-handoff").hidden)renderClock()},60000);
+})();
+</script>
+</body>
+</html>
