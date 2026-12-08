@@ -64,7 +64,7 @@ button{cursor:pointer}
 .vh h1{font-size:clamp(26px,3vw,36px);line-height:1.08;text-wrap:balance;max-width:820px}
 .vh p{margin:6px 0 0;color:var(--mute);max-width:680px}
 .how{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px;background:var(--surf);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;max-width:720px}
-.how b{color:var(--acc);white-space:nowrap}
+.how b{color:var(--acc);white-space:nowrap;flex:none}
 .sample{font-size:13px;color:var(--mute)}
 .panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px}
 .panel h3{font-size:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -90,7 +90,10 @@ button{cursor:pointer}
     <a href="#accounts" data-v="accounts"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8h14M8 8v8"/></svg><span class="lb">Accounts<small>Every customer, one record</small></span></a>
     <a href="#pilots" data-v="pilots"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3v14M5 7l5-4 5 4"/></svg><span class="lb">Pilots<small>Criteria and decision dates</small></span><span class="ct" id="ctPilots"></span></a>
     <a href="#decisions" data-v="decisions"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h12v12H4zM7 8h6M7 11h6M7 14h3"/></svg><span class="lb">Decision log<small>What customers decided</small></span><span class="ct" id="ctSig"></span></a>
+    <a href="#sessions" data-v="sessions"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="3"/><path d="M2 16c0-3 2-5 5-5s5 2 5 5M13 5h5M13 9h5M15 13h3"/></svg><span class="lb">Sessions<small>Onboarding and briefings</small></span></a>
+    <a href="#receipts" data-v="receipts"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2h10v16l-2.5-1.5L10 18l-2.5-1.5L5 18zM8 7h4M8 10h4"/></svg><span class="lb">Receipts<small>References and case studies</small></span></a>
     <a href="#expansion" data-v="expansion"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16V9M10 16V5M16 16v-9"/></svg><span class="lb">Expansion<small>The next purchase</small></span></a>
+    <a href="#ramp" data-v="ramp"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17h14M5 17V11M10 17V7M15 17V3"/></svg><span class="lb">First 90 days<small>Ramp plan and team</small></span></a>
   </nav>
   <div class="credit"><img src="data:image/jpeg;base64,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" alt="Saran Renganath"><div>Prototype by <b>Saran Renganath</b> for the Director of Customer Success role at Rwazi. All accounts and figures are sample data.</div></div>
 </aside>
@@ -147,11 +150,11 @@ button{cursor:pointer}
 </style>
 <section class="view" id="v-monday">
   <div class="welcome" id="welcome">
-    <div><h2>What you are looking at</h2>A working prototype of how I would run Customer Success at Rwazi, built around the three numbers in the role. Every account is sample data. Three things to try:
+    <div><h2>What you are looking at</h2>A working prototype of how I would run Customer Success at Rwazi, built around one idea: keep receipts on what Rwazi earns each customer, in dollars. Every account is sample data. Three things to try:
       <ol><li>Click an at-risk account to open its full record and save plan.</li><li>Open the Decision log and turn a product signal into a logged decision.</li><li>Ask Tilly, the guide in the corner, a question, like "Which renewal should I worry about?"</li></ol></div>
     <div class="acts"><button class="btn pri" id="wTour" type="button">▶ Start the 1-minute tour</button><button class="btn" id="wHide" type="button">Hide this note</button></div>
   </div>
-  <div class="vh"><div><h1 id="mTitle">Monday</h1><p>One objective, three numbers, reviewed every Monday. Targets were set in writing before the year started. Tap any <span class="info" style="margin:0 2px" aria-hidden="true">?</span> for a plain explanation.</p></div><span class="sample">Sample book of 8 accounts and 3 live pilots</span></div>
+  <div class="vh"><div><h1 id="mTitle">Monday</h1><p>Three numbers tell me if CS worked this week: dollars kept, dollars grown, pilots turned into contracts. Tap any <span class="info" style="margin:0 2px" aria-hidden="true">?</span> for a plain explanation.</p></div><span class="sample">Sample book of 8 accounts and 3 live pilots</span></div>
   <div class="kpis" id="kpis"></div>
   <div class="grid2">
     <div class="panel" id="trend"><h3><span>Dollar retention, last 12 weeks<button class="info" type="button" data-tip="chart">?</button></span><small>% of starting book ARR</small></h3><div class="fig"><svg id="chart"></svg></div><div class="lg"><span><i style="background:var(--acc)"></i>Net revenue retention</span><span><i style="background:var(--ink)"></i>Gross revenue retention</span><span><i style="background:var(--mute);height:1px"></i>Targets</span></div></div>
@@ -161,7 +164,7 @@ button{cursor:pointer}
   <div class="mini">
     <div class="panel" id="sigPanel"><h3><span>Check-ins to book<button class="info" type="button" data-tip="signals">?</button></span><small>from product signals</small></h3><div id="sigMini"></div></div>
     <div class="panel"><h3>Pilot decisions due <small>next 45 days</small></h3><div id="dueList"></div></div>
-    <div class="panel"><h3>On-site this month <small>each visit has a purpose</small></h3><div id="visitList"></div></div>
+    <div class="panel"><h3>On-site this month <small>and why we are going</small></h3><div id="visitList"></div></div>
   </div>
 </section>
 
@@ -185,8 +188,8 @@ td.r,th.r{text-align:right}
 @media(max-width:760px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}.stack td.an{display:block;text-align:left}.stack td.an::before{content:none}}
 </style>
 <section class="view" id="v-accounts">
-  <div class="vh"><div><h1>The account record</h1><p>Revenue, renewal date, health, the decisions Rwazi informed and the next step, for every account. Shared with Monetization so sales and CS read the same numbers.</p><div class="how"><b>How to use</b><span>Click any row to open the full record. Use the filters to show one region or only at-risk accounts. The search box at the top finds an account by name.</span></div></div><div class="filters" id="filters"></div></div>
-  <div class="panel scroll" id="acctTable" style="padding:6px 8px"><table class="stack"><thead><tr><th>Account</th><th>Region</th><th class="r">ARR</th><th class="r">vs start</th><th>Renewal</th><th>Health <button class="info" type="button" data-tip="health">?</button></th><th>Decisions, 90d <button class="info" type="button" data-tip="decisions">?</button></th><th class="r">Value informed <button class="info" type="button" data-tip="value">?</button></th><th>Next step</th><th></th></tr></thead><tbody id="acctBody"></tbody></table></div>
+  <div class="vh"><div><h1>The account record</h1><p>One row per customer: what they pay, how much they use, what Rwazi helped them decide and what happens next. Sales and finance read the same record, so nobody argues about the ARR number.</p><div class="how"><b>How to use</b><span>Click any row to open the full record. Use the filters to show one region or only at-risk accounts. The search box at the top finds an account by name.</span></div></div><div class="filters" id="filters"></div></div>
+  <div class="panel scroll" id="acctTable" style="padding:6px 8px"><table class="stack"><thead><tr><th>Account</th><th>Region</th><th class="r">ARR</th><th>Active users/wk <button class="info" type="button" data-tip="usage">?</button></th><th>Renewal</th><th>Health <button class="info" type="button" data-tip="health">?</button></th><th>Decisions, 90d <button class="info" type="button" data-tip="decisions">?</button></th><th class="r">Value informed <button class="info" type="button" data-tip="value">?</button></th><th>Next step</th><th></th></tr></thead><tbody id="acctBody"></tbody></table></div>
   <p class="sample" style="margin-top:10px">All accounts are sample data.</p>
 </section>
 
@@ -208,7 +211,7 @@ td.r,th.r{text-align:right}
 @media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-pilots">
-  <div class="vh"><div><h1>Pilots with written criteria</h1><p>Every pilot starts with success criteria, a decision date and a conversion owner, agreed with the customer at kickoff. No pilot ends on "that was interesting".</p><div class="how"><b>How to use</b><span>Tick a criterion when the customer confirms it. When all criteria are met, the red button appears: click it to convert the pilot into a recurring account and watch the pilot conversion number update.</span></div></div></div>
+  <div class="vh"><div><h1>Pilots with written criteria</h1><p>A pilot is a sale with a deadline. Before kickoff, the customer writes down what success looks like and the date they will decide, and one person on our side owns getting to yes.</p><div class="how"><b>How to use</b><span>Tick a criterion when the customer confirms it. When all criteria are met, the red button appears: click it to convert the pilot into a recurring account and watch the pilot conversion number update.</span></div></div></div>
   <div class="panel" style="margin-bottom:16px"><h3><span>Pilot outcomes this year<button class="info" type="button" data-tip="pilot">?</button></span><small id="convNote"></small></h3><div class="hist" id="hist"></div><p class="sample" style="margin:0">Each square is one pilot that reached its decision date. Red converted, grey did not.</p></div>
   <div class="pgrid" id="pilotGrid"></div>
 </section>
@@ -288,8 +291,79 @@ form textarea{min-height:70px;resize:vertical}
 .stl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
 @media(max-width:760px){.ex{grid-template-columns:minmax(0,1fr) auto}.ex .sc{grid-column:1/-1}}
 </style>
+
+<style>
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.mx td,.mx th{text-align:center;padding:10px 8px}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.mx tbody tr{cursor:default}
+.mx tbody tr:hover td{background:none}
+.ok{display:inline-block;font-size:12.5px;font-weight:600;color:var(--good);white-space:nowrap}
+.nx{border:1.5px solid var(--acc);color:var(--acc);background:var(--surf);border-radius:16px;font-size:12.5px;font-weight:600;padding:4px 9px;min-height:32px;white-space:nowrap}
+.nx:hover{background:var(--accs)}
+.dash{color:var(--line)}
+.budget{height:10px;border-radius:10px;background:var(--line);overflow:hidden;display:flex;margin:10px 0 6px}
+.budget i{display:block;height:100%}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-sessions">
+  <div class="vh"><div><h1 id="seTitle">Sessions</h1><p>Getting customers live fast, training the people who actually use the product, and briefing each account on new products that match the decisions they already make.</p><div class="how"><b>How to use</b><span>In the grid, a tick means the account was briefed. A red "Book briefing" button means the product fits a decision they make often (hover or tap for why). Click it to mark the briefing as booked.</span></div></div></div>
+  <div class="panel scroll" id="matrix" style="padding:10px 12px"><h3 style="padding:4px 6px 0">Product briefings by account <small>fit comes from each account's decision log</small></h3><table class="mx"><thead><tr id="mxHead"></tr></thead><tbody id="mxBody"></tbody></table></div>
+  <div class="sgrid">
+    <div class="panel"><h3>Signature to live <small id="onbMed"></small></h3><div id="onb"></div></div>
+    <div class="panel"><h3>Training and briefings held <small>Q4, sample</small></h3><div id="trn"></div><div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><b style="font-size:14px">Travel budget, Q4</b><div class="budget" id="bud"></div><p class="sample" id="budNote" style="margin:0"></p></div></div>
+  </div>
+</section>
+
+<style>
+.lad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.lad div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lad b{display:block;font:800 28px Manrope,sans-serif}
+.lad span{font-size:13.5px;color:var(--mute)}
+.rc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.4fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.rc:first-child{border-top:0}
+.rc p{margin:3px 0 0;font-size:13.5px;color:var(--mute)}
+.steps4{display:flex;gap:4px;margin-bottom:6px}
+.steps4 i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.steps4 i.f{background:var(--acc)}
+@media(max-width:800px){.lad{grid-template-columns:repeat(2,minmax(0,1fr))}.rc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-receipts">
+  <div class="vh"><div><h1 id="rcTitle">Receipts</h1><p>Rwazi's data starts with receipts. So does proof. Every decision a customer signs off can become a reference, then a case study sales can actually use.</p><div class="how"><b>How to use</b><span>Each signed-off decision climbs four steps. Click "Move to next step" when it happens. Logging a new signed-off decision adds it here automatically.</span></div></div></div>
+  <div class="lad" id="ladder"></div>
+  <div class="panel" id="rcList"></div>
+</section>
+
+<style>
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcol h3{font-size:18px;margin-bottom:2px}
+.rcol .sub{font-size:13.5px;color:var(--mute);margin-bottom:12px}
+.ri{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.ri:first-of-type{border-top:0}
+.ri .ck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:1.5px solid var(--line);color:var(--mute)}
+.ri.done .ck{background:var(--good);border-color:var(--good);color:#fff}
+.ri.part .ck{border-color:var(--warn);color:var(--warn)}
+.ri small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.rprog{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.rprog .budget{flex:1;margin:0}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.tc h3{margin-bottom:4px}
+.tc .k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tc .k3 div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tc .k3 span{display:block;font-size:12px;color:var(--mute)}
+.tc .k3 b{font:800 20px Manrope,sans-serif}
+.trig{margin-top:10px;font-size:13.5px}
+.trig .budget{margin:4px 0 10px}
+@media(max-width:1000px){.rgrid,.tgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-ramp">
+  <div class="vh"><div><h1 id="rpTitle">First 90 days</h1><p>How I would ramp: learn the book, stop the leaks, then prove it in dollars. Each line checks itself against the data in this product, so the plan cannot drift into a slide.</p></div></div>
+  <div class="panel" id="ramp"><div class="rprog"><b id="rpPct" class="num" style="font:800 28px Manrope,sans-serif"></b><div class="budget"><i id="rpBar" style="background:var(--acc)"></i></div></div><div class="rgrid" id="rgrid"></div></div>
+  <div class="tgrid" id="team"></div>
+</section>
+
 <section class="view" id="v-expansion">
-  <div class="vh"><div><h1 id="exTitle">Expansion pipeline</h1><p>The next purchase on each account, opened in a client session, qualified and carried to close with Monetization.</p><div class="how"><b>How to read it</b><span>The four bars are the stages: discovery, qualified, proposal, in contract. "Source" shows which session opened the deal. Click a row to open that account.</span></div></div></div>
+  <div class="vh"><div><h1 id="exTitle">Expansion pipeline</h1><p>Where each account buys next, which conversation started it, and who on the sales side closes it with us.</p><div class="how"><b>How to read it</b><span>The four bars are the stages: discovery, qualified, proposal, in contract. "Started in" shows the conversation that opened the deal, and who in sales closes it with us. Click a row to open that account.</span></div></div></div>
   <div class="panel" id="expList"></div>
 </section>
 </div>
@@ -425,6 +499,7 @@ pilot:['Pilot conversion','The share of pilots that became recurring contracts o
 chart:['How to read this chart','Each point is the book that week, as a % of the ARR we started the year with. Dashed lines are the targets: 95% gross, 110% net.'],
 health:['Health score, 0 to 100','A sample formula: product usage, decisions logged in the last 60 days, sponsor strength and time to renewal. Under 60 means at risk, and the account needs a written save plan.'],
 decisions:['Decisions, last 90 days','How many customer decisions used Rwazi data in the last 90 days. Each dot is one decision. No dots is the early warning.'],
+usage:['Active users per week','People at the customer who used Rwazi that week, over the last 8 weeks. A falling line is often the first sign of risk, weeks before anyone complains.'],
 value:['Value informed','The dollar impact of those decisions as the customer estimated it. It is marked signed off once the customer confirms it in writing.'],
 signals:['Product signals','Activity in the product that means a decision is close, like a Sena Decision Maker run, a simulation or a delivered data capture. A signal is the cue to book a check-in. It is not the decision itself. Sample signals.']
 };
@@ -439,6 +514,14 @@ const A=[
 {id:'sel',name:'Selwyn Spirits',prod:'Data programme',reg:'EMEA',start:150000,cur:150000,ren:'2027-05-20',h:70,sponsor:'Global Insights Manager',next:'Check-in on the duty-free capture',visit:'',city:'',purpose:''},
 {id:'aur',name:'Aurel Mobility',prod:'Sena',reg:'EMEA',start:48000,cur:66000,ren:'2027-04-12',h:79,sponsor:'Head of Network Planning',next:'Scope a data programme for phase 2 sites',visit:'',city:'',purpose:''}
 ];
+const WAU={kes:[14,15,15,16,17,17,18,19],hal:[9,8,7,6,5,4,4,3],nov:[6,6,7,7,8,8,8,9],mar:[10,9,8,6,5,4,3,2],bri:[19,20,20,21,22,22,23,24],ost:[0,0,0,0,0,0,0,0],sel:[5,5,5,4,5,5,4,4],aur:[7,7,8,9,10,10,11,12]};
+A.forEach(a=>{a.owner='Saran R.';a.wau=WAU[a.id]||[2,3,4,5,6,6,7,8]});
+const spark=w=>{if(!w||!w.length)return '';const mx=Math.max(...w,1),W=64,H=20,pts=w.map((v,i)=>`${(i/(w.length-1)*W).toFixed(1)},${(H-2-v/mx*(H-4)).toFixed(1)}`).join(' '),dn=w[w.length-1]<w[0];return `<span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${dn?'var(--acc)':'var(--ink)'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b class="num" style="color:${dn?'var(--acc)':'inherit'}">${w[w.length-1]}</b><small style="color:var(--mute)">${dn?'▼':'▲'}${Math.abs(w[w.length-1]-w[0])}</small></span>`};
+function rhythm(a){if(a.churned)return [];const core=a.cur>=150000,out=[];
+ out.push(a.visit?['On site',a.visit+', '+a.city,a.purpose]:core?['On site','Feb 2027','Quarterly review at their office, decision log in hand']:['Remote review','Jan 2027','Quarterly review: decisions made and what they were worth']);
+ out.push(['Product update','Monthly','What shipped, and which of their decisions it helps']);
+ const r=D(a.ren);r.setDate(r.getDate()-90);const rs=`${r.getFullYear()}-${String(r.getMonth()+1).padStart(2,'0')}-${String(r.getDate()).padStart(2,'0')}`;
+ out.push(['Renewal prep',days(rs)<=0?'Now':fmtD(rs),'Value summary signed off before any commercial talk']);return out}
 const DEC0=[
 {a:'kes',d:'2026-11-26',t:'Held the 500g price in Germany instead of a 6% rise',o:'Category lead, DE',c:'Shelf captures showed two rivals had already cut price',v:410000,s:'confirmed',tr:'Sena Simulation run',td:'2026-11-21'},
 {a:'bri',d:'2026-11-30',t:'Added 140 Jakarta stores to the distribution plan',o:'Regional Sales Director',c:'Store mapping found the gap in modern trade outlets',v:520000,s:'confirmed',tr:'Data capture delivered',td:'2026-11-24'},
@@ -466,10 +549,10 @@ const P=[
 ];
 const H={won:4,lost:3};
 const EXP=[
-{a:'kes',p:'Consumer insights, Poland',v:90000,st:2,src:'Opened in capability session, 14 Nov',close:'2027-01-31'},
-{a:'bri',p:'Sena, 12 seats',v:48000,st:3,src:'Opened in quarterly review, 30 Nov',close:'2026-12-20'},
-{a:'nov',p:'Retail mapping, Brazil',v:110000,st:1,src:'Raised by VP Growth on site, 2 Dec',close:'2027-03-15'},
-{a:'aur',p:'Data programme, phase 2 sites',v:60000,st:2,src:'Opened in capability session, 3 Dec',close:'2027-02-10'}
+{a:'kes',w:'Lena M., AE EMEA',p:'Consumer insights, Poland',v:90000,st:2,src:'Opened in capability session, 14 Nov',close:'2027-01-31'},
+{a:'bri',w:'Arjun K., AE APAC',p:'Sena, 12 seats',v:48000,st:3,src:'Opened in quarterly review, 30 Nov',close:'2026-12-20'},
+{a:'nov',w:'Diego R., AE LATAM',p:'Retail mapping, Brazil',v:110000,st:1,src:'Raised by VP Growth on site, 2 Dec',close:'2027-03-15'},
+{a:'aur',w:'Lena M., AE EMEA',p:'Data programme, phase 2 sites',v:60000,st:2,src:'Opened in capability session, 3 Dec',close:'2027-02-10'}
 ];
 const STG=['Discovery','Qualified','Proposal','In contract'];
 const GW=[95.8,95.8,95.6,95.6,95.1,95.1,94.7,94.7,93.4,93.4,92.6,92.6];
@@ -558,7 +641,7 @@ function renderAccounts(){
  $('filters').innerHTML='<span class="sample">Show:</span>'+regs.map(r=>`<button class="fbtn ${r===F?'on':''}" data-f="${esc(r)}" type="button">${esc(r)}</button>`).join('');
  const q=$('q').value.trim().toLowerCase();
  const rows=A.filter(a=>(F==='All'||a.reg===F||(F==='At risk'&&!a.churned&&a.h<60))&&(!q||a.name.toLowerCase().includes(q)));
- $('acctBody').innerHTML=rows.map(a=>{const ch=a.cur-a.start,n=d90(a.id);return `<tr data-a="${a.id}"><td class="an" data-l="Account"><b>${esc(a.name)}</b><small>${esc(a.prod)}</small></td><td data-l="Region">${esc(a.reg)}</td><td class="r num" data-l="ARR">${money(a.cur)}</td><td class="r num" data-l="vs start" style="color:${ch<0?'var(--acc)':ch>0?'var(--good)':'var(--mute)'}">${ch>0?'+':ch<0?'−':''}${ch?money(Math.abs(ch)):'flat'}</td><td class="num" data-l="Renewal">${a.churned?'Lapsed':fmtD(a.ren)+' · '+days(a.ren)+'d'}</td><td data-l="Health">${hl(a)}</td><td data-l="Decisions, 90d"><span class="dec">${[0,1,2].map(i=>`<i class="pip ${i<n?'':'z'}"></i>`).join('')} ${n}</span></td><td class="r num" data-l="Value informed">${val(a.id)?money(val(a.id)):'None'}</td><td data-l="Next step">${esc(a.next)}</td><td data-l=""><span class="opn">Open →</span></td></tr>`}).join('')||'<tr><td colspan="10">No accounts match. Clear the search or pick "All".</td></tr>';
+ $('acctBody').innerHTML=rows.map(a=>{const ch=a.cur-a.start,n=d90(a.id);return `<tr data-a="${a.id}"><td class="an" data-l="Account"><b>${esc(a.name)}</b><small>${esc(a.prod)}</small></td><td data-l="Region">${esc(a.reg)}</td><td class="r num" data-l="ARR">${money(a.cur)}<small style="display:block;color:${ch<0?'var(--acc)':ch>0?'var(--good)':'var(--mute)'}">${ch>0?'+':ch<0?'−':''}${ch?money(Math.abs(ch)):'flat'} vs start</small></td><td data-l="Active users/wk">${a.churned?'<span class="sample">None</span>':spark(a.wau)}</td><td class="num" data-l="Renewal">${a.churned?'Lapsed':fmtD(a.ren)+' · '+days(a.ren)+'d'}</td><td data-l="Health">${hl(a)}</td><td data-l="Decisions, 90d"><span class="dec">${[0,1,2].map(i=>`<i class="pip ${i<n?'':'z'}"></i>`).join('')} ${n}</span></td><td class="r num" data-l="Value informed">${val(a.id)?money(val(a.id)):'None'}</td><td data-l="Next step">${esc(a.next)}</td><td data-l=""><span class="opn">Open →</span></td></tr>`}).join('')||'<tr><td colspan="10">No accounts match. Clear the search or pick "All".</td></tr>';
 }
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){F=b.dataset.f;renderAccounts()}});
 $('q').addEventListener('input',()=>{if(cur!=='accounts')location.hash='accounts';renderAccounts()});
@@ -567,14 +650,15 @@ $('q').addEventListener('input',()=>{if(cur!=='accounts')location.hash='accounts
 function openAcct(id){
  const a=acct(id);if(!a)return;const ds=decOf(id).sort((x,y)=>y.d.localeCompare(x.d)),e=EXP.find(x=>x.a===id),tv=val(id),sg=SIG.filter(s=>s.a===id);
  $('drawer').innerHTML=`<div class="dhd"><div><p class="sample" style="margin:0 0 4px">${esc(a.reg)} · ${esc(a.prod)}</p><h2>${esc(a.name)}</h2></div><button class="x" id="dX" type="button">Close ✕</button></div>
- <div style="margin-top:10px">${hl(a)} <span class="sample">Sponsor: ${esc(a.sponsor)}</span></div>
+ <div style="margin-top:10px">${hl(a)} <span class="sample">Owner: ${esc(a.owner)} · Sponsor: ${esc(a.sponsor)}</span></div>
  <div class="dstats"><div><span>ARR now</span><b class="num">${money(a.cur)}</b></div><div><span>${a.churned?'Lapsed':'Renews in'}</span><b class="num">${a.churned?fmtD(a.ren):days(a.ren)+' days'}</b></div><div><span>Value informed</span><b class="num">${tv?money(tv):'$0'}</b></div></div>
  ${a.cur?`<div class="box"><b>${(tv/a.cur).toFixed(1)}x</b> the contract value in customer decisions this year. ${tv>=a.cur?'This is the renewal story.':'Not enough proof for renewal yet.'}</div>`:''}
+ ${a.churned?'':`<div class="sec"><h3>Active users per week, last 8 weeks</h3><div class="box">${spark(a.wau)}</div></div>`}
  ${a.why?`<div class="sec"><h3>Why it is at risk</h3><ul class="why">${a.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div><div class="sec"><h3>Save plan</h3><ol class="why">${a.save.map(w=>`<li>${esc(w)}</li>`).join('')}</ol></div>`:''}
  ${sg.length?`<div class="sec"><h3>Signal waiting for a check-in</h3>${sg.map(s=>`<div class="box"><b>${esc(s.k)}, ${fmtD(s.d)}</b><br>${esc(s.t)}<br><button class="btn sm pri" type="button" data-sig="${s.id}" style="margin-top:8px">Log the outcome</button></div>`).join('')}</div>`:''}
  <div class="sec"><h3>Decisions on record</h3>${ds.length?ds.map(d=>`<div class="li" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px"><b>${esc(d.t)}</b><b class="num">${money(+d.v)}</b></div><span>${esc(d.c)}</span>${trail(d)}<div style="margin-top:6px"><span class="chip ${d.s==='confirmed'?'c-good':'c-mute'}">${d.s==='confirmed'?'Signed off by customer':'Estimated'}</span></div></div>`).join(''):'<div class="box">No decisions on record. This is the account to call.</div>'}</div>
- ${a.visit?`<div class="sec"><h3>Next visit</h3><div class="box"><b>${a.visit}, ${esc(a.city)}.</b> ${esc(a.purpose)}</div></div>`:''}
- ${e?`<div class="sec"><h3>Next purchase</h3><div class="box"><b>${esc(e.p)}, ${money(e.v)}</b><br><span class="sample">${STG[e.st]} · ${esc(e.src)}</span></div></div>`:''}
+ ${a.churned?'':`<div class="sec"><h3>This quarter's rhythm</h3>${rhythm(a).map(r=>`<div class="li"><div><b>${esc(r[0])}</b><br><span>${esc(r[2])}</span></div><div class="num">${esc(r[1])}</div></div>`).join('')}</div>`}
+ ${e?`<div class="sec"><h3>Next purchase</h3><div class="box"><b>${esc(e.p)}, ${money(e.v)}</b><br><span class="sample">${STG[e.st]} · ${esc(e.src)} · closing with ${esc(e.w)}</span></div></div>`:''}
  <div class="sec"><h3>Next step</h3><div class="box">${esc(a.next)}</div></div>
  ${a.churned?'':`<button class="btn pri" id="dLog" type="button" style="margin-top:18px;width:100%;justify-content:center;height:46px">+ Log a decision for ${esc(a.name)}</button>`}`;
  $('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').scrollTop=0;
@@ -623,19 +707,93 @@ $('logBtn').onclick=()=>goLog();
 function renderExpansion(){
  const tot=EXP.reduce((s,e)=>s+e.v,0),c=calc();
  $('exTitle').textContent=`${money(tot)} of expansion in play, enough to lift NRR to ${((c.arr+tot)/c.start*100).toFixed(0)}%`;
- $('expList').innerHTML=EXP.map(e=>`<div class="ex" data-a="${e.a}"><div><b>${esc(acct(e.a).name)}</b><small>${esc(e.p)}</small></div><div><small>Source</small>${esc(e.src)}</div><div class="num" style="text-align:right"><b>${money(e.v)}</b><small>close ${fmtD(e.close)}</small></div><div class="sc"><div class="stages">${STG.map((s,i)=>`<i class="${i<=e.st?'f':''}" title="${s}"></i>`).join('')}</div><div class="stl"><span>Stage: <b style="color:var(--ink)">${STG[e.st]}</b></span><span>${e.st+1} of 4</span></div></div></div>`).join('');
+ $('expList').innerHTML=EXP.map(e=>`<div class="ex" data-a="${e.a}"><div><b>${esc(acct(e.a).name)}</b><small>${esc(e.p)}</small></div><div><small>Started in</small>${esc(e.src.replace(/^Opened in |^Raised by /,''))}<small>Closing with ${esc(e.w)}</small></div><div class="num" style="text-align:right"><b>${money(e.v)}</b><small>close ${fmtD(e.close)}</small></div><div class="sc"><div class="stages">${STG.map((s,i)=>`<i class="${i<=e.st?'f':''}" title="${s}"></i>`).join('')}</div><div class="stl"><span>Stage: <b style="color:var(--ink)">${STG[e.st]}</b></span><span>${e.st+1} of 4</span></div></div></div>`).join('');
+}
+
+
+/* Sessions */
+const FEATS=['Signals','Simulations','Decision Maker','Computer vision','Orchestration'];
+let BR={kes:{Signals:'b:Oct',Simulations:'b:Nov','Decision Maker':'b:Nov','Computer vision':'n:Shelf photos already drive their pricing calls',Orchestration:'n:Their price reviews repeat monthly, a good early-access fit'},
+hal:{Signals:'b:Jul','Computer vision':'n:Cooler audits from outlet photos, the decision they already made once'},
+nov:{Signals:'b:Aug',Simulations:'b:Dec','Decision Maker':'n:Three campaign options on the table for Brazil'},
+mar:{Signals:'b:Aug','Decision Maker':'b:Sep',Simulations:'n:Planners test price points before the spring range'},
+bri:{Signals:'b:Jun','Computer vision':'b:Oct',Simulations:'n:Planning stock for 140 new Jakarta stores'},
+sel:{Signals:'n:Duty-free price moves across 4 airports','Computer vision':'b:Sep'},
+aur:{Signals:'b:Sep',Simulations:'b:Oct','Decision Maker':'b:Dec',Orchestration:'n:Site rollout calls every quarter'}};
+try{const x=JSON.parse(store.get('mn_br')||'null');if(x)BR=x}catch(e){}
+const ONB=[{n:'Pellow Pet Care',w:'Sena pilot',d:3,t:5,m:'Remote'},{n:'Tavira Retail',w:'Retail mapping pilot',d:4,t:12,m:'On site, São Paulo'},{n:'Aurel Mobility',w:'Sena',d:6,t:9,m:'On site, Hamburg'},{n:'Lumen Robotics',w:'AI datasets pilot',d:9,t:4,m:'Remote, delivery-led'}];
+const TRN=[{d:'2026-11-14',a:'kes',t:'Decision Maker briefing for the category team',n:11,m:'On site, London'},{d:'2026-11-30',a:'bri',t:'Quarterly review plus Computer vision refresher',n:8,m:'On site, Jakarta'},{d:'2026-12-03',a:'aur',t:'Simulations for phase 2 site planning',n:6,m:'Remote'},{d:'2026-12-11',a:'mar',t:'Sena training for 4 new planners',n:4,m:'On site, Atlanta'}];
+function renderSessions(){
+ $('mxHead').innerHTML='<th>Account</th>'+FEATS.map(f=>`<th>${f}${f==='Orchestration'?'<small style="display:block;font-weight:400">early access</small>':''}</th>`).join('');
+ $('mxBody').innerHTML=A.filter(a=>!a.churned&&BR[a.id]).map(a=>`<tr><td><b>${esc(a.name)}</b></td>${FEATS.map(f=>{const v=(BR[a.id]||{})[f];if(!v)return '<td><span class="dash">·</span></td>';if(v.startsWith('b:'))return `<td><span class="ok">✓ ${esc(v.slice(2))}</span></td>`;return `<td><button class="nx" type="button" data-bk="${a.id}|${f}" title="${esc(v.slice(2))}">Book briefing</button></td>`}).join('')}</tr>`).join('');
+ const open=Object.values(BR).reduce((s,m)=>s+Object.values(m).filter(v=>v.startsWith('n:')).length,0);
+ $('seTitle').textContent=`${open} product briefings to book, each tied to a decision the customer already makes`;
+ const ds=ONB.map(o=>o.d).sort((a,b)=>a-b),med=(ds[1]+ds[2])/2;
+ $('onbMed').textContent=`median ${med} days`;
+ $('onb').innerHTML=ONB.map(o=>`<div class="li"><div><b>${esc(o.n)}</b><br><span>${esc(o.w)} · ${o.t} people trained · ${esc(o.m)}</span></div><div class="num" style="text-align:right"><b>${o.d} days</b><br><span>to live</span></div></div>`).join('');
+ $('trn').innerHTML=TRN.map(t=>`<div class="li"><div><b>${esc(acct(t.a).name)}</b><br><span>${esc(t.t)} · ${t.n} people · ${esc(t.m)}</span></div><div class="num">${days(t.d)>0?'<span class="chip c-warn">'+fmtD(t.d)+'</span>':fmtD(t.d)}</div></div>`).join('');
+ const spent=11800,booked=7400,cap=30000;
+ $('bud').innerHTML=`<i style="width:${spent/cap*100}%;background:var(--ink)"></i><i style="width:${booked/cap*100}%;background:var(--acc)"></i>`;
+ $('budNote').textContent=`$11.8K spent, $7.4K booked for London, Nairobi and Atlanta, $10.8K left. Every trip is tied to a renewal, a save plan or an expansion.`;
+}
+$('mxBody').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;const[id,f]=b.dataset.bk.split('|');BR[id][f]='b:Dec';store.set('mn_br',JSON.stringify(BR));renderSessions();setPose('cheer',1600);bubble(`${f} briefing booked for ${acct(id).name}.`);toast(`Booked: ${f} briefing for ${acct(id).name}.`)});
+
+/* Receipts */
+const RSTG=['Signed-off decision','Reference agreed','Case study drafted','Customer approved'];
+const RNEXT=['Ask the decision owner to be a reference','Draft a one-page case study from the decision log','Send the draft to the customer for approval','Ready for sales to use'];
+let RST={};try{RST=JSON.parse(store.get('mn_rst')||'{}')||{}}catch(e){}
+const rkey=d=>d.a+'|'+d.d+'|'+d.t;
+const RST0={kes:3,bri:2,hal:0};
+const rstage=d=>RST[rkey(d)]??(RST0[d.a]??0);
+function renderReceipts(){
+ const items=DEC.filter(d=>d.s==='confirmed').sort((x,y)=>rstage(y)-rstage(x)||y.v-x.v);
+ const cnt=RSTG.map((_,i)=>items.filter(d=>rstage(d)>=i).length);
+ $('ladder').innerHTML=RSTG.map((s,i)=>`<div><b class="num">${cnt[i]}</b><span>${s}</span></div>`).join('');
+ $('rcTitle').textContent=`${cnt[3]} customer-approved case stud${cnt[3]===1?'y':'ies'}, ${items.length-cnt[3]} on the way`;
+ $('rcList').innerHTML=items.map(d=>{const st=rstage(d),a=acct(d.a);return `<div class="rc"><div><b>${esc(d.t)}</b><p>${esc(a.name)} · ${esc(d.o)} · ${money(+d.v)}</p></div><div><div class="steps4">${RSTG.map((_,i)=>`<i class="${i<=st?'f':''}"></i>`).join('')}</div><span style="font-size:13.5px"><b>${RSTG[st]}.</b> Next: ${d.a==='hal'&&st===0?'ask at the 16 Dec visit in Nairobi':RNEXT[st].toLowerCase()}</span></div><div>${st<3?`<button class="btn sm" type="button" data-rk="${esc(rkey(d))}">Move to next step</button>`:'<span class="chip c-good">Ready for sales</span>'}</div></div>`}).join('')||'<p class="sample">No signed-off decisions yet.</p>';
+}
+$('rcList').addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(!b)return;const d=DEC.find(x=>rkey(x)===b.dataset.rk);RST[b.dataset.rk]=Math.min(3,rstage(d)+1);store.set('mn_rst',JSON.stringify(RST));renderReceipts();renderRamp();if(RST[b.dataset.rk]===3){setPose('cheer',2000);bubble('Customer approved! Sales can use this one now.')}else setPose('point',1200)});
+
+/* Ramp */
+function renderRamp(){
+ const live=A.filter(a=>!a.churned),c=calc(),top=[...live].sort((a,b)=>b.cur-a.cur).slice(0,3);
+ const approved=DEC.filter(d=>d.s==='confirmed'&&rstage(d)>=3).length;
+ const healthy=live.filter(a=>a.h>=70),withExp=healthy.filter(a=>EXP.some(e=>e.a===a.id)).length;
+ const C=[
+ {t:'Learn the book',s:'Days 1 to 30',i:[
+  {t:'No account without a name, a starting ARR, a renewal date and a health score',v:[live.filter(a=>a.owner&&a.start>=0&&a.ren&&a.h).length,live.length]},
+  {t:'Heard the last 10 renewal and churn calls, Ostra first',v:true,n:'Churn tells you more than any dashboard'},
+  {t:'One record that sales and finance trust',v:true,n:'This product'},
+  {t:'Biggest three accounts visited or booked',v:[top.filter(a=>a.visit).length,3],n:top.filter(a=>!a.visit).map(a=>a.name+' not booked yet').join(', ')}]},
+ {t:'Stop the leaks',s:'Days 31 to 60',i:[
+  {t:'Every live pilot has written criteria and a decision date',v:[P.filter(p=>p.crit.length&&p.dd).length,P.length]},
+  {t:'Every account under 60 health has a save plan running',v:[live.filter(a=>a.h<60&&a.save).length,live.filter(a=>a.h<60).length]},
+  {t:"Each account's recurring decisions on a shared calendar",v:[5,7],n:'Price reviews, range reviews, launches'},
+  {t:'First on-site training and product briefing done',v:TRN.some(t=>days(t.d)<=0&&t.m.startsWith('On site'))}]},
+ {t:'Prove it in dollars',s:'Days 61 to 90',i:[
+  {t:'Retention in dollars reported every Monday',v:true,n:'The Monday screen'},
+  {t:'A next purchase mapped for every healthy account',v:[withExp,healthy.length]},
+  {t:'One expansion that started in a client session, signed',v:EXP.some(e=>e.st===3)},
+  {t:'Two customer-approved case studies',v:[Math.min(approved,2),2]}]}];
+ let done=0,tot=0;
+ $('rgrid').innerHTML=C.map(col=>`<div class="rcol"><h3>${col.t}</h3><div class="sub">${col.s}</div>${col.i.map(it=>{const arr=Array.isArray(it.v),ok=arr?it.v[0]>=it.v[1]:it.v,part=arr&&!ok&&it.v[0]>0;tot++;if(ok)done++;return `<div class="ri ${ok?'done':part?'part':''}"><span class="ck">${ok?'✓':arr?it.v[0]:'·'}</span><div>${esc(it.t)}${arr?` <b class="num">${it.v[0]} of ${it.v[1]}</b>`:''}${it.n?`<small>${esc(it.n)}</small>`:''}</div></div>`}).join('')}</div>`).join('');
+ $('rpPct').textContent=`${done} of ${tot}`;$('rpBar').style.width=done/tot*100+'%';
+ $('rpTitle').textContent=`First 90 days: ${done} of ${tot} milestones met, checked live`;
+ const n=live.length,arr=c.arr;
+ $('team').innerHTML=`<div class="panel tc"><h3>Saran R. <small>Director, hands-on</small></h3><span class="sample">Carries the whole book for now: ${n} accounts, ${money(arr)} ARR.</span><div class="k3"><div><span>GRR</span><b class="num">${c.grr.toFixed(1)}%</b></div><div><span>NRR</span><b class="num">${c.nrr.toFixed(1)}%</b></div><div><span>Pilot rate</span><b class="num">${c.pc.toFixed(0)}%</b></div></div></div>
+ <div class="panel tc" style="border-style:dashed"><h3>Open seat: CSM <small>first hire</small></h3><span class="sample">Opens when the book passes 12 accounts or $1.5M ARR, whichever comes first, so every account still gets its visits. The new CSM gets the same three numbers on their own accounts.</span><div class="trig">Accounts: <b class="num">${n} of 12</b><div class="budget"><i style="width:${Math.min(100,n/12*100)}%;background:var(--ink)"></i></div>ARR: <b class="num">${money(arr)} of $1.50M</b><div class="budget"><i style="width:${Math.min(100,arr/1.5e6*100)}%;background:var(--acc)"></i></div></div></div>`;
 }
 
 /* Routing */
 let cur='monday';
-function route(){const v=(location.hash||'#monday').slice(1);cur=['monday','accounts','pilots','decisions','expansion'].includes(v)?v:'monday';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+cur));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));if(cur==='monday')requestAnimationFrame(drawChart)}
+function route(){const v=(location.hash||'#monday').slice(1);cur=['monday','accounts','pilots','decisions','sessions','receipts','expansion','ramp'].includes(v)?v:'monday';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+cur));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));if(cur==='monday')requestAnimationFrame(drawChart)}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
-function renderAll(){renderMonday();renderAccounts();renderPilots();renderDecisions();renderExpansion()}
+function renderAll(){renderMonday();renderAccounts();renderPilots();renderDecisions();renderSessions();renderReceipts();renderExpansion();renderRamp()}
 
 let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3000)}
 
 /* Chat */
-const Q=['Which renewal should I worry about?','How do you know what they decided?','Which pilot is closest to converting?','Give me the Monday summary','What did we earn Kestrel this year?'];
+const Q=['Which renewal should I worry about?','How do you know what they decided?','Which pilot is closest to converting?','How is the 90-day plan going?','Which case studies are ready?'];
 function answer(q){q=q.toLowerCase();const c=calc();
  if(/how.*(know|decid)|where.*decision|track/.test(q))return `Two halves. The product tells me when: a Sena Decision Maker run, a simulation or a delivered capture shows up as a signal. The customer tells me what: I book a 15-minute check-in with the person who owns the call and ask what they decided, what the data changed and what it is worth. It stays "estimated" until they sign it off. ${SIG.length} signals are waiting for a check-in right now.`;
  if(/risk|worry|renew|save|churn/.test(q)){const r=A.filter(a=>!a.churned&&a.h<60).sort((a,b)=>days(a.ren)-days(b.ren))[0];return r?`${r.name}. It renews in ${days(r.ren)} days at ${money(r.cur)}, health ${r.h}. ${r.why[0]}. First move: ${r.save[0].toLowerCase()}.`:'Nothing under 60 health right now.'}
@@ -644,6 +802,9 @@ function answer(q){q=q.toLowerCase();const c=calc();
  if(hit){const v=val(hit.id),n=decOf(hit.id).length;return `${hit.name}: ${n} decision${n===1?'':'s'} logged, worth ${money(v)}${hit.cur?', or '+(v/hit.cur).toFixed(1)+'x their '+money(hit.cur)+' contract':''}. ${decOf(hit.id).filter(d=>d.s==='confirmed').length} signed off by the customer.`}
  if(/summary|monday|week|number|nrr|grr/.test(q))return `GRR ${c.grr.toFixed(1)}% (target ${T.grr}%), NRR ${c.nrr.toFixed(1)}% (target ${T.nrr}%), pilot conversion ${c.pc.toFixed(0)}% (target ${T.pc}%). ${A.filter(a=>!a.churned&&a.h<60).length} accounts need a save plan, ${P.length} pilots are live, ${SIG.length} check-ins to book and ${money(EXP.reduce((s,e)=>s+e.v,0))} of expansion open.`;
  if(/value|earn|worth/.test(q)){const tv=DEC.reduce((s,d)=>s+ +d.v,0);return `${DEC.length} decisions logged this year, worth ${money(tv)}. That is ${(tv/c.arr).toFixed(1)}x the book's ARR.`}
+ if(/90|ramp|plan|first/.test(q)){renderRamp();return `${$('rpPct').textContent} ramp milestones are met. Still open: the biggest accounts not yet visited, the decision calendar for 2 accounts, and a second approved case study. It's all on the First 90 days screen.`}
+ if(/case|reference|proof|receipt|testimonial/.test(q)){const it=DEC.filter(d=>d.s==='confirmed');return `${it.length} signed-off decisions are climbing toward case studies. ${it.filter(d=>rstage(d)>=3).length} is customer-approved and ready for sales. Halden's cooler decision is next: ask at the 16 Dec visit.`}
+ if(/brief|session|train|onboard/.test(q))return `Median time from signature to live is ${$('onbMed').textContent.replace('median ','')}. On briefings, I only pitch products that fit decisions an account already makes. Kestrel and Halden are the best next ones, both on Computer vision.`;
  if(/expan|upsell|grow/.test(q))return `${EXP.length} expansions open, ${money(EXP.reduce((s,e)=>s+e.v,0))} total. Brightwell's Sena seats are closest, already in contract.`;
  if(/saran|who built|built this/.test(q))return "Saran Renganath built this prototype to show how he would run Customer Success at Rwazi. He has 8+ years in customer success.";if(/who are you|your name|tilly|receipt/.test(q))return "I'm Tilly, a receipt. Rwazi's data starts with real receipts people share with consent, and every one gets checked before it counts. I do the same here: every account, pilot and decision, on record and checked.";
  return "I only know this sample book. Try a renewal, a pilot, an account name, or ask how we know what customers decided.";}
@@ -664,16 +825,18 @@ $('wHide').onclick=()=>{$('welcome').style.display='none';store.set('mn_hidewel'
 /* Tour */
 const S=[
 {v:'monday',p:'wave',t:"Hi, I'm Tilly",b:"Welcome to Monday, a retention product Saran Renganath built for the Director of Customer Success role at Rwazi. Give me a minute and I'll walk you through it. Use the arrow keys or the buttons."},
-{v:'monday',s:'#kpis',p:'point',t:'One objective, three numbers',b:'Gross retention, net retention and pilot conversion, against targets agreed in writing. Red means below target. Every ? button explains a number in plain words.'},
-{v:'monday',s:'#trend',p:'point',t:'Twelve weeks of dollar retention',b:'NRR climbs with expansion. GRR dropped when Ostra Telecom left. The chart reads straight from the account record.'},
+{v:'monday',s:'#kpis',p:'point',t:'The three numbers that matter',b:'Dollars kept, dollars grown and pilots turned into contracts, against the targets for the year. Red means below target. Every ? button explains a number in plain words.'},
 {v:'monday',s:'#watch',p:'think',t:'Save plans before renewal day',b:'Any account under 60 health gets a written save plan, well before the renewal conversation. Click a card to open its record.'},
 {v:'monday',s:'#insight',p:'point',t:'The pattern behind churn',b:'Accounts that keep logging decisions stay healthy. The at-risk ones went quiet first, and the one that left had nothing on record.'},
-{v:'accounts',s:'#acctTable',p:'point',t:'The account record',b:'Revenue, renewal date, health, decisions in the last 90 days, value informed and the next step for every account. Click any row.'},
+{v:'accounts',s:'#acctTable',p:'point',t:'The account record',b:'What each customer pays, how many people use it each week, what Rwazi helped them decide and what happens next. Click any row.'},
 {v:'accounts',s:'#drawer',open:'hal',p:'think',t:'Every account tells its story',b:'Halden renews in 52 days. You see why it is at risk, the save plan, the decision that proves value and the purpose of the next visit.'},
 {v:'pilots',s:'#pilotGrid',p:'point',t:'Pilots with a decision date',b:'Criteria are written at kickoff and ticked when the customer confirms them. When all are met, the red button converts the pilot.'},
 {v:'decisions',s:'#flow',p:'think',t:'How we know what they decided',b:'The product shows when a decision is close. A 15-minute check-in tells us what they decided. The customer signs off the value.'},
 {v:'decisions',s:'#sigList',p:'point',t:'Signals become check-ins',b:'Click "Log outcome" on a signal. The form fills in the account, the trigger and the owner, and you add what they told you.'},
-{v:'expansion',s:'#expList',p:'point',t:'The next purchase, by account',b:'Expansion opened in capability sessions and on-site reviews, carried to close with Monetization.'},
+{v:'sessions',s:'#matrix',p:'point',t:'Brief what fits, not everything',b:'Each account hears about the products that match decisions they already make. Click "Book briefing" and it moves to done.'},
+{v:'receipts',s:'#ladder',p:'think',t:'Receipts for sales',b:'A signed-off decision climbs a ladder: reference, case study, customer approved. Then sales can use it.'},
+{v:'expansion',s:'#expList',p:'point',t:'The next purchase, by account',b:'Each deal shows the session that started it and the sales partner who closes it with us.'},
+{v:'ramp',s:'#ramp',p:'cheer',t:'The first 90 days, live',b:'My ramp plan, checked against the data in this product. Below it, when the second CS seat opens and why.'},
 {v:'monday',s:'#buddy',p:'wave',t:'Ask me anything',b:"I'll be in the corner. Ask about a renewal, a pilot or an account by name, and I answer from the record."},
 {v:'monday',p:'cheer',t:"That's the tour!",b:'Built to be run, not admired. Every account and figure here is sample data. Thanks for taking a look.'}
 ];
