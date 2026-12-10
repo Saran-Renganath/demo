@@ -1,0 +1,24 @@
+{
+  "name": "showready",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Showready: a customer success console concept for On The Stage CSMs",
+  "type": "module",
+  "scripts": {
+    "data": "python3 engine/score_portfolio.py data/accounts.json src/data/portfolio.json",
+    "dev": "npm run data && vite",
+    "build": "npm run data && tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

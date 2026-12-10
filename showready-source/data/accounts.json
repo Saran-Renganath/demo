@@ -1,0 +1,159 @@
+{
+  "csm": {"name": "Saran Renganath", "initials": "SR", "team": "Customer Success, K-12 and Community"},
+  "benchmarks": {"K-12": 72, "Community": 68, "College": 75, "Professional": 80},
+  "accounts": [
+    {"id": "maple", "name": "Maple Grove High School", "segment": "K-12", "color": "#C15F3C", "city": "Columbus, OH",
+     "show": "The Music Man", "opening_in": 21, "performances": 4, "seats": 412, "readiness": 10, "late": ["seating"],
+     "lead": {"name": "Dana Rivera", "role": "Theatre Director", "email": "dana.rivera@mgusd.org"},
+     "understudy": null, "finance": {"name": "Pat Chen", "role": "Booster Club Treasurer"},
+     "crew": [
+       {"name": "Jordan Lee", "role": "Student Stage Manager", "path": "Student stage manager", "done": 2, "total": 4, "last_active": 2},
+       {"name": "Ana Ruiz", "role": "Parent volunteer", "path": "Box office volunteer", "done": 1, "total": 3, "last_active": 6},
+       {"name": "Tom Hale", "role": "Parent volunteer", "path": "Box office volunteer", "done": 0, "total": 3, "last_active": null},
+       {"name": "Pat Chen", "role": "Booster Club Treasurer", "path": "Treasurer", "done": 0, "total": 3, "last_active": 40}
+     ],
+     "last_login": 1, "renewal_in": 142, "tickets_ly": 2702, "raised_ly": 7030, "break_days": 94,
+     "email_bounced": false, "school_year_end_in": 170, "seasons": 3,
+     "history": [["Little Shop of Horrors", "Spring 2026", 1104, 3240], ["Our Town", "Fall 2025", 612, 1180], ["Bye Bye Birdie", "Spring 2025", 986, 2610]],
+     "notes": [["Dana Rivera", "Open walk-up sales 45 minutes before doors. Line backed up at 6:40 last spring.", "Apr 2026"], ["Saran Renganath", "Board asked for a one-page fee explainer in 2024. Resend before renewal.", "Nov 2026"]]},
+
+    {"id": "riverbend", "name": "Riverbend Community Players", "segment": "Community", "color": "#4A6FA5", "city": "Asheville, NC",
+     "show": "A Christmas Carol", "opening_in": 8, "performances": 6, "seats": 220, "readiness": 81, "late": [],
+     "lead": {"name": "Helen Ortiz", "role": "Board President", "email": "helen@riverbendplayers.org"},
+     "understudy": {"name": "Gary Moss", "role": "Box Office Chair"}, "finance": {"name": "Gary Moss", "role": "Treasurer"},
+     "crew": [
+       {"name": "Gary Moss", "role": "Box Office Chair", "path": "Treasurer", "done": 3, "total": 3, "last_active": 1},
+       {"name": "Lena Park", "role": "Volunteer", "path": "Box office volunteer", "done": 3, "total": 3, "last_active": 3},
+       {"name": "Rob Diaz", "role": "Volunteer", "path": "Box office volunteer", "done": 2, "total": 3, "last_active": 9}
+     ],
+     "last_login": 0, "renewal_in": 38, "tickets_ly": 3980, "raised_ly": 12400, "break_days": 30,
+     "email_bounced": false, "school_year_end_in": null, "seasons": 4,
+     "history": [["Steel Magnolias", "Fall 2026", 1210, 3100], ["Into the Woods", "Spring 2026", 1544, 5200], ["A Christmas Carol", "Winter 2025", 1226, 4100]],
+     "notes": [["Saran Renganath", "Renewal in January. Board likes a one-page season recap with donor totals.", "Oct 2026"]]},
+
+    {"id": "lakeside", "name": "Lakeside Youth Theatre", "segment": "Community", "color": "#4E8A5E", "city": "Madison, WI",
+     "show": "Annie Jr.", "opening_in": 34, "performances": 5, "seats": 300, "readiness": 22, "late": [],
+     "lead": {"name": "Priya Nair", "role": "Executive Director", "email": "priya@lakesideyouth.org"},
+     "understudy": null, "finance": {"name": "Sam Wu", "role": "Bookkeeper"},
+     "crew": [
+       {"name": "Sam Wu", "role": "Bookkeeper", "path": "Treasurer", "done": 1, "total": 3, "last_active": 12},
+       {"name": "Kayla Brooks", "role": "Volunteer lead", "path": "Box office volunteer", "done": 0, "total": 3, "last_active": null}
+     ],
+     "last_login": 4, "renewal_in": 75, "tickets_ly": 2210, "raised_ly": 9800, "break_days": 120,
+     "email_bounced": false, "school_year_end_in": null, "seasons": 2,
+     "history": [["Seussical", "Summer 2026", 1180, 5100], ["Frozen Jr.", "Spring 2026", 1030, 4700]],
+     "notes": [["Priya Nair", "New volunteer lead every season. Training resets each time.", "Aug 2026"]]},
+
+    {"id": "stagnes", "name": "St. Agnes Academy", "segment": "K-12", "color": "#8A6BAF", "city": "St. Paul, MN",
+     "show": "Peter Pan", "opening_in": 16, "performances": 3, "seats": 350, "readiness": 64, "late": [],
+     "lead": {"name": "Brian Kelly", "role": "Drama Teacher", "email": "bkelly@stagnes.edu"},
+     "understudy": null, "finance": {"name": "Mary Flynn", "role": "Business Office"},
+     "crew": [
+       {"name": "Mary Flynn", "role": "Business Office", "path": "Treasurer", "done": 2, "total": 3, "last_active": 20},
+       {"name": "Chloe Tran", "role": "Student Stage Manager", "path": "Student stage manager", "done": 1, "total": 4, "last_active": 5}
+     ],
+     "last_login": 3, "renewal_in": 210, "tickets_ly": 1840, "raised_ly": 2900, "break_days": 60,
+     "email_bounced": false, "school_year_end_in": 45, "seasons": 2,
+     "history": [["Grease", "Spring 2026", 1020, 1900], ["The Crucible", "Fall 2025", 820, 1000]],
+     "notes": [["Brian Kelly", "Mentioned he may move districts after this school year.", "Nov 2026"]]},
+
+    {"id": "harbor", "name": "Harbor Light Repertory", "segment": "Professional", "color": "#B7832F", "city": "Portland, ME",
+     "show": "Doubt", "opening_in": 27, "performances": 18, "seats": 180, "readiness": 74, "late": [],
+     "lead": {"name": "Marcus Webb", "role": "Managing Director", "email": "marcus@harborlightrep.org"},
+     "understudy": {"name": "Ines Cole", "role": "Box Office Manager"}, "finance": {"name": "Ines Cole", "role": "Box Office Manager"},
+     "crew": [
+       {"name": "Ines Cole", "role": "Box Office Manager", "path": "Director", "done": 4, "total": 4, "last_active": 0},
+       {"name": "Theo Grant", "role": "House Manager", "path": "Box office volunteer", "done": 3, "total": 3, "last_active": 2}
+     ],
+     "last_login": 0, "renewal_in": 55, "tickets_ly": 9400, "raised_ly": 41000, "break_days": 14,
+     "email_bounced": false, "school_year_end_in": null, "seasons": 2,
+     "history": [["Proof", "Fall 2026", 3100, 12000], ["Arcadia", "Summer 2026", 2900, 9000], ["Twelfth Night", "Spring 2026", 3400, 20000]],
+     "notes": [["Saran Renganath", "Wants GL-ready payout export before renewal. Logged as product feedback.", "Nov 2026"]]},
+
+    {"id": "pineridge", "name": "Pine Ridge Middle School", "segment": "K-12", "color": "#6B6A63", "city": "Boise, ID",
+     "show": "Alice in Wonderland Jr.", "opening_in": 12, "performances": 2, "seats": 260, "readiness": 35, "late": ["showpage", "onsale"],
+     "lead": {"name": "Kim Albers", "role": "Music and Drama Teacher", "email": "kalbers@pineridge.k12.id.us"},
+     "understudy": null, "finance": {"name": "PTO", "role": "Parent Teacher Org"},
+     "crew": [
+       {"name": "Kim Albers", "role": "Teacher", "path": "Director", "done": 1, "total": 4, "last_active": 33}
+     ],
+     "last_login": 33, "renewal_in": 160, "tickets_ly": 640, "raised_ly": 450, "break_days": 200,
+     "email_bounced": true, "school_year_end_in": 170, "seasons": 1,
+     "history": [["Annie Jr.", "Spring 2026", 640, 450]],
+     "notes": [["Saran Renganath", "Single show per year. Did not open the welcome-back email.", "Nov 2026"]]},
+
+    {"id": "westfield", "name": "Westfield Drama Club", "segment": "K-12", "color": "#4A6FA5", "city": "Fort Worth, TX",
+     "show": "The Addams Family", "opening_in": 41, "performances": 4, "seats": 600, "readiness": 30, "late": [],
+     "lead": {"name": "Rachel Moore", "role": "Theatre Director", "email": "rmoore@westfieldisd.net"},
+     "understudy": {"name": "Devin Shah", "role": "Assistant Director"}, "finance": {"name": "Booster Club", "role": "Treasurer"},
+     "crew": [
+       {"name": "Devin Shah", "role": "Assistant Director", "path": "Director", "done": 3, "total": 4, "last_active": 4},
+       {"name": "Mia Lopez", "role": "Student Stage Manager", "path": "Student stage manager", "done": 4, "total": 4, "last_active": 1}
+     ],
+     "last_login": 2, "renewal_in": 230, "tickets_ly": 3900, "raised_ly": 6100, "break_days": 50,
+     "email_bounced": false, "school_year_end_in": 170, "seasons": 4,
+     "history": [["Mamma Mia!", "Spring 2026", 2300, 4200], ["Clue", "Fall 2025", 1600, 1900]],
+     "notes": [["Rachel Moore", "Happy to be a reference for other Texas schools.", "Sep 2026"]]},
+
+    {"id": "cedar", "name": "Cedar Valley Players", "segment": "Community", "color": "#C15F3C", "city": "Cedar Rapids, IA",
+     "show": "Noises Off", "opening_in": 19, "performances": 6, "seats": 150, "readiness": 70, "late": [],
+     "lead": {"name": "Walt Becker", "role": "Artistic Director", "email": "walt@cedarvalleyplayers.org"},
+     "understudy": null, "finance": {"name": "Joan Becker", "role": "Treasurer"},
+     "crew": [
+       {"name": "Joan Becker", "role": "Treasurer", "path": "Treasurer", "done": 3, "total": 3, "last_active": 7},
+       {"name": "Volunteer pool", "role": "8 volunteers", "path": "Box office volunteer", "done": 1, "total": 3, "last_active": 15}
+     ],
+     "last_login": 5, "renewal_in": 52, "tickets_ly": 2150, "raised_ly": 3800, "break_days": 40,
+     "email_bounced": false, "school_year_end_in": null, "seasons": 5,
+     "history": [["Arsenic and Old Lace", "Fall 2026", 820, 1200], ["The Odd Couple", "Spring 2026", 760, 1500]],
+     "notes": [["Walt Becker", "Board questioned patron fees at the last meeting.", "Oct 2026"]]},
+
+    {"id": "northshore", "name": "North Shore Arts Center", "segment": "Professional", "color": "#4E8A5E", "city": "Duluth, MN",
+     "show": "Holiday Pops", "opening_in": 5, "performances": 3, "seats": 900, "readiness": 92, "late": [],
+     "lead": {"name": "Erin Walsh", "role": "Operations Director", "email": "erin@northshorearts.org"},
+     "understudy": {"name": "Paul Reyes", "role": "Patron Services Manager"}, "finance": {"name": "Linda Hart", "role": "Controller"},
+     "crew": [
+       {"name": "Paul Reyes", "role": "Patron Services", "path": "Director", "done": 4, "total": 4, "last_active": 0},
+       {"name": "Front of house team", "role": "12 staff", "path": "Box office volunteer", "done": 3, "total": 3, "last_active": 1}
+     ],
+     "last_login": 0, "renewal_in": 300, "tickets_ly": 14200, "raised_ly": 58000, "break_days": 7,
+     "email_bounced": false, "school_year_end_in": null, "seasons": 2,
+     "history": [["Fall Gala", "Fall 2026", 2600, 22000], ["Summer Series", "Summer 2026", 6100, 18000]],
+     "notes": [["Saran Renganath", "Healthy. Candidate for a joint case study in Q1.", "Dec 2026"]]},
+
+    {"id": "brookside", "name": "Brookside High School", "segment": "K-12", "color": "#B7832F", "city": "Sacramento, CA",
+     "show": "Guys and Dolls", "opening_in": 58, "performances": 4, "seats": 480, "readiness": 8, "late": [],
+     "lead": {"name": "Open role", "role": "Director left in June", "email": "theatre@brooksidehs.org"},
+     "understudy": null, "finance": {"name": "ASB Office", "role": "Student body finance"},
+     "crew": [],
+     "last_login": 162, "renewal_in": 44, "tickets_ly": 2050, "raised_ly": 3100, "break_days": 210,
+     "email_bounced": true, "school_year_end_in": 170, "seasons": 3,
+     "history": [["Hairspray", "Spring 2026", 1300, 2400], ["Twelve Angry Jurors", "Fall 2025", 750, 700]],
+     "notes": [["Saran Renganath", "Previous director left in June. New hire not yet identified.", "Sep 2026"]]},
+
+    {"id": "summit", "name": "Summit Children's Theatre", "segment": "Community", "color": "#8A6BAF", "city": "Denver, CO",
+     "show": "Charlotte's Web", "opening_in": 25, "performances": 8, "seats": 240, "readiness": 66, "late": [],
+     "lead": {"name": "Nora Patel", "role": "Founder", "email": "nora@summitkids.org"},
+     "understudy": {"name": "Leah Kim", "role": "Program Manager"}, "finance": {"name": "Nora Patel", "role": "Founder"},
+     "crew": [
+       {"name": "Leah Kim", "role": "Program Manager", "path": "Director", "done": 2, "total": 4, "last_active": 3},
+       {"name": "Parent volunteers", "role": "10 parents", "path": "Box office volunteer", "done": 1, "total": 3, "last_active": 10}
+     ],
+     "last_login": 3, "renewal_in": 120, "tickets_ly": 3300, "raised_ly": 8700, "break_days": 25,
+     "email_bounced": false, "school_year_end_in": null, "seasons": 3,
+     "history": [["The Jungle Book", "Fall 2026", 1500, 4000], ["Matilda Jr.", "Spring 2026", 1800, 4700]],
+     "notes": []},
+
+    {"id": "elmcollege", "name": "Elm State College Theatre", "segment": "College", "color": "#6B6A63", "city": "Normal, IL",
+     "show": "Angels in America", "opening_in": 30, "performances": 6, "seats": 320, "readiness": 52, "late": [],
+     "lead": {"name": "Dr. Simone Hart", "role": "Department Chair", "email": "shart@elmstate.edu"},
+     "understudy": null, "finance": {"name": "Department Admin", "role": "Business Manager"},
+     "crew": [
+       {"name": "Student box office", "role": "6 work-study students", "path": "Box office volunteer", "done": 0, "total": 3, "last_active": null}
+     ],
+     "last_login": 9, "renewal_in": 95, "tickets_ly": 2900, "raised_ly": 1500, "break_days": 75,
+     "email_bounced": false, "school_year_end_in": 150, "seasons": 2,
+     "history": [["Cabaret", "Fall 2026", 1400, 800], ["Our Country's Good", "Spring 2026", 1500, 700]],
+     "notes": [["Saran Renganath", "Work-study crew turns over every semester.", "Sep 2026"]]}
+  ]
+}
