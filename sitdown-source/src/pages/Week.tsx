@@ -105,7 +105,7 @@ export function Week() {
 
       {grow.length > 0 && (
         <div className="card mt" data-tour="grow">
-          <div className="card-h"><Icon n="trend" s={16} style={{ color: 'var(--blue)' }} /><h3>Ready to grow</h3><span className="sub r">Thriving teams that already answer most transfers, on a plan below Complete</span></div>
+          <div className="card-h"><Icon n="trend" s={16} style={{ color: 'var(--blue)' }} /><h3>Ready to grow</h3><span className="sub r">Thriving teams beating their usual month, on a plan below Complete</span></div>
           <div className="card-b grow-grid">
             {grow.map(t => (
               <div className="grow-item" key={t.id}>

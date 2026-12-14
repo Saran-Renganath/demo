@@ -8,7 +8,7 @@
     "data": "python3 engine/make_sample.py data/teams.json",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "parity": "python3 engine/score_book.py data/teams.json /tmp/sitdown-py.json > /dev/null && tsx scripts/parity.ts /tmp/sitdown-py.json"
+    "parity": "python3 engine/score_book.py data/teams.json /tmp/sitdown-py.json > /dev/null && tsx scripts/parity.ts /tmp/sitdown-py.json data/teams.json && python3 engine/score_book.py data/test-cases.json /tmp/sitdown-py-cases.json > /dev/null && tsx scripts/parity.ts /tmp/sitdown-py-cases.json data/test-cases.json"
   },
   "dependencies": {
     "react": "^19.3.1",

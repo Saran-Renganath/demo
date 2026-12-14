@@ -1,6 +1,6 @@
 import { Icon } from '../lib/icons'
 import { useStore } from '../lib/store'
-import { PICKUP_TARGET, agentPickup, tierOf, Tier } from '../lib/score'
+import { PICKUP_TARGET, PLAN_ADDS, agentPickup, tierOf, Tier } from '../lib/score'
 import { playById, value } from '../lib/plays'
 import { Team as T, first, fmt, inDays, kmoney, money, pct } from '../lib/types'
 import { Av, Empty, Health, Ring, Spark, go, useModal } from '../components/ui'
@@ -56,14 +56,18 @@ function Overview({ t, all }: { t: T; all: T[] }) {
   const { open } = useModal()
   const { closePromise, toast } = useStore()
   const f = t.funnel
-  const steps = [
-    { k: 'AI conversations', v: f.conversations, sub: 'texts and calls' },
+  const voice = f.transfers > 0
+  const allSteps: { k: string; v: number; sub?: string; r?: number; m?: string; key?: string }[] = [
+    { k: 'AI conversations', v: f.conversations, sub: voice ? 'texts and calls' : 'AI texts' },
     { k: 'Live transfers', v: f.transfers, r: f.transfers / (f.conversations || 1), m: 'of conversations' },
     { k: 'Answered', v: f.answered, r: f.answered / (f.transfers || 1), m: 'picked up', key: 'answered' },
-    { k: 'Appointments set', v: f.appts, r: f.appts / (f.answered || 1), m: 'of answered', key: 'appts' },
+    voice
+      ? { k: 'Appointments set', v: f.appts, r: f.appts / (f.answered || 1), m: 'of answered', key: 'appts' }
+      : { k: 'Appointments set', v: f.appts, sub: 'from AI text and the site' },
     { k: 'Sit-downs held', v: f.sitdowns, r: f.sitdowns / (f.appts || 1), m: 'showed up', key: 'sitdowns' },
     { k: 'Closings', v: f.closings, r: f.closings / (f.sitdowns || 1), m: 'of sit-downs' },
   ]
+  const steps = allSteps.filter(s => (voice || !['Live transfers', 'Answered'].includes(s.k)) && !(s.k === 'AI conversations' && !s.v))
   // Book median for each step, so a team is compared with its peers, not a made-up target
   const med = (fn: (x: T) => number) => { const v = all.map(fn).sort((a, b) => a - b); return v[Math.floor(v.length / 2)] || 0 }
   const meds: Record<string, number> = {
@@ -75,7 +79,7 @@ function Overview({ t, all }: { t: T; all: T[] }) {
   const weakest = gaps.sort((a, b) => a.gap - b.gap)[0]
   const hot = weakest && weakest.gap < -0.03 ? weakest.key : null
   const open_ = t.commitments.filter(c => !c.done).sort((a, b) => a.due - b.due)
-  const parts: [string, number, number][] = [['Momentum', t.parts.momentum, 35], ['Transfers answered', t.parts.pickup, 25], ['Agent coverage', t.parts.coverage, 20], ['Leader contact', t.parts.leader, 10], ['Promises kept', t.parts.promises, 10]]
+  const parts: [string, number, number][] = [['Momentum', t.parts.momentum, 35], ...(f.transfers ? [['Transfers answered', t.parts.pickup, 25] as [string, number, number]] : []), ['Agent coverage', t.parts.coverage, 20], ['Leader contact', t.parts.leader, 10], ['Promises kept', t.parts.promises, 10]]
 
   return (
     <div className="grid g-main">
@@ -83,7 +87,7 @@ function Overview({ t, all }: { t: T; all: T[] }) {
         <div className="card" data-tour="chain">
           <div className="card-h"><h3>The handoff chain</h3><span className="sub">Last 30 days, from the AI's first message to a signed client</span></div>
           <div className="card-b">
-            <div className="chain">
+            <div className="chain" style={{ ['--n' as string]: steps.length } as React.CSSProperties}>
               {steps.map((s, i) => (
                 <div key={s.k} className={'cstep' + (hot && s.key === hot ? ' hot' : '')}>
                   <div className="ck">{s.k}</div>
@@ -94,7 +98,7 @@ function Overview({ t, all }: { t: T; all: T[] }) {
                 </div>
               ))}
             </div>
-            <div className="chain-src small muted">Appointments booked come from the platform. Whether a sit-down was held comes from the team's CRM.</div>
+            <div className="chain-src small muted">{f.transfers ? '' : 'No live transfers yet: AI Voice and live transfers come with the Growing Team plan and up. '}Appointments booked come from the platform. Whether a sit-down was held comes from the team's CRM.</div>
             {hot && <div className="hot-note"><Icon n="spark" s={15} /><span>The biggest gap against the rest of your book is <b>{({ answered: 'answering live transfers', appts: 'booking appointments', sitdowns: 'appointments that actually happen' } as Record<string, string>)[hot]}</b>. That's the step to work on first.</span></div>}
           </div>
         </div>
@@ -104,7 +108,7 @@ function Overview({ t, all }: { t: T; all: T[] }) {
             <div>
               <div className="eyebrow">Ready to grow</div>
               <div className="big">+{t.grow.sitdowns} sit-downs a month</div>
-              <p>{first(t.leader.name)}'s team answers {pct(t.pickup)} of live transfers and beats its usual month. Each sit-down costs about <b>{money(t.grow.costPerSit)}</b> in ads today, so $1,500 more a month should add roughly {t.grow.sitdowns}.{t.grow.nextPlan ? <> The <b>{t.grow.nextPlan}</b> plan is the other route.</> : null}</p>
+              <p>{first(t.leader.name)}'s team {t.funnel.transfers ? `answers ${pct(t.pickup)} of live transfers and ` : ''}beats its usual month. Each sit-down costs about <b>{money(t.grow.costPerSit)}</b> in ads today, so $1,500 more a month should add roughly {t.grow.sitdowns}.{t.grow.nextPlan ? <> The other route is the <b>{t.grow.nextPlan}</b> plan, which adds {PLAN_ADDS[t.grow.nextPlan]}.</> : null}</p>
             </div>
             <button className="btn primary" onClick={() => open(<PlayModal t={t} playId="grow_budget" signal={t.signals.find(s => s.type === 'ready_to_grow')} />, true)}><Icon n="trend" s={15} /> Grow the budget</button>
           </div>
@@ -119,13 +123,13 @@ function Overview({ t, all }: { t: T; all: T[] }) {
           </div>
         ) : (
           <div className="card reach calm" data-tour="reach">
-            <div><div className="eyebrow">Momentum</div><div className="big">{t.spa.toFixed(1)} sit-downs per agent</div><p>Usual month: {t.baseline.toFixed(1)}. This team answers {pct(t.pickup)} of live transfers, above the 80% line. The next lift comes from coverage and from stories.</p></div>
+            <div><div className="eyebrow">Momentum</div><div className="big">{t.spa.toFixed(1)} sit-downs per agent</div><p>Usual month: {t.baseline.toFixed(1)}. {f.transfers ? `This team answers ${pct(t.pickup)} of live transfers, above the 80% line. The next lift comes from coverage and from stories.` : `No live transfers on the ${t.plan || 'current'} plan yet, so the next lift is AI Voice on Growing Team, plus coverage and stories.`}</p></div>
             <Spark v={t.history} w={150} h={48} />
           </div>
         )}
 
         <div className="card">
-          <div className="card-h"><h3>What makes up {t.health}</h3><span className="sub">Five things you can move</span></div>
+          <div className="card-h"><h3>What makes up {t.health}</h3><span className="sub">{f.transfers ? 'Five things you can move' : 'Four things you can move, scaled to 100 (no live transfers on this plan)'}</span></div>
           <div className="card-b parts">
             {parts.map(([k, v, max]) => (
               <div className="part" key={k}><span>{k}</span><div className="bar"><i style={{ width: (v / max * 100) + '%' }} /></div><b>{Math.round(v)}<span className="muted">/{max}</span></b></div>
@@ -237,13 +241,15 @@ function Review({ t }: { t: T }) {
     { k: 'leader', label: `Spoke with ${first(t.leader.name)} in the last 21 days`, done: t.leader_touch <= 21, auto: true },
     { k: 'second', label: 'A second contact knows the numbers', done: !!t.second_contact, auto: true },
     { k: 'promises', label: 'Every promise kept on time', done: t.overdue === 0, auto: true },
-    { k: 'pickup', label: 'Team answers 70% or more of live transfers', done: t.pickup >= 0.7, auto: true },
+    t.funnel.transfers > 0
+      ? { k: 'pickup', label: 'Team answers 70% or more of live transfers', done: t.pickup >= 0.7, auto: true }
+      : { k: 'pickup', label: 'Holds most of the appointments it books', done: t.funnel.sitdowns >= t.funnel.appts * 0.6, auto: true },
     { k: 'review_sent', label: 'Value review sent and walked through', done: check(t.id, 'review_sent'), auto: false },
     { k: 'date', label: 'Renewal date confirmed with the leader', done: check(t.id, 'date'), auto: false },
   ]
   const done = items.filter(i => i.done).length
   const copy = () => {
-    const txt = `${t.name}: the last 90 days\n\n${v.sitdowns} sit-downs held\n${v.closings} closings\n${money(v.gci)} estimated commission\n\nWhat worked: ${top ? `${top.name} led the team with ${top.sitdowns} sit-downs this month.` : ''} The team answered ${pct(t.pickup)} of AI live transfers.\n\nNext quarter:\n1. Answer 80% of live transfers\n2. A sit-down for every agent, every month\n3. ${Math.ceil(t.baseline * 1.15 * 10) / 10} sit-downs per agent\n\nThe best moment: ${best}`
+    const txt = `${t.name}: the last 90 days\n\n${v.sitdowns} sit-downs held\n${v.closings} closings\n${money(v.gci)} estimated commission\n\nWhat worked: ${top ? `${top.name} led the team with ${top.sitdowns} sit-downs this month.` : ''} ${t.funnel.transfers ? `The team answered ${pct(t.pickup)} of AI live transfers.` : `The team booked ${t.funnel.appts} appointments and held ${t.funnel.sitdowns}.`}\n\nNext quarter:\n1. ${t.funnel.transfers ? 'Answer 80% of live transfers' : 'Turn on AI Voice with the Growing Team plan'}\n2. A sit-down for every agent, every month\n3. ${Math.ceil(t.baseline * 1.15 * 10) / 10} sit-downs per agent\n\nThe best moment: ${best}`
     navigator.clipboard?.writeText(txt)
   }
 
@@ -259,20 +265,26 @@ function Review({ t }: { t: T }) {
           <div><b>{v.sitdowns}</b><span>sit-downs held</span></div>
           <div><b>{v.closings}</b><span>closings</span></div>
           <div><b>{kmoney(v.gci)}</b><span>estimated commission</span></div>
-          <div><b>{(t.funnel.conversations * 3).toLocaleString()}</b><span>AI conversations started</span></div>
+          {t.funnel.conversations > 0
+            ? <div><b>{(t.funnel.conversations * 3).toLocaleString()}</b><span>AI conversations started</span></div>
+            : <div><b>{t.funnel.appts * 3}</b><span>appointments booked</span></div>}
         </div>
         <div className="doc-sec">
           <h4>What worked</h4>
           <ul>
             {top && <li>{top.name} led the team with {top.sitdowns} sit-downs this month, answering {pct(agentPickup(top))} of live transfers.</li>}
-            <li>The AI started {t.funnel.conversations.toLocaleString()} conversations in 30 days and passed {t.funnel.transfers} live transfers to the team.</li>
+            {t.funnel.transfers > 0
+              ? <li>The AI started {t.funnel.conversations.toLocaleString()} conversations in 30 days and passed {t.funnel.transfers} live transfers to the team.</li>
+              : <li>The team booked {t.funnel.appts} appointments in 30 days and held {t.funnel.sitdowns} of them.</li>}
             <li>{t.active} of {t.agent_count} agents held at least one sit-down this month.</li>
           </ul>
         </div>
         <div className="doc-sec">
           <h4>Next quarter, three goals</h4>
           <ol>
-            <li>Answer 80% of live transfers (today: {pct(t.pickup)}).</li>
+            {t.funnel.transfers > 0
+              ? <li>Answer 80% of live transfers (today: {pct(t.pickup)}).</li>
+              : <li>Turn on AI Voice and live transfers with the Growing Team plan.</li>}
             <li>A sit-down for every agent, every month (today: {t.active} of {t.agent_count}).</li>
             <li>{(Math.ceil(t.baseline * 1.15 * 10) / 10).toFixed(1)} sit-downs per agent a month (usual: {t.baseline.toFixed(1)}).</li>
           </ol>

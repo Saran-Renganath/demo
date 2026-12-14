@@ -39,9 +39,9 @@ Health (0 to 100) is five parts, all things a CSM can move:
 | Leader contact | 10 | Days since the CSM last spoke with the team leader (14 or fewer: 10, up to 28: 5) |
 | Promises | 10 | Overdue commitments the CSM made to the team (none: 10, one: 5) |
 
-75+ is **Thriving**, 55 to 74 is **Steady**, under 55 is **Needs you**.
+Teams with no live transfers (Solo plan) are scored on the other four parts, scaled to 100. 75+ is **Thriving**, 55 to 74 is **Steady**, under 55 is **Needs you**.
 
-Signals: promise overdue, pickup under 65%, leader quiet 21+ days, renewal inside 60 days, coverage under 60%, record month, ready to grow (Thriving, 75%+ pickup, above the usual month, on a plan below Complete). Each signal maps to one play.
+Signals: promise overdue, pickup under 65%, leader quiet 21+ days, renewal inside 60 days, coverage under 60%, record month, ready to grow (Thriving, above the usual month, on a plan below Complete, and answering 75%+ of live transfers where the plan has them). Each signal maps to one play.
 
 ## Psychology in the interface
 

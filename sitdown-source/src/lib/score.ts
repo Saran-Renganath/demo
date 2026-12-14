@@ -6,6 +6,8 @@ import { Label, Signal, Team, TeamInput, pct } from './types'
 */
 export const PICKUP_TARGET = 0.8
 export const GROW_STEP = 1500
+/** What the next plan up adds, per ylopo.com/pricing */
+export const PLAN_ADDS: Record<string, string> = { 'Growing Team': 'AI Voice with live transfers', 'Complete': 'Radar for buyer and seller leads' }
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x))
 
 export function score(t: TeamInput): Team {
@@ -23,7 +25,10 @@ export function score(t: TeamInput): Team {
   const leaderPts = t.leader_touch <= 14 ? 10 : t.leader_touch <= 28 ? 5 : 0
   const overdue = t.commitments.filter(c => !c.done && c.due < 0).length
   const promisePts = overdue === 0 ? 10 : overdue === 1 ? 5 : 0
-  const health = Math.round(momentum + pickupPts + coveragePts + leaderPts + promisePts)
+  // Live transfers only exist from the Growing Team plan up. With none, score the other four parts out of 100.
+  const health = f.transfers
+    ? Math.round(momentum + pickupPts + coveragePts + leaderPts + promisePts)
+    : Math.round((momentum + coveragePts + leaderPts + promisePts) * 100 / 75)
   const label: Label = health >= 75 ? 'Thriving' : health >= 55 ? 'Steady' : 'Needs you'
 
   const L = t.leader.name.split(' ')[0]
@@ -44,7 +49,7 @@ export function score(t: TeamInput): Team {
   if (hist.length && spa > 0 && spa >= Math.max(...hist) * 1.1) signals.push({ type: 'record_month', severity: 'positive', play: 'celebrate_ask', title: 'Best month on record',
     detail: `${spa.toFixed(1)} sit-downs per agent, up from a ${baseline.toFixed(1)} average` })
 
-  if (health >= 75 && pickup >= 0.75 && baseline > 0 && spa >= baseline * 1.03 && t.plan !== 'Complete') signals.push({ type: 'ready_to_grow', severity: 'positive', play: 'grow_budget', title: 'Ready to grow',
+  if (health >= 75 && (!f.transfers || pickup >= 0.75) && baseline > 0 && spa >= baseline * 1.03 && t.plan !== 'Complete') signals.push({ type: 'ready_to_grow', severity: 'positive', play: 'grow_budget', title: 'Ready to grow',
     detail: `Thriving on the ${t.plan || 'current'} plan, with sit-downs per agent above the usual month` })
 
   let reachSit = 0, reachClose = 0, gci = 0

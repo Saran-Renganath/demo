@@ -1,0 +1,171 @@
+{
+ "csm": {
+  "name": "Test",
+  "title": "CSM"
+ },
+ "teams": [
+  {
+   "color": "#2F5D8A",
+   "market": "Test, US",
+   "leader": {
+    "name": "Test Leader",
+    "role": "Team Leader"
+   },
+   "second_contact": null,
+   "avg_commission": 9000,
+   "agents": [],
+   "commitments": [],
+   "best_moment": null,
+   "id": "solo-no-voice",
+   "name": "Solo team, no live transfers",
+   "agent_count": 4,
+   "arr": 12000,
+   "renewal_in": 120,
+   "leader_touch": 10,
+   "plan": "Solo",
+   "ad_spend": 3000,
+   "history": [
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.5
+   ],
+   "active_agents": 4,
+   "funnel": {
+    "conversations": 0,
+    "transfers": 0,
+    "answered": 0,
+    "appts": 12,
+    "sitdowns": 10,
+    "closings": 2
+   }
+  },
+  {
+   "color": "#2F5D8A",
+   "market": "Test, US",
+   "leader": {
+    "name": "Test Leader",
+    "role": "Team Leader"
+   },
+   "second_contact": null,
+   "avg_commission": 9000,
+   "agents": [],
+   "commitments": [],
+   "best_moment": null,
+   "id": "grow-candidate",
+   "name": "Growing team ready to grow",
+   "agent_count": 10,
+   "arr": 30000,
+   "renewal_in": 200,
+   "leader_touch": 5,
+   "plan": "Growing Team",
+   "ad_spend": 4000,
+   "history": [
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.4
+   ],
+   "active_agents": 10,
+   "funnel": {
+    "conversations": 400,
+    "transfers": 100,
+    "answered": 85,
+    "appts": 50,
+    "sitdowns": 34,
+    "closings": 5
+   }
+  },
+  {
+   "color": "#2F5D8A",
+   "market": "Test, US",
+   "leader": {
+    "name": "Test Leader",
+    "role": "Team Leader"
+   },
+   "second_contact": null,
+   "avg_commission": 9000,
+   "agents": [],
+   "commitments": [
+    {
+     "id": "x1",
+     "text": "Send recap",
+     "due": -3,
+     "done": false
+    },
+    {
+     "id": "x2",
+     "text": "Call back",
+     "due": -1,
+     "done": false
+    }
+   ],
+   "best_moment": null,
+   "id": "no-plan",
+   "name": "Plan unknown",
+   "agent_count": 6,
+   "arr": 18000,
+   "renewal_in": 30,
+   "leader_touch": 40,
+   "history": [
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    1.5
+   ],
+   "active_agents": 2,
+   "funnel": {
+    "conversations": 200,
+    "transfers": 50,
+    "answered": 20,
+    "appts": 12,
+    "sitdowns": 9,
+    "closings": 1
+   }
+  },
+  {
+   "color": "#2F5D8A",
+   "market": "Test, US",
+   "leader": {
+    "name": "Test Leader",
+    "role": "Team Leader"
+   },
+   "second_contact": null,
+   "avg_commission": 9000,
+   "agents": [],
+   "commitments": [],
+   "best_moment": null,
+   "id": "solo-grow",
+   "name": "Solo team ready to grow",
+   "agent_count": 4,
+   "arr": 12000,
+   "renewal_in": 120,
+   "leader_touch": 10,
+   "plan": "Solo",
+   "ad_spend": 3000,
+   "history": [
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.6
+   ],
+   "active_agents": 4,
+   "funnel": {
+    "conversations": 0,
+    "transfers": 0,
+    "answered": 0,
+    "appts": 14,
+    "sitdowns": 10,
+    "closings": 2
+   }
+  }
+ ]
+}

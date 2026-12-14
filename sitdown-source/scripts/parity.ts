@@ -1,7 +1,7 @@
 // Checks that the browser scorer (src/lib/score.ts) and the Python engine agree on every sample team.
 import { readFileSync } from 'node:fs'
 import { score } from '../src/lib/score'
-const book = JSON.parse(readFileSync(new URL('../data/teams.json', import.meta.url), 'utf8'))
+const book = JSON.parse(readFileSync(process.argv[3] || new URL('../data/teams.json', import.meta.url), 'utf8'))
 const py: any[] = JSON.parse(readFileSync(process.argv[2], 'utf8'))
 let bad = 0
 for (const t of book.teams) {

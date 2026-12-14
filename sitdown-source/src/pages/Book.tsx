@@ -42,7 +42,7 @@ export function Book() {
                   <td><TeamCell t={t} /></td>
                   <td><Health l={t.label} n={t.health} /></td>
                   <td><div className="spk"><Spark v={t.history} w={72} /><div className="nw"><b>{t.spa.toFixed(1)}</b><div className="small muted">usual {t.baseline.toFixed(1)} · {(t.funnel.appts / t.agent_count).toFixed(1)} booked</div></div></div></td>
-                  <td><div className="pb"><div className={'bar ' + (t.pickup < 0.65 ? 'red' : t.pickup < 0.8 ? 'amber' : 'green')}><i style={{ width: pct(t.pickup) }} /><span className="bm" style={{ left: '80%' }} /></div><b>{pct(t.pickup)}</b></div></td>
+                  <td>{t.funnel.transfers === 0 ? <span className="small muted">No live transfers{t.plan === 'Solo' ? ' on Solo' : ''}</span> : <div className="pb"><div className={'bar ' + (t.pickup < 0.65 ? 'red' : t.pickup < 0.8 ? 'amber' : 'green')}><i style={{ width: pct(t.pickup) }} /><span className="bm" style={{ left: '80%' }} /></div><b>{pct(t.pickup)}</b></div>}</td>
                   <td className="nw c-act"><b>{t.active}</b><span className="muted"> of {t.agent_count}</span></td>
                   <td className="nw"><div>{t.renewal_in} days</div><div className="small muted">{kmoney(t.arr)}/yr{t.plan ? ` · ${t.plan}` : ''}</div></td>
                   <td className="c-play">{t.play ? <span className="chip"><Icon n={playById(t.play).icon} s={13} /> {playById(t.play).name}</span> : <span className="muted small">Keep going</span>}</td>
@@ -57,7 +57,7 @@ export function Book() {
               <div className="m-top"><TeamCell t={t} /><Health l={t.label} n={t.health} /></div>
               <div className="m-stats">
                 <div><span>Sit-downs / agent</span><b>{t.spa.toFixed(1)}</b></div>
-                <div><span>Answered</span><b>{pct(t.pickup)}</b></div>
+                <div><span>Answered</span><b>{t.funnel.transfers ? pct(t.pickup) : '–'}</b></div>
                 <div><span>Renews</span><b>{t.renewal_in}d</b></div>
               </div>
             </div>

@@ -5,7 +5,7 @@ import { score } from '../lib/score'
 import { TeamInput, pct } from '../lib/types'
 import { Health, ModalHead, useModal } from './ui'
 
-export const COLS = ['team', 'leader', 'market', 'agents', 'arr', 'renewal_in_days', 'transfers', 'answered', 'appointments', 'sitdowns', 'closings', 'agents_with_sitdown', 'usual_sitdowns_per_agent', 'days_since_leader_call'] as const
+export const COLS = ['team', 'leader', 'market', 'agents', 'arr', 'renewal_in_days', 'transfers', 'answered', 'appointments', 'sitdowns', 'closings', 'agents_with_sitdown', 'usual_sitdowns_per_agent', 'days_since_leader_call', 'plan', 'monthly_ad_spend'] as const
 type Row = Record<(typeof COLS)[number], string>
 
 const LABELS: Record<(typeof COLS)[number], string> = {
@@ -13,8 +13,9 @@ const LABELS: Record<(typeof COLS)[number], string> = {
   renewal_in_days: 'Renews in (days)', transfers: 'AI live transfers, last 30 days', answered: 'Transfers answered',
   appointments: 'Appointments set', sitdowns: 'Sit-downs held', closings: 'Closings', agents_with_sitdown: 'Agents with a sit-down',
   usual_sitdowns_per_agent: 'Usual sit-downs per agent a month', days_since_leader_call: 'Days since you spoke with the leader',
+  plan: 'Plan', monthly_ad_spend: 'Monthly ad spend ($)',
 }
-const EXAMPLE = 'Brookside Home Team,Jordan Lake,"Raleigh, NC",14,42000,75,120,84,60,38,6,11,3.0,9\nOakmont Realty,Lena Brooks,"Columbus, OH",9,27000,40,70,38,30,17,2,6,2.4,25'
+const EXAMPLE = 'Brookside Home Team,Jordan Lake,"Raleigh, NC",14,42000,75,120,104,80,52,8,14,3.2,9,Growing Team,5000\nOakmont Realty,Lena Brooks,"Columbus, OH",9,27000,40,70,38,30,17,2,6,2.4,25,Growing Team,3500'
 const PALETTE = ['#2F5D8A', '#3F7A57', '#8A5A2B', '#5B4B8A', '#A14B2F', '#2D6E6E', '#7A3E5C', '#34506B']
 
 export function parseCsv(text: string): string[][] {
@@ -32,6 +33,8 @@ export function parseCsv(text: string): string[][] {
 }
 
 const num = (s: string) => Number(String(s).replace(/[$,\s]/g, ''))
+const PLANS = ['Solo', 'Growing Team', 'Complete'] as const
+const toPlan = (s: string) => PLANS.find(p => p.toLowerCase().replace(/\s/g, '') === String(s || '').toLowerCase().replace(/\s/g, ''))
 
 /** Turn one row of what the CSM knows into a team the engine can score. */
 export function toInput(r: Row, i = 0): { team?: TeamInput; error?: string } {
@@ -41,6 +44,10 @@ export function toInput(r: Row, i = 0): { team?: TeamInput; error?: string } {
   const f = { transfers: num(r.transfers), answered: num(r.answered), appts: num(r.appointments), sitdowns: num(r.sitdowns), closings: num(r.closings) }
   for (const [k, v] of Object.entries(f)) if (!(v >= 0)) return { error: `${r.team}: ${k} must be a number` }
   if (f.answered > f.transfers) return { error: `${r.team}: answered can't be more than transfers` }
+  const plan = toPlan(r.plan)
+  if (r.plan && !plan) return { error: `${r.team}: plan must be Solo, Growing Team or Complete` }
+  const ad = num(r.monthly_ad_spend)
+  if (r.monthly_ad_spend && !(ad >= 0)) return { error: `${r.team}: monthly ad spend must be a number` }
   const usual = num(r.usual_sitdowns_per_agent) || f.sitdowns / n
   const spa = Math.round(f.sitdowns / n * 10) / 10
   return {
@@ -50,6 +57,7 @@ export function toInput(r: Row, i = 0): { team?: TeamInput; error?: string } {
       leader: { name: r.leader || 'Team leader', role: 'Team Leader' }, second_contact: null,
       agent_count: n, arr: num(r.arr) || 0, renewal_in: num(r.renewal_in_days) || 365, leader_touch: num(r.days_since_leader_call) || 0,
       avg_commission: 9000, history: [usual, usual, usual, usual, usual, spa],
+      plan, ad_spend: ad > 0 ? ad : undefined,
       funnel: { conversations: Math.round(f.transfers * 4), ...f }, agents: [],
       active_agents: Math.min(n, num(r.agents_with_sitdown) || 0), commitments: [], best_moment: null, own: true,
     }
@@ -96,14 +104,18 @@ function AddOne() {
     <>
       <div className="form-grid">
         {COLS.map(k => (
-          <div className={'field' + (k === 'team' || k === 'usual_sitdowns_per_agent' || k === 'days_since_leader_call' ? ' wide' : '')} key={k}>
+          <div className={'field' + (k === 'team' ? ' wide' : '')} key={k}>
             <label>{LABELS[k]}</label>
-            <input value={r[k]} inputMode={['team', 'leader', 'market'].includes(k) ? 'text' : 'decimal'}
-              placeholder={k === 'team' ? 'For example, Brookside Home Team' : ''} onChange={e => { setErr(''); setR({ ...r, [k]: e.target.value }) }} />
+            {k === 'plan'
+              ? <select value={r.plan} onChange={e => { setErr(''); setR({ ...r, plan: e.target.value }) }}>
+                  <option value="">Not sure</option>{PLANS.map(p => <option key={p} value={p}>{p}</option>)}
+                </select>
+              : <input value={r[k]} inputMode={['team', 'leader', 'market'].includes(k) ? 'text' : 'decimal'}
+                  placeholder={k === 'team' ? 'For example, Brookside Home Team' : k === 'monthly_ad_spend' ? 'Optional' : ''} onChange={e => { setErr(''); setR({ ...r, [k]: e.target.value }) }} />}
           </div>
         ))}
       </div>
-      {preview && <div className="callout info" style={{ marginTop: 4 }}><Icon n="info" s={18} /><div className="small">Scored as you type: <Health l={preview.label} n={preview.health} /> · pickup {pct(preview.pickup)} · {preview.spa.toFixed(1)} sit-downs per agent</div></div>}
+      {preview && <div className="callout info" style={{ marginTop: 4 }}><Icon n="info" s={18} /><div className="small">Scored as you type: <Health l={preview.label} n={preview.health} /> · {preview.funnel.transfers ? `pickup ${pct(preview.pickup)}` : 'no live transfers'} · {preview.spa.toFixed(1)} sit-downs per agent</div></div>}
       {err && <div className="callout risk mt8"><Icon n="warn" s={18} /><div className="small">{err}</div></div>}
       <div className="modal-actions"><button className="btn accent" onClick={save}><Icon n="plus" s={15} /> Add team</button></div>
     </>
@@ -161,7 +173,7 @@ function Bulk() {
 function Manage() {
   const { saved, setCsm, setHideSamples, removeOwn, clearOwn, reset, toast } = useStore()
   const [name, setName] = useState(saved.csm)
-  const csv = () => [COLS.join(','), ...saved.own.map(t => [t.name, t.leader.name, `"${t.market}"`, t.agent_count, t.arr, t.renewal_in, t.funnel.transfers, t.funnel.answered, t.funnel.appts, t.funnel.sitdowns, t.funnel.closings, t.active_agents ?? 0, t.history[0], t.leader_touch].join(','))].join('\n')
+  const csv = () => [COLS.join(','), ...saved.own.map(t => [t.name, t.leader.name, `"${t.market}"`, t.agent_count, t.arr, t.renewal_in, t.funnel.transfers, t.funnel.answered, t.funnel.appts, t.funnel.sitdowns, t.funnel.closings, t.active_agents ?? 0, t.history[0], t.leader_touch, t.plan || '', t.ad_spend || ''].join(','))].join('\n')
   return (
     <>
       <div className="field"><label>Your name</label>

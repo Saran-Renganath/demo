@@ -18,6 +18,8 @@ CREATE TABLE team (
   second_contact   text,
   arr              numeric(12,2) NOT NULL,
   renews_on        date NOT NULL,
+  plan             text NOT NULL DEFAULT 'Growing Team' CHECK (plan IN ('Solo', 'Growing Team', 'Complete')),
+  monthly_ad_spend numeric(10,2),
   avg_commission   numeric(10,2) DEFAULT 9000
 );
 
@@ -104,6 +106,16 @@ FROM agent a
 LEFT JOIN handoff_event e ON e.agent_id = a.id AND e.at >= now() - interval '30 days'
 WHERE a.active
 GROUP BY a.id, a.team_id, a.name;
+
+-- Expansion: Thriving teams on a plan below Complete, with cost per sit-down this month.
+-- Health and pickup come from the scoring engine; this view supplies the money side.
+CREATE VIEW team_growth AS
+SELECT t.id AS team_id, t.name, t.plan, t.monthly_ad_spend, f.sitdowns,
+       round(t.monthly_ad_spend / NULLIF(f.sitdowns, 0), 2) AS cost_per_sitdown,
+       round(1500 / NULLIF(t.monthly_ad_spend / NULLIF(f.sitdowns, 0), 0)) AS extra_sitdowns_for_1500
+FROM team t
+JOIN team_funnel_30d f ON f.team_id = t.id
+WHERE t.plan <> 'Complete' AND t.monthly_ad_spend IS NOT NULL;
 
 -- Promises that are late, for the This Week view
 CREATE VIEW promise_overdue AS

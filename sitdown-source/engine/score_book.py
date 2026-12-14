@@ -44,7 +44,11 @@ def score(t):
     leader_pts = 10 if touch <= 14 else 5 if touch <= 28 else 0
     overdue = sum(1 for c in t["commitments"] if not c["done"] and c["due"] < 0)
     promise_pts = 10 if overdue == 0 else 5 if overdue == 1 else 0
-    health = rnd(momentum + pickup_pts + coverage_pts + leader_pts + promise_pts)
+    # Live transfers only exist from the Growing Team plan up. With none, score the other four parts out of 100.
+    if f["transfers"]:
+        health = rnd(momentum + pickup_pts + coverage_pts + leader_pts + promise_pts)
+    else:
+        health = rnd((momentum + coverage_pts + leader_pts + promise_pts) * 100 / 75)
     label = "Thriving" if health >= 75 else "Steady" if health >= 55 else "Needs you"
 
     signals = []
@@ -60,7 +64,7 @@ def score(t):
         signals.append(("coverage_low", "medium", "bench_activation"))
     if base_hist and spa > 0 and spa >= max(base_hist) * 1.1:
         signals.append(("record_month", "positive", "celebrate_ask"))
-    if health >= 75 and pickup >= 0.75 and baseline > 0 and spa >= baseline * 1.03 and t.get("plan") != "Complete":
+    if health >= 75 and (not f["transfers"] or pickup >= 0.75) and baseline > 0 and spa >= baseline * 1.03 and t.get("plan") != "Complete":
         signals.append(("ready_to_grow", "positive", "grow_budget"))
 
     extra_sit = 0
