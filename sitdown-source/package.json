@@ -1,0 +1,26 @@
+{
+  "name": "sitdown",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Sit-Down: a strategic client success console concept for Ylopo",
+  "type": "module",
+  "scripts": {
+    "data": "python3 engine/make_sample.py data/teams.json",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "parity": "python3 engine/score_book.py data/teams.json /tmp/sitdown-py.json > /dev/null && tsx scripts/parity.ts /tmp/sitdown-py.json"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

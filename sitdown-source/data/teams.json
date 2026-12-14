@@ -1,0 +1,2265 @@
+{
+ "csm": {
+  "name": "Saran Renganath",
+  "title": "Strategic Client Success Manager"
+ },
+ "teams": [
+  {
+   "id": "harbor-pine",
+   "name": "Harbor & Pine Realty Group",
+   "color": "#92140C",
+   "market": "Charlotte, NC",
+   "leader": {
+    "name": "Marcus Bell",
+    "role": "Team Leader"
+   },
+   "second_contact": "Tasha Greene, Operations Manager",
+   "agent_count": 18,
+   "arr": 54000,
+   "renewal_in": 47,
+   "leader_touch": 16,
+   "avg_commission": 9200,
+   "history": [
+    3.3,
+    3.5,
+    3.4,
+    3.0,
+    2.6,
+    2.3
+   ],
+   "funnel": {
+    "conversations": 641,
+    "transfers": 151,
+    "answered": 86,
+    "appts": 71,
+    "sitdowns": 42,
+    "closings": 7
+   },
+   "agents": [
+    {
+     "id": "harbor-pine-a0",
+     "name": "Alicia Moreno",
+     "tenure": 38,
+     "transfers": 16,
+     "answered": 15,
+     "sitdowns": 8,
+     "appts": 10,
+     "closings": 2
+    },
+    {
+     "id": "harbor-pine-a1",
+     "name": "Sam Silva",
+     "tenure": 11,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "harbor-pine-a2",
+     "name": "Tara Ito",
+     "tenure": 11,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "harbor-pine-a3",
+     "name": "Elena Grant",
+     "tenure": 4,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a4",
+     "name": "Fiona Mendez",
+     "tenure": 52,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 6,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "harbor-pine-a5",
+     "name": "Dina Haddad",
+     "tenure": 20,
+     "transfers": 8,
+     "answered": 6,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "harbor-pine-a6",
+     "name": "Luis Hale",
+     "tenure": 14,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a7",
+     "name": "Vera Ross",
+     "tenure": 41,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "harbor-pine-a8",
+     "name": "Kira Reed",
+     "tenure": 11,
+     "transfers": 6,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a9",
+     "name": "Wes Novak",
+     "tenure": 41,
+     "transfers": 9,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a10",
+     "name": "Frank Lopez",
+     "tenure": 41,
+     "transfers": 6,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a11",
+     "name": "Cole Fischer",
+     "tenure": 4,
+     "transfers": 6,
+     "answered": 1,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a12",
+     "name": "Hector Cho",
+     "tenure": 3,
+     "transfers": 8,
+     "answered": 2,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a13",
+     "name": "Rosa Sullivan",
+     "tenure": 4,
+     "transfers": 11,
+     "answered": 3,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a14",
+     "name": "Yusuf Brennan",
+     "tenure": 3,
+     "transfers": 6,
+     "answered": 1,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a15",
+     "name": "Devin Ward",
+     "tenure": 5,
+     "transfers": 7,
+     "answered": 2,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a16",
+     "name": "Eli Price",
+     "tenure": 3,
+     "transfers": 10,
+     "answered": 3,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "harbor-pine-a17",
+     "name": "Ben Nguyen",
+     "tenure": 5,
+     "transfers": 12,
+     "answered": 2,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    }
+   ],
+   "commitments": [
+    {
+     "id": "harbor-pine-c0",
+     "text": "Send Marcus the agent-by-agent pickup breakdown",
+     "due": 2,
+     "done": false
+    },
+    {
+     "id": "harbor-pine-c1",
+     "text": "Recap the October seller campaign results",
+     "due": -12,
+     "done": true
+    }
+   ],
+   "best_moment": "Alicia Moreno answered a Saturday-morning AI transfer, met the sellers that afternoon and listed a $610K home the next week."
+  },
+  {
+   "id": "coastal-key",
+   "name": "Coastal Key Partners",
+   "color": "#2F5D8A",
+   "market": "Tampa, FL",
+   "leader": {
+    "name": "Renee Duarte",
+    "role": "Team Leader"
+   },
+   "second_contact": null,
+   "agent_count": 11,
+   "arr": 36000,
+   "renewal_in": 33,
+   "leader_touch": 26,
+   "avg_commission": 8600,
+   "history": [
+    2.8,
+    2.9,
+    2.7,
+    2.8,
+    2.6,
+    2.5
+   ],
+   "funnel": {
+    "conversations": 341,
+    "transfers": 88,
+    "answered": 64,
+    "appts": 50,
+    "sitdowns": 28,
+    "closings": 5
+   },
+   "agents": [
+    {
+     "id": "coastal-key-a0",
+     "name": "Wes Haddad",
+     "tenure": 7,
+     "transfers": 7,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "coastal-key-a1",
+     "name": "Maya Reed",
+     "tenure": 14,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "coastal-key-a2",
+     "name": "Eli Novak",
+     "tenure": 4,
+     "transfers": 7,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "coastal-key-a3",
+     "name": "Frank Mendez",
+     "tenure": 7,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "coastal-key-a4",
+     "name": "Yusuf Hale",
+     "tenure": 14,
+     "transfers": 5,
+     "answered": 3,
+     "sitdowns": 1,
+     "appts": 2,
+     "closings": 0
+    },
+    {
+     "id": "coastal-key-a5",
+     "name": "Vera Nguyen",
+     "tenure": 33,
+     "transfers": 7,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "coastal-key-a6",
+     "name": "Dina Turner",
+     "tenure": 7,
+     "transfers": 7,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "coastal-key-a7",
+     "name": "Jamal Grant",
+     "tenure": 41,
+     "transfers": 10,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "coastal-key-a8",
+     "name": "Jade Ito",
+     "tenure": 11,
+     "transfers": 12,
+     "answered": 10,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "coastal-key-a9",
+     "name": "Grace Barnes",
+     "tenure": 11,
+     "transfers": 8,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "coastal-key-a10",
+     "name": "Bianca Kim",
+     "tenure": 14,
+     "transfers": 11,
+     "answered": 8,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    }
+   ],
+   "commitments": [
+    {
+     "id": "coastal-key-c0",
+     "text": "Share Q4 seller campaign results with Renee",
+     "due": -4,
+     "done": false
+    }
+   ],
+   "best_moment": null
+  },
+  {
+   "id": "ridgeline",
+   "name": "Ridgeline Home Team",
+   "color": "#3F7A57",
+   "market": "Denver, CO",
+   "leader": {
+    "name": "Priya Natarajan",
+    "role": "Team Leader"
+   },
+   "second_contact": "Derek Shaw, ISA Lead",
+   "agent_count": 24,
+   "arr": 72000,
+   "renewal_in": 140,
+   "leader_touch": 6,
+   "avg_commission": 11800,
+   "history": [
+    2.9,
+    3.1,
+    3.2,
+    3.4,
+    3.6,
+    4.3
+   ],
+   "funnel": {
+    "conversations": 884,
+    "transfers": 226,
+    "answered": 200,
+    "appts": 163,
+    "sitdowns": 103,
+    "closings": 18
+   },
+   "agents": [
+    {
+     "id": "ridgeline-a0",
+     "name": "Quinn Ito",
+     "tenure": 14,
+     "transfers": 7,
+     "answered": 6,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a1",
+     "name": "Cole Sullivan",
+     "tenure": 33,
+     "transfers": 11,
+     "answered": 10,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a2",
+     "name": "Elena Mendez",
+     "tenure": 14,
+     "transfers": 10,
+     "answered": 9,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a3",
+     "name": "Bianca Nguyen",
+     "tenure": 14,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a4",
+     "name": "Jamal Hale",
+     "tenure": 26,
+     "transfers": 12,
+     "answered": 9,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a5",
+     "name": "Isla Ward",
+     "tenure": 14,
+     "transfers": 13,
+     "answered": 11,
+     "sitdowns": 6,
+     "appts": 9,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a6",
+     "name": "Fiona Okafor",
+     "tenure": 14,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "ridgeline-a7",
+     "name": "Zoe Reed",
+     "tenure": 33,
+     "transfers": 8,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a8",
+     "name": "Ben Turner",
+     "tenure": 26,
+     "transfers": 6,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "ridgeline-a9",
+     "name": "Hana Novak",
+     "tenure": 20,
+     "transfers": 7,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "ridgeline-a10",
+     "name": "Olivia Patel",
+     "tenure": 7,
+     "transfers": 10,
+     "answered": 9,
+     "sitdowns": 5,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a11",
+     "name": "Gus Grant",
+     "tenure": 41,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "ridgeline-a12",
+     "name": "Luis Silva",
+     "tenure": 7,
+     "transfers": 13,
+     "answered": 11,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a13",
+     "name": "Aaron Lopez",
+     "tenure": 11,
+     "transfers": 7,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a14",
+     "name": "Tara Price",
+     "tenure": 20,
+     "transfers": 9,
+     "answered": 8,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a15",
+     "name": "Maya Barnes",
+     "tenure": 41,
+     "transfers": 14,
+     "answered": 12,
+     "sitdowns": 5,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a16",
+     "name": "Nate Brennan",
+     "tenure": 26,
+     "transfers": 11,
+     "answered": 10,
+     "sitdowns": 5,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a17",
+     "name": "Wes Clarke",
+     "tenure": 11,
+     "transfers": 8,
+     "answered": 8,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a18",
+     "name": "Carla Fischer",
+     "tenure": 14,
+     "transfers": 8,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a19",
+     "name": "Sam Ross",
+     "tenure": 11,
+     "transfers": 10,
+     "answered": 10,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a20",
+     "name": "Pete Cho",
+     "tenure": 20,
+     "transfers": 12,
+     "answered": 11,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a21",
+     "name": "Jade Kim",
+     "tenure": 20,
+     "transfers": 10,
+     "answered": 10,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "ridgeline-a22",
+     "name": "Yusuf Haddad",
+     "tenure": 26,
+     "transfers": 8,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 0
+    },
+    {
+     "id": "ridgeline-a23",
+     "name": "Grace Moreno",
+     "tenure": 7,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 0
+    }
+   ],
+   "commitments": [
+    {
+     "id": "ridgeline-c0",
+     "text": "Draft Priya's record-month note for her team meeting",
+     "due": 3,
+     "done": false
+    }
+   ],
+   "best_moment": "The team's best month on record: 103 sit-downs, with every agent holding at least two."
+  },
+  {
+   "id": "lakeshore",
+   "name": "Lakeshore Collective",
+   "color": "#8A5A2B",
+   "market": "Chicago, IL",
+   "leader": {
+    "name": "Tom Kowalski",
+    "role": "Broker Owner"
+   },
+   "second_contact": "Ana Ruiz, Team Admin",
+   "agent_count": 15,
+   "arr": 45000,
+   "renewal_in": 58,
+   "leader_touch": 11,
+   "avg_commission": 9800,
+   "history": [
+    3.0,
+    3.0,
+    3.1,
+    3.0,
+    3.1,
+    3.0
+   ],
+   "funnel": {
+    "conversations": 461,
+    "transfers": 118,
+    "answered": 95,
+    "appts": 62,
+    "sitdowns": 45,
+    "closings": 6
+   },
+   "agents": [
+    {
+     "id": "lakeshore-a0",
+     "name": "Umar Okafor",
+     "tenure": 33,
+     "transfers": 10,
+     "answered": 9,
+     "sitdowns": 7,
+     "appts": 9,
+     "closings": 1
+    },
+    {
+     "id": "lakeshore-a1",
+     "name": "Grace Nguyen",
+     "tenure": 20,
+     "transfers": 10,
+     "answered": 7,
+     "sitdowns": 6,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "lakeshore-a2",
+     "name": "Aaron Cho",
+     "tenure": 41,
+     "transfers": 10,
+     "answered": 7,
+     "sitdowns": 5,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "lakeshore-a3",
+     "name": "Luis Brennan",
+     "tenure": 11,
+     "transfers": 10,
+     "answered": 7,
+     "sitdowns": 6,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "lakeshore-a4",
+     "name": "Pete Ross",
+     "tenure": 52,
+     "transfers": 9,
+     "answered": 8,
+     "sitdowns": 8,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "lakeshore-a5",
+     "name": "Hector Fischer",
+     "tenure": 20,
+     "transfers": 7,
+     "answered": 5,
+     "sitdowns": 4,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "lakeshore-a6",
+     "name": "Quinn Kim",
+     "tenure": 41,
+     "transfers": 7,
+     "answered": 6,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 0
+    },
+    {
+     "id": "lakeshore-a7",
+     "name": "Elena Turner",
+     "tenure": 20,
+     "transfers": 7,
+     "answered": 6,
+     "sitdowns": 5,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "lakeshore-a8",
+     "name": "Olivia Price",
+     "tenure": 7,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "lakeshore-a9",
+     "name": "Dina Clarke",
+     "tenure": 7,
+     "transfers": 5,
+     "answered": 5,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "lakeshore-a10",
+     "name": "Maya Novak",
+     "tenure": 14,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "lakeshore-a11",
+     "name": "Carla Haddad",
+     "tenure": 26,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "lakeshore-a12",
+     "name": "Fiona Ito",
+     "tenure": 41,
+     "transfers": 7,
+     "answered": 6,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "lakeshore-a13",
+     "name": "Jade Sullivan",
+     "tenure": 52,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    },
+    {
+     "id": "lakeshore-a14",
+     "name": "Rosa Silva",
+     "tenure": 20,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 0,
+     "appts": 1,
+     "closings": 0
+    }
+   ],
+   "commitments": [
+    {
+     "id": "lakeshore-c0",
+     "text": "Book a working session with Tom's newest agents",
+     "due": 6,
+     "done": false
+    }
+   ],
+   "best_moment": null
+  },
+  {
+   "id": "desert-sun",
+   "name": "Desert Sun Realty",
+   "color": "#5B4B8A",
+   "market": "Scottsdale, AZ",
+   "leader": {
+    "name": "Gabe Ortiz",
+    "role": "Team Leader"
+   },
+   "second_contact": "Lena Ortiz, Operations",
+   "agent_count": 9,
+   "arr": 27000,
+   "renewal_in": 210,
+   "leader_touch": 12,
+   "avg_commission": 10400,
+   "history": [
+    2.4,
+    2.6,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "funnel": {
+    "conversations": 312,
+    "transfers": 73,
+    "answered": 58,
+    "appts": 47,
+    "sitdowns": 28,
+    "closings": 5
+   },
+   "agents": [
+    {
+     "id": "desert-sun-a0",
+     "name": "Umar Clarke",
+     "tenure": 33,
+     "transfers": 5,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "desert-sun-a1",
+     "name": "Kira Price",
+     "tenure": 14,
+     "transfers": 7,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "desert-sun-a2",
+     "name": "Zoe Novak",
+     "tenure": 14,
+     "transfers": 9,
+     "answered": 8,
+     "sitdowns": 5,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "desert-sun-a3",
+     "name": "Wes Patel",
+     "tenure": 11,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "desert-sun-a4",
+     "name": "Jade Mendez",
+     "tenure": 4,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "desert-sun-a5",
+     "name": "Dina Ito",
+     "tenure": 20,
+     "transfers": 7,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "desert-sun-a6",
+     "name": "Aaron Fischer",
+     "tenure": 14,
+     "transfers": 10,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "desert-sun-a7",
+     "name": "Cole Barnes",
+     "tenure": 41,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "desert-sun-a8",
+     "name": "Fiona Ward",
+     "tenure": 14,
+     "transfers": 10,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    }
+   ],
+   "commitments": [],
+   "best_moment": null
+  },
+  {
+   "id": "bluebonnet",
+   "name": "Bluebonnet Group",
+   "color": "#1E1E24",
+   "market": "Austin, TX",
+   "leader": {
+    "name": "Kayla Brooks",
+    "role": "Team Leader"
+   },
+   "second_contact": null,
+   "agent_count": 20,
+   "arr": 60000,
+   "renewal_in": 95,
+   "leader_touch": 31,
+   "avg_commission": 9900,
+   "history": [
+    3.2,
+    3.1,
+    3.0,
+    2.9,
+    2.9,
+    2.8
+   ],
+   "funnel": {
+    "conversations": 615,
+    "transfers": 160,
+    "answered": 112,
+    "appts": 94,
+    "sitdowns": 56,
+    "closings": 7
+   },
+   "agents": [
+    {
+     "id": "bluebonnet-a0",
+     "name": "Quinn Barnes",
+     "tenure": 41,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a1",
+     "name": "Nate Grant",
+     "tenure": 20,
+     "transfers": 5,
+     "answered": 3,
+     "sitdowns": 2,
+     "appts": 3,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a2",
+     "name": "Xena Clarke",
+     "tenure": 14,
+     "transfers": 9,
+     "answered": 6,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a3",
+     "name": "Luis Turner",
+     "tenure": 11,
+     "transfers": 9,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "bluebonnet-a4",
+     "name": "Kira Lopez",
+     "tenure": 7,
+     "transfers": 5,
+     "answered": 3,
+     "sitdowns": 1,
+     "appts": 2,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a5",
+     "name": "Ivan Price",
+     "tenure": 33,
+     "transfers": 6,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a6",
+     "name": "Jamal Haddad",
+     "tenure": 26,
+     "transfers": 10,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "bluebonnet-a7",
+     "name": "Frank Ward",
+     "tenure": 14,
+     "transfers": 7,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a8",
+     "name": "Devin Fischer",
+     "tenure": 52,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "bluebonnet-a9",
+     "name": "Umar Ross",
+     "tenure": 4,
+     "transfers": 10,
+     "answered": 7,
+     "sitdowns": 5,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "bluebonnet-a10",
+     "name": "Sam Novak",
+     "tenure": 33,
+     "transfers": 9,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a11",
+     "name": "Isla Cho",
+     "tenure": 14,
+     "transfers": 9,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a12",
+     "name": "Wes Ito",
+     "tenure": 14,
+     "transfers": 6,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a13",
+     "name": "Eli Okafor",
+     "tenure": 11,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "bluebonnet-a14",
+     "name": "Fiona Brennan",
+     "tenure": 11,
+     "transfers": 9,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a15",
+     "name": "Maya Sullivan",
+     "tenure": 33,
+     "transfers": 6,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a16",
+     "name": "Tara Nguyen",
+     "tenure": 20,
+     "transfers": 7,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "bluebonnet-a17",
+     "name": "Yusuf Silva",
+     "tenure": 41,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "bluebonnet-a18",
+     "name": "Carla Patel",
+     "tenure": 26,
+     "transfers": 11,
+     "answered": 8,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "bluebonnet-a19",
+     "name": "Bianca Mendez",
+     "tenure": 52,
+     "transfers": 8,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    }
+   ],
+   "commitments": [
+    {
+     "id": "bluebonnet-c0",
+     "text": "Confirm Kayla's January budget plan",
+     "due": 9,
+     "done": false
+    }
+   ],
+   "best_moment": null
+  },
+  {
+   "id": "peachtree",
+   "name": "Peachtree Partners",
+   "color": "#A14B2F",
+   "market": "Atlanta, GA",
+   "leader": {
+    "name": "Darnell Hayes",
+    "role": "Team Leader"
+   },
+   "second_contact": "Monique Hayes, ISA Lead",
+   "agent_count": 13,
+   "arr": 39000,
+   "renewal_in": 175,
+   "leader_touch": 8,
+   "avg_commission": 8800,
+   "history": [
+    3.0,
+    3.1,
+    2.9,
+    3.0,
+    3.1,
+    3.2
+   ],
+   "funnel": {
+    "conversations": 445,
+    "transfers": 104,
+    "answered": 85,
+    "appts": 69,
+    "sitdowns": 42,
+    "closings": 8
+   },
+   "agents": [
+    {
+     "id": "peachtree-a0",
+     "name": "Carla Clarke",
+     "tenure": 7,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "peachtree-a1",
+     "name": "Sam Cho",
+     "tenure": 7,
+     "transfers": 10,
+     "answered": 9,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "peachtree-a2",
+     "name": "Nate Fischer",
+     "tenure": 26,
+     "transfers": 9,
+     "answered": 8,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "peachtree-a3",
+     "name": "Vera Silva",
+     "tenure": 20,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "peachtree-a4",
+     "name": "Xena Reed",
+     "tenure": 52,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "peachtree-a5",
+     "name": "Hana Patel",
+     "tenure": 26,
+     "transfers": 8,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "peachtree-a6",
+     "name": "Frank Grant",
+     "tenure": 20,
+     "transfers": 9,
+     "answered": 8,
+     "sitdowns": 6,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "peachtree-a7",
+     "name": "Wes Barnes",
+     "tenure": 20,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "peachtree-a8",
+     "name": "Umar Haddad",
+     "tenure": 7,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "peachtree-a9",
+     "name": "Zoe Turner",
+     "tenure": 7,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "peachtree-a10",
+     "name": "Tara Lopez",
+     "tenure": 33,
+     "transfers": 7,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "peachtree-a11",
+     "name": "Olivia Ward",
+     "tenure": 11,
+     "transfers": 6,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "peachtree-a12",
+     "name": "Jade Ross",
+     "tenure": 26,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    }
+   ],
+   "commitments": [],
+   "best_moment": null
+  },
+  {
+   "id": "evergreen",
+   "name": "Evergreen Realty Co.",
+   "color": "#2D6E6E",
+   "market": "Seattle, WA",
+   "leader": {
+    "name": "Hannah Lindqvist",
+    "role": "Broker Owner"
+   },
+   "second_contact": null,
+   "agent_count": 7,
+   "arr": 21000,
+   "renewal_in": 120,
+   "leader_touch": 13,
+   "avg_commission": 12600,
+   "history": [
+    2.2,
+    2.4,
+    2.3,
+    2.5,
+    2.4,
+    2.6
+   ],
+   "funnel": {
+    "conversations": 219,
+    "transfers": 56,
+    "answered": 38,
+    "appts": 32,
+    "sitdowns": 18,
+    "closings": 3
+   },
+   "agents": [
+    {
+     "id": "evergreen-a0",
+     "name": "Zoe Silva",
+     "tenure": 14,
+     "transfers": 10,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "evergreen-a1",
+     "name": "Jamal Lopez",
+     "tenure": 33,
+     "transfers": 8,
+     "answered": 6,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "evergreen-a2",
+     "name": "Aaron Brennan",
+     "tenure": 14,
+     "transfers": 7,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "evergreen-a3",
+     "name": "Pete Turner",
+     "tenure": 11,
+     "transfers": 10,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "evergreen-a4",
+     "name": "Eli Ward",
+     "tenure": 4,
+     "transfers": 6,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "evergreen-a5",
+     "name": "Luis Price",
+     "tenure": 26,
+     "transfers": 7,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "evergreen-a6",
+     "name": "Fiona Patel",
+     "tenure": 4,
+     "transfers": 8,
+     "answered": 6,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    }
+   ],
+   "commitments": [],
+   "best_moment": null
+  },
+  {
+   "id": "magnolia",
+   "name": "Magnolia & Main",
+   "color": "#7A3E5C",
+   "market": "Nashville, TN",
+   "leader": {
+    "name": "Chris Whitaker",
+    "role": "Team Leader"
+   },
+   "second_contact": "Jess Whitaker, Operations",
+   "agent_count": 16,
+   "arr": 48000,
+   "renewal_in": 22,
+   "leader_touch": 4,
+   "avg_commission": 9100,
+   "history": [
+    3.4,
+    3.5,
+    3.6,
+    3.5,
+    3.7,
+    3.8
+   ],
+   "funnel": {
+    "conversations": 513,
+    "transfers": 131,
+    "answered": 114,
+    "appts": 99,
+    "sitdowns": 61,
+    "closings": 8
+   },
+   "agents": [
+    {
+     "id": "magnolia-a0",
+     "name": "Hana Brennan",
+     "tenure": 33,
+     "transfers": 8,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "magnolia-a1",
+     "name": "Dina Kim",
+     "tenure": 11,
+     "transfers": 11,
+     "answered": 11,
+     "sitdowns": 6,
+     "appts": 10,
+     "closings": 1
+    },
+    {
+     "id": "magnolia-a2",
+     "name": "Maya Cho",
+     "tenure": 52,
+     "transfers": 10,
+     "answered": 10,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "magnolia-a3",
+     "name": "Olivia Sullivan",
+     "tenure": 26,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "magnolia-a4",
+     "name": "Aaron Ward",
+     "tenure": 20,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "magnolia-a5",
+     "name": "Jade Price",
+     "tenure": 11,
+     "transfers": 7,
+     "answered": 6,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "magnolia-a6",
+     "name": "Yusuf Mendez",
+     "tenure": 20,
+     "transfers": 8,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "magnolia-a7",
+     "name": "Rosa Haddad",
+     "tenure": 14,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "magnolia-a8",
+     "name": "Fiona Silva",
+     "tenure": 7,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "magnolia-a9",
+     "name": "Tara Turner",
+     "tenure": 4,
+     "transfers": 11,
+     "answered": 11,
+     "sitdowns": 6,
+     "appts": 9,
+     "closings": 1
+    },
+    {
+     "id": "magnolia-a10",
+     "name": "Sam Lopez",
+     "tenure": 7,
+     "transfers": 9,
+     "answered": 8,
+     "sitdowns": 5,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "magnolia-a11",
+     "name": "Ivan Okafor",
+     "tenure": 7,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "magnolia-a12",
+     "name": "Nate Barnes",
+     "tenure": 7,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "magnolia-a13",
+     "name": "Hector Ito",
+     "tenure": 7,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "magnolia-a14",
+     "name": "Vera Patel",
+     "tenure": 52,
+     "transfers": 7,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 0
+    },
+    {
+     "id": "magnolia-a15",
+     "name": "Jamal Clarke",
+     "tenure": 14,
+     "transfers": 8,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    }
+   ],
+   "commitments": [
+    {
+     "id": "magnolia-c0",
+     "text": "Send Chris the renewal summary",
+     "due": 1,
+     "done": false
+    }
+   ],
+   "best_moment": null
+  },
+  {
+   "id": "canyon-edge",
+   "name": "Canyon Edge Team",
+   "color": "#4A5A2B",
+   "market": "Las Vegas, NV",
+   "leader": {
+    "name": "Sofia Reyes",
+    "role": "Team Leader"
+   },
+   "second_contact": null,
+   "agent_count": 12,
+   "arr": 36000,
+   "renewal_in": 260,
+   "leader_touch": 19,
+   "avg_commission": 8400,
+   "history": [
+    3.1,
+    2.9,
+    2.6,
+    2.4,
+    2.2,
+    2.0
+   ],
+   "funnel": {
+    "conversations": 392,
+    "transfers": 96,
+    "answered": 55,
+    "appts": 44,
+    "sitdowns": 24,
+    "closings": 4
+   },
+   "agents": [
+    {
+     "id": "canyon-edge-a0",
+     "name": "Dina Price",
+     "tenure": 11,
+     "transfers": 9,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 1
+    },
+    {
+     "id": "canyon-edge-a1",
+     "name": "Grace Mendez",
+     "tenure": 11,
+     "transfers": 8,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 1
+    },
+    {
+     "id": "canyon-edge-a2",
+     "name": "Isla Fischer",
+     "tenure": 52,
+     "transfers": 8,
+     "answered": 4,
+     "sitdowns": 1,
+     "appts": 2,
+     "closings": 0
+    },
+    {
+     "id": "canyon-edge-a3",
+     "name": "Carla Reed",
+     "tenure": 4,
+     "transfers": 9,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "canyon-edge-a4",
+     "name": "Devin Cho",
+     "tenure": 52,
+     "transfers": 9,
+     "answered": 6,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "canyon-edge-a5",
+     "name": "Aaron Grant",
+     "tenure": 33,
+     "transfers": 8,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "canyon-edge-a6",
+     "name": "Yusuf Novak",
+     "tenure": 11,
+     "transfers": 8,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "canyon-edge-a7",
+     "name": "Eli Silva",
+     "tenure": 52,
+     "transfers": 8,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "canyon-edge-a8",
+     "name": "Nate Sullivan",
+     "tenure": 4,
+     "transfers": 8,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "canyon-edge-a9",
+     "name": "Hector Nguyen",
+     "tenure": 14,
+     "transfers": 8,
+     "answered": 5,
+     "sitdowns": 4,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "canyon-edge-a10",
+     "name": "Ben Lopez",
+     "tenure": 14,
+     "transfers": 8,
+     "answered": 4,
+     "sitdowns": 1,
+     "appts": 2,
+     "closings": 0
+    },
+    {
+     "id": "canyon-edge-a11",
+     "name": "Cole Ross",
+     "tenure": 11,
+     "transfers": 5,
+     "answered": 3,
+     "sitdowns": 1,
+     "appts": 2,
+     "closings": 0
+    }
+   ],
+   "commitments": [
+    {
+     "id": "canyon-edge-c0",
+     "text": "Walk Sofia through transfer alert settings",
+     "due": -2,
+     "done": false
+    }
+   ],
+   "best_moment": null
+  },
+  {
+   "id": "tidewater",
+   "name": "Tidewater Home Group",
+   "color": "#6A4E3A",
+   "market": "Virginia Beach, VA",
+   "leader": {
+    "name": "Owen Fitzgerald",
+    "role": "Team Leader"
+   },
+   "second_contact": "Claire Dunn, ISA",
+   "agent_count": 10,
+   "arr": 30000,
+   "renewal_in": 80,
+   "leader_touch": 7,
+   "avg_commission": 8900,
+   "history": [
+    2.8,
+    2.9,
+    3.0,
+    2.9,
+    3.0,
+    3.0
+   ],
+   "funnel": {
+    "conversations": 335,
+    "transfers": 81,
+    "answered": 63,
+    "appts": 50,
+    "sitdowns": 30,
+    "closings": 5
+   },
+   "agents": [
+    {
+     "id": "tidewater-a0",
+     "name": "Vera Fischer",
+     "tenure": 20,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "tidewater-a1",
+     "name": "Devin Novak",
+     "tenure": 26,
+     "transfers": 11,
+     "answered": 10,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "tidewater-a2",
+     "name": "Tara Grant",
+     "tenure": 33,
+     "transfers": 5,
+     "answered": 3,
+     "sitdowns": 2,
+     "appts": 3,
+     "closings": 0
+    },
+    {
+     "id": "tidewater-a3",
+     "name": "Sam Hale",
+     "tenure": 4,
+     "transfers": 11,
+     "answered": 8,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "tidewater-a4",
+     "name": "Fiona Haddad",
+     "tenure": 52,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "tidewater-a5",
+     "name": "Frank Ito",
+     "tenure": 52,
+     "transfers": 10,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "tidewater-a6",
+     "name": "Zoe Ward",
+     "tenure": 14,
+     "transfers": 8,
+     "answered": 6,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "tidewater-a7",
+     "name": "Wes Nguyen",
+     "tenure": 14,
+     "transfers": 10,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "tidewater-a8",
+     "name": "Umar Cho",
+     "tenure": 52,
+     "transfers": 8,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "tidewater-a9",
+     "name": "Maya Kim",
+     "tenure": 14,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    }
+   ],
+   "commitments": [],
+   "best_moment": null
+  },
+  {
+   "id": "summit-peak",
+   "name": "Summit Peak Realty",
+   "color": "#34506B",
+   "market": "Salt Lake City, UT",
+   "leader": {
+    "name": "Julia Park",
+    "role": "Broker Owner"
+   },
+   "second_contact": "Mark Ellis, Team Admin",
+   "agent_count": 22,
+   "arr": 66000,
+   "renewal_in": 150,
+   "leader_touch": 10,
+   "avg_commission": 10100,
+   "history": [
+    2.7,
+    2.9,
+    3.0,
+    3.2,
+    3.3,
+    3.5
+   ],
+   "funnel": {
+    "conversations": 682,
+    "transfers": 179,
+    "answered": 144,
+    "appts": 126,
+    "sitdowns": 77,
+    "closings": 12
+   },
+   "agents": [
+    {
+     "id": "summit-peak-a0",
+     "name": "Umar Grant",
+     "tenure": 14,
+     "transfers": 7,
+     "answered": 6,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a1",
+     "name": "Gus Turner",
+     "tenure": 11,
+     "transfers": 10,
+     "answered": 8,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a2",
+     "name": "Olivia Okafor",
+     "tenure": 4,
+     "transfers": 8,
+     "answered": 7,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a3",
+     "name": "Quinn Haddad",
+     "tenure": 4,
+     "transfers": 11,
+     "answered": 11,
+     "sitdowns": 5,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a4",
+     "name": "Devin Lopez",
+     "tenure": 52,
+     "transfers": 10,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a5",
+     "name": "Eli Clarke",
+     "tenure": 7,
+     "transfers": 10,
+     "answered": 9,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a6",
+     "name": "Maya Mendez",
+     "tenure": 20,
+     "transfers": 11,
+     "answered": 10,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a7",
+     "name": "Cole Price",
+     "tenure": 7,
+     "transfers": 7,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "summit-peak-a8",
+     "name": "Yusuf Patel",
+     "tenure": 26,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "summit-peak-a9",
+     "name": "Kira Ward",
+     "tenure": 14,
+     "transfers": 6,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "summit-peak-a10",
+     "name": "Elena Novak",
+     "tenure": 26,
+     "transfers": 6,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "summit-peak-a11",
+     "name": "Vera Reed",
+     "tenure": 14,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "summit-peak-a12",
+     "name": "Aaron Silva",
+     "tenure": 14,
+     "transfers": 5,
+     "answered": 4,
+     "sitdowns": 2,
+     "appts": 4,
+     "closings": 0
+    },
+    {
+     "id": "summit-peak-a13",
+     "name": "Jamal Barnes",
+     "tenure": 4,
+     "transfers": 9,
+     "answered": 7,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a14",
+     "name": "Nate Ito",
+     "tenure": 41,
+     "transfers": 11,
+     "answered": 8,
+     "sitdowns": 4,
+     "appts": 7,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a15",
+     "name": "Sam Sullivan",
+     "tenure": 4,
+     "transfers": 8,
+     "answered": 6,
+     "sitdowns": 4,
+     "appts": 6,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a16",
+     "name": "Hana Fischer",
+     "tenure": 11,
+     "transfers": 11,
+     "answered": 9,
+     "sitdowns": 6,
+     "appts": 9,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a17",
+     "name": "Luis Kim",
+     "tenure": 7,
+     "transfers": 11,
+     "answered": 10,
+     "sitdowns": 5,
+     "appts": 8,
+     "closings": 1
+    },
+    {
+     "id": "summit-peak-a18",
+     "name": "Fiona Nguyen",
+     "tenure": 4,
+     "transfers": 5,
+     "answered": 3,
+     "sitdowns": 2,
+     "appts": 3,
+     "closings": 0
+    },
+    {
+     "id": "summit-peak-a19",
+     "name": "Rosa Brennan",
+     "tenure": 11,
+     "transfers": 9,
+     "answered": 5,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "summit-peak-a20",
+     "name": "Grace Ross",
+     "tenure": 41,
+     "transfers": 8,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    },
+    {
+     "id": "summit-peak-a21",
+     "name": "Pete Hale",
+     "tenure": 41,
+     "transfers": 6,
+     "answered": 6,
+     "sitdowns": 3,
+     "appts": 5,
+     "closings": 0
+    }
+   ],
+   "commitments": [],
+   "best_moment": null
+  }
+ ]
+}
