@@ -56,11 +56,10 @@ export function Week() {
 
       <div className="sec-h"><h2>Your three this week</h2><span className="muted small">Picked from {teams.length} teams. Three, so each one gets your best hour.</span></div>
       <div className="focus" data-tour="focus">
-        {focus.map((t, i) => {
+        {focus.map(t => {
           const s = t.signals[0]; const p = t.play ? playById(t.play) : null
           return (
             <div className="card fcard" key={t.id}>
-              <div className="fnum">{i + 1}</div>
               <TeamCell t={t} />
               <div className="fsig"><Health l={t.label} n={t.health} /><span className="small muted">Renews in {t.renewal_in} days</span></div>
               {s && <div className="fwhy"><b>{s.title}.</b> {s.detail}.</div>}

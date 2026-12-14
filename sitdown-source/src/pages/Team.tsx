@@ -193,17 +193,17 @@ function Agents({ t }: { t: T }) {
       </div>
       <div className="card mt table-card" data-tour="agents">
         <table>
-          <thead><tr><th>Agent</th><th>Live transfers</th><th>Answered</th><th>Sit-downs</th><th>Closings</th></tr></thead>
+          <thead><tr><th>Agent</th><th className="hm">Live transfers</th><th>Answered</th><th>Sit-downs</th><th className="hm">Closings</th></tr></thead>
           {groups.map(g => g.list.length > 0 && (
             <tbody key={g.tier}>
               <tr className="grp"><td colSpan={5}><span className={'badge ' + g.tone}>{g.tier}</span><b className="gc">{g.list.length}</b><span className="small muted">{g.sub}</span></td></tr>
               {g.list.map(a => (
                 <tr key={a.id} className={a.id === top.id ? 'star' : ''}>
                   <td><div className="owner"><Av name={a.name} /><div><div style={{ fontWeight: 500 }}>{a.name}{a.id === top.id && <span className="own">Benchmark</span>}</div><div className="small muted">{a.tenure < 12 ? `${a.tenure} months on the team` : `${Math.round(a.tenure / 12)} year${a.tenure >= 18 ? 's' : ''} on the team`}</div></div></div></td>
-                  <td>{a.transfers}</td>
+                  <td className="hm">{a.transfers}</td>
                   <td><div className="pb"><div className={'bar ' + (agentPickup(a) < 0.45 ? 'red' : agentPickup(a) < 0.75 ? 'amber' : 'green')}><i style={{ width: pct(agentPickup(a)) }} /></div><b>{pct(agentPickup(a))}</b></div></td>
                   <td><b>{a.sitdowns}</b></td>
-                  <td>{a.closings}</td>
+                  <td className="hm">{a.closings}</td>
                 </tr>
               ))}
             </tbody>

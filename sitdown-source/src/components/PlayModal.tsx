@@ -75,7 +75,7 @@ export function LogTouch({ t }: { t: Team }) {
       <ModalHead eyebrow={t.name} title="Log a touch" sub="Every conversation ends with a next step and a date. That's the only rule." />
       <div className="modal-b">
         <div className="field"><label>What happened</label>
-          <textarea className="paste" rows={3} value={what} onChange={e => setWhat(e.target.value)} placeholder={`For example: 20 minutes with ${t.leader.name.split(' ')[0]} on who answers the live transfers`} /></div>
+          <textarea className="paste prose" rows={3} value={what} onChange={e => setWhat(e.target.value)} placeholder={`For example: 20 minutes with ${t.leader.name.split(' ')[0]} on who answers the live transfers`} /></div>
         <label className="toggle-line" onClick={() => setLeader(v => !v)}>
           <span className={'switch' + (leader ? ' on' : '')} /><span>This was with {t.leader.name}, the {t.leader.role.toLowerCase()}</span>
         </label>
