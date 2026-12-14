@@ -384,7 +384,7 @@ tr.star td{background:#FBF5EC}
 .m-list{display:none}
 
 @media (max-width:1150px){.kpi-row{grid-template-columns:1fr 1fr}.g-main{grid-template-columns:1fr}.chain{grid-template-columns:repeat(3,minmax(0,1fr))}.chain .carrow{display:none}.focus{grid-template-columns:1fr}}
-@media (max-width:860px){
+@media (max-width:640px){
   .app{grid-template-columns:1fr}.side{display:none}
   .mobile-nav{display:flex;gap:2px;overflow:auto;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--sand);position:sticky;top:52px;z-index:19;scrollbar-width:none}
   .mobile-nav a,.mobile-nav button{padding:7px 12px;border-radius:9px;font-weight:500;font-size:13.5px;white-space:nowrap}
@@ -410,7 +410,7 @@ tr.star td{background:#FBF5EC}
   .kv{grid-template-columns:1fr auto}.kv .v{display:none}
   .agents-table-wrap{overflow:auto}
 }
-@media (max-width:860px){ .table-card[data-tour=agents]{display:block} }
+@media (max-width:640px){ .table-card[data-tour=agents]{display:block} }
 @media print{
   body *{visibility:hidden}
   #printArea,#printArea *{visibility:visible}
@@ -423,3 +423,32 @@ tr.star td{background:#FBF5EC}
 .m-top .acct{flex:1;min-width:0}
 .m-top .acct > div:last-child{min-width:0}
 .m-top .acct .nm{overflow:hidden;text-overflow:ellipsis}
+
+/* Narrow desktop (side panels, small laptops): keep the desktop layout, fold the sidebar into an icon rail */
+@media (min-width:641px) and (max-width:1180px){
+  .app{grid-template-columns:68px 1fr}
+  .side{padding:14px 10px;align-items:center}
+  .side .lbl,.side .nav-label,.side .bs{display:none}
+  .brand{padding:4px 0 12px}
+  .ws{padding:6px;background:#2A2A31}
+  .nav{width:100%}
+  .nav a{justify-content:center;padding:10px 0;position:relative}
+  .nav .pill{position:absolute;top:3px;right:6px;margin:0;padding:0 5px;font-size:10px}
+  .side-foot{width:100%}
+  .side-btn{justify-content:center;padding:10px 0}
+  .me{justify-content:center;padding:10px 0 2px}
+  .content{padding:24px}
+  .top{padding:0 24px}
+  .search{width:220px}
+}
+@media (min-width:641px) and (max-width:1000px){
+  .search{display:none}
+  .c-act,.c-play{display:none}
+  .focus{grid-template-columns:1fr}
+  .chain{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1001px) and (max-width:1180px){
+  .focus{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .c-play{display:none}
+}
+.top .crumbs{margin-right:auto}

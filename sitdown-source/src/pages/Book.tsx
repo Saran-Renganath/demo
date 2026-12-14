@@ -34,7 +34,7 @@ export function Book() {
       {!rows.length ? <div className="card"><Empty icon="grid" title="No teams here" sub="Try another filter, or add your own teams." /></div> : <>
         <div className="card table-card" data-tour="table">
           <table className="book">
-            <thead><tr><th>Team</th><th>Health</th><th>Sit-downs / agent</th><th>Answered</th><th>Active agents</th><th>Renews</th><th>Next play</th></tr></thead>
+            <thead><tr><th>Team</th><th>Health</th><th>Sit-downs / agent</th><th>Answered</th><th className="c-act">Active agents</th><th>Renews</th><th className="c-play">Next play</th></tr></thead>
             <tbody>
               {rows.map(t => (
                 <tr key={t.id} className="click" onClick={() => go('team/' + t.id)}>
@@ -42,9 +42,9 @@ export function Book() {
                   <td><Health l={t.label} n={t.health} /></td>
                   <td><div className="spk"><Spark v={t.history} w={72} /><div className="nw"><b>{t.spa.toFixed(1)}</b><div className="small muted">usual {t.baseline.toFixed(1)}</div></div></div></td>
                   <td><div className="pb"><div className={'bar ' + (t.pickup < 0.65 ? 'red' : t.pickup < 0.8 ? 'amber' : 'green')}><i style={{ width: pct(t.pickup) }} /><span className="bm" style={{ left: '80%' }} /></div><b>{pct(t.pickup)}</b></div></td>
-                  <td className="nw"><b>{t.active}</b><span className="muted"> of {t.agent_count}</span></td>
+                  <td className="nw c-act"><b>{t.active}</b><span className="muted"> of {t.agent_count}</span></td>
                   <td className="nw"><div>{t.renewal_in} days</div><div className="small muted">{kmoney(t.arr)}/yr</div></td>
-                  <td>{t.play ? <span className="chip"><Icon n={playById(t.play).icon} s={13} /> {playById(t.play).name}</span> : <span className="muted small">Keep going</span>}</td>
+                  <td className="c-play">{t.play ? <span className="chip"><Icon n={playById(t.play).icon} s={13} /> {playById(t.play).name}</span> : <span className="muted small">Keep going</span>}</td>
                 </tr>
               ))}
             </tbody>

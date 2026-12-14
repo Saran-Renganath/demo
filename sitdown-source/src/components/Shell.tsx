@@ -49,15 +49,15 @@ export function Shell({ route, crumbs, children, onTour }: { route: string; crum
   return (
     <div className="app">
       <aside className="side">
-        <div className="brand"><Mark /><div><div className="bn">Sit-Down</div><div className="bs">Concept</div></div></div>
+        <div className="brand"><Mark /><div className="lbl"><div className="bn">Sit-Down</div><div className="bs">Concept</div></div></div>
         <div className="ws">
           <div className="ws-logo">{logo ? <img src={logo} alt="" /> : 'Y'}</div>
-          <div style={{ minWidth: 0 }}><div className="ws-name">Ylopo</div><div className="ws-sub">Strategic Client Success</div></div>
+          <div className="lbl" style={{ minWidth: 0 }}><div className="ws-name">Ylopo</div><div className="ws-sub">Strategic Client Success</div></div>
         </div>
         <nav className="nav">
           {NAV.map(n => (
-            <a key={n.r} href={'#/' + n.r} className={route === n.r || (route === 'team' && n.r === 'book') ? 'on' : ''}>
-              <Icon n={n.icon} s={17} />{n.label}
+            <a key={n.r} href={'#/' + n.r} title={n.label} className={route === n.r || (route === 'team' && n.r === 'book') ? 'on' : ''}>
+              <Icon n={n.icon} s={17} /><span className="lbl">{n.label}</span>
               {n.r === 'week' && due.length > 0 && <span className="pill">{due.length}</span>}
             </a>
           ))}
@@ -66,17 +66,17 @@ export function Shell({ route, crumbs, children, onTour }: { route: string; crum
           <div className="nav-label">Needs you</div>
           <nav className="nav">
             {needs.slice(0, 5).map(t => (
-              <a key={t.id} href={'#/team/' + t.id} className={location.hash.includes('/team/' + t.id) ? 'on' : ''}>
+              <a key={t.id} href={'#/team/' + t.id} title={t.name} className={location.hash.includes('/team/' + t.id) ? 'on' : ''}>
                 <span className="sq" style={{ background: t.color }} />
-                <span className="ell">{t.name}</span>
+                <span className="ell lbl">{t.name}</span>
               </a>
             ))}
           </nav>
         </>}
         <div className="side-foot">
-          <button className="side-btn" onClick={() => open(<TeamsModal />, true)}><Icon n="upload" s={15} /> Your teams</button>
-          <button className="side-btn" onClick={onTour}><Icon n="play" s={13} /> The 2 minute story</button>
-          <div className="me"><Av name={csm} /><div style={{ minWidth: 0 }}><div className="ell" style={{ fontWeight: 600, fontSize: 13 }}>{csm}</div><div className="ell small" style={{ opacity: .6 }}>Strategic CSM</div></div></div>
+          <button className="side-btn" onClick={() => open(<TeamsModal />, true)}><Icon n="upload" s={15} /><span className="lbl">Your teams</span></button>
+          <button className="side-btn" onClick={onTour}><Icon n="play" s={13} /><span className="lbl">The 2 minute story</span></button>
+          <div className="me"><Av name={csm} /><div className="lbl" style={{ minWidth: 0 }}><div className="ell" style={{ fontWeight: 600, fontSize: 13 }}>{csm}</div><div className="ell small" style={{ opacity: .6 }}>Strategic CSM</div></div></div>
         </div>
       </aside>
 
