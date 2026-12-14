@@ -26,7 +26,7 @@ export const PLAYS: Play[] = [
     trigger: 'Agents answer fewer than 65% of AI live transfers',
     goal: 'Get the team answering the handoffs the AI already earned',
     why: 'Agents copy the teammate next to them faster than any training deck. The benchmark is someone on their own team.',
-    steps: ['Open the Agents tab and find the agents marked "One habit away" and "Getting started"', 'Ask the team leader to pair each one with the team\'s best picker for one week', 'Agree a pickup window on the team calendar (for example 9 to 6 on weekdays, alerts on)', 'Check pickup again in 7 days and share the before and after with the leader'],
+    steps: ['Open the Agents tab and find the agents marked "One habit away" and "Getting started"', 'Ask the team leader to pair each one with the team\'s best picker for one week', 'Book them into the next Master Lead Follow-Up with AI² session', 'Agree a pickup window on the team calendar, with transfer alerts on', 'Check pickup again in 7 days and share the before and after with the leader'],
     metric: 'Team pickup rate 14 days later', followUp: 7, sample: { runs: 26, result: 'Median pickup 58% to 77% in two weeks' },
     email: (t, csm) => {
       const top = topAgent(t)
@@ -42,7 +42,7 @@ export const PLAYS: Play[] = [
     trigger: 'Fewer than 60% of agents held a sit-down this month',
     goal: 'Every agent on the team turns at least one AI conversation into a meeting',
     why: 'A first win is the strongest habit former. One meeting from the system makes an agent trust the next ten.',
-    steps: ['List the agents with no sit-down this month', 'Run a 20 minute group session on working AI-nurtured leads', 'Give each agent five warm leads to start with', 'Check in 14 days: did each agent hold at least one sit-down?'],
+    steps: ['List the agents with no sit-down this month', 'Enroll the newest ones in Agent Quick Start', 'Run a 20 minute group session on working AI-nurtured leads, or bring them to Coaches Office Hours', 'Give each agent five warm leads to start with', 'Check in 14 days: did each agent hold at least one sit-down?'],
     metric: 'Share of agents with a sit-down', followUp: 14, sample: { runs: 17, result: 'Coverage 52% to 81% in a month' },
     email: (t, csm) => ({
       to: t.leader.name, subject: `A first meeting for every agent on ${t.name}`,
@@ -87,6 +87,18 @@ export const PLAYS: Play[] = [
         body: `Hi ${first(t.leader.name)},\n\nI owed you this${c ? ` (${lc(c.text.replace(/ with \S+$/, ''))})` : ''}, and it's later than I said. Sorry about that. It's attached.\n\nThe short version: [one line on what it shows]. Happy to walk through it whenever suits you.${sign(csm)}`
       }
     }
+  },
+  {
+    id: 'grow_budget', name: 'Grow the budget', icon: 'trend', tone: ['var(--blue-bg)', 'var(--blue)'],
+    trigger: 'A Thriving team answers most transfers and beats its usual month, on a plan below Complete',
+    goal: 'Grow the teams that are already converting, with numbers the leader can check',
+    why: 'Leaders spend more when they can see what the last dollar bought. Lead with their cost per sit-down, not a price list.',
+    steps: ['Work out the team\'s cost per sit-down this month (ad budget divided by sit-downs)', 'Propose a 60 day test: $1,500 more a month in ads, or the next plan up', 'Agree the scorecard up front: sit-downs per agent and cost per sit-down', 'Review at day 30 and day 60, then keep, scale or roll back'],
+    metric: 'Expansion on Thriving teams', followUp: 30, sample: { runs: 14, result: '9 budget increases kept after 60 days' },
+    email: (t, csm) => ({
+      to: t.leader.name, subject: `What another $1,500 could do for ${t.name}`,
+      body: `Hi ${first(t.leader.name)},\n\nYour team is in great shape: ${t.spa.toFixed(1)} sit-downs per agent this month against a usual ${t.baseline.toFixed(1)}, and your agents answered ${pct(t.pickup)} of live transfers.\n\nAt your current budget, each sit-down costs about ${money(t.grow.costPerSit)} in ads. If that holds, another $1,500 a month should add roughly ${t.grow.sitdowns} sit-downs.${t.grow.nextPlan ? ` The ${t.grow.nextPlan} plan is the other way to get there.` : ''}\n\nI'd suggest a 60 day test with a clear scorecard, so you can see exactly what the extra spend bought before keeping it. Want me to put the numbers on one page?${sign(csm)}`
+    })
   },
   {
     id: 'celebrate_ask', name: 'Celebrate and ask', icon: 'star', tone: ['var(--green-bg)', 'var(--green)'],

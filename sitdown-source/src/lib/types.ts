@@ -10,6 +10,8 @@ export type TeamInput = {
   leader: { name: string; role: string }
   second_contact: string | null
   agent_count: number; arr: number; renewal_in: number; leader_touch: number; avg_commission: number
+  plan?: 'Solo' | 'Growing Team' | 'Complete'
+  ad_spend?: number
   history: number[]
   funnel: Funnel
   agents: Agent[]
@@ -20,7 +22,7 @@ export type TeamInput = {
 }
 
 export type Label = 'Thriving' | 'Steady' | 'Needs you'
-export type SignalType = 'promise_overdue' | 'pickup_low' | 'leader_quiet' | 'renewal_window' | 'coverage_low' | 'record_month'
+export type SignalType = 'promise_overdue' | 'pickup_low' | 'leader_quiet' | 'renewal_window' | 'coverage_low' | 'record_month' | 'ready_to_grow'
 export type Signal = { type: SignalType; severity: 'high' | 'medium' | 'positive'; title: string; detail: string; play: string }
 export type Parts = { momentum: number; pickup: number; coverage: number; leader: number; promises: number }
 
@@ -30,6 +32,7 @@ export type Team = TeamInput & {
   spa: number; baseline: number; pickup: number; coverage: number; active: number; overdue: number
   signals: Signal[]; play: string | null
   reach: { sitdowns: number; closings: number; gci: number }
+  grow: { sitdowns: number; costPerSit: number; nextPlan: string | null }
 }
 
 export const BOOK = raw as unknown as { csm: { name: string; title: string }; teams: TeamInput[] }

@@ -40,6 +40,8 @@ const STEPS: Step[] = [
     body: t => `Run the pickup sprint. Sit-Down drafts the note to ${first(t.leader.name)} and adds a promise to check pickup in 7 days. Every touch in this console ends with a next step and a date, because an open loop is the one thing a team leader always remembers.` },
   { act: 'The renewal', path: 'team/' + HERO + '/review', sel: '[data-tour=readiness]', title: 'A ring that starts part-full gets finished',
     body: t => `${t.renewal_in} days to renewal, and some of the checklist is already done from the data. The value review beside it ends on the team's best moment of the quarter, because people remember the peak and the ending.` },
+  { act: 'The whole book', path: 'week', sel: '[data-tour=grow]', title: 'The other half of the job',
+    body: (_t, all) => { const g = all.filter(x => x.signals.some(s => s.type === 'ready_to_grow')); const top = [...g].sort((a, b) => b.grow.sitdowns - a.grow.sitdowns)[0]; return top ? `Keeping teams is half of it. ${g.length} teams already answer most transfers and beat their usual month. At ${top.name}'s cost per sit-down, $1,500 more a month in ads should add about ${top.grow.sitdowns} sit-downs. That's an expansion conversation with numbers the leader can check.` : 'Keeping teams is half of it. The other half is growing the ones that already convert.' } },
   { act: 'The whole book', path: 'plays', sel: '[data-tour=plays]', title: 'No heroics required',
     body: () => 'Every move you just watched is a play: a trigger, one message, one number it should move. Any CSM on the team can run them on Monday and show they worked by Friday.' },
 ]

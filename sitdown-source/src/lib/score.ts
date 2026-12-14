@@ -5,6 +5,7 @@ import { Label, Signal, Team, TeamInput, pct } from './types'
   Every part of the score is something a CSM can actually move.
 */
 export const PICKUP_TARGET = 0.8
+export const GROW_STEP = 1500
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x))
 
 export function score(t: TeamInput): Team {
@@ -43,6 +44,9 @@ export function score(t: TeamInput): Team {
   if (hist.length && spa > 0 && spa >= Math.max(...hist) * 1.1) signals.push({ type: 'record_month', severity: 'positive', play: 'celebrate_ask', title: 'Best month on record',
     detail: `${spa.toFixed(1)} sit-downs per agent, up from a ${baseline.toFixed(1)} average` })
 
+  if (health >= 75 && pickup >= 0.75 && baseline > 0 && spa >= baseline * 1.03 && t.plan !== 'Complete') signals.push({ type: 'ready_to_grow', severity: 'positive', play: 'grow_budget', title: 'Ready to grow',
+    detail: `Thriving on the ${t.plan || 'current'} plan, with sit-downs per agent above the usual month` })
+
   let reachSit = 0, reachClose = 0, gci = 0
   if (pickup < PICKUP_TARGET && f.answered > 0) {
     const extraAnswered = f.transfers * PICKUP_TARGET - f.answered
@@ -58,6 +62,11 @@ export function score(t: TeamInput): Team {
     spa, baseline, pickup, coverage, active, overdue,
     signals, play: signals[0]?.play ?? null,
     reach: { sitdowns: reachSit, closings: reachClose, gci },
+    grow: {
+      sitdowns: f.sitdowns && t.ad_spend ? Math.round(GROW_STEP / (t.ad_spend / f.sitdowns)) : 0,
+      costPerSit: f.sitdowns && t.ad_spend ? Math.round(t.ad_spend / f.sitdowns) : 0,
+      nextPlan: t.plan === 'Solo' ? 'Growing Team' : t.plan === 'Growing Team' ? 'Complete' : null,
+    },
   }
 }
 

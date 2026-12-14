@@ -13,6 +13,7 @@ import math
 import sys
 
 PICKUP_TARGET = 0.8
+GROW_STEP = 1500  # extra monthly ad budget proposed in the Grow the budget play
 
 
 def rnd(x):
@@ -59,6 +60,8 @@ def score(t):
         signals.append(("coverage_low", "medium", "bench_activation"))
     if base_hist and spa > 0 and spa >= max(base_hist) * 1.1:
         signals.append(("record_month", "positive", "celebrate_ask"))
+    if health >= 75 and pickup >= 0.75 and baseline > 0 and spa >= baseline * 1.03 and t.get("plan") != "Complete":
+        signals.append(("ready_to_grow", "positive", "grow_budget"))
 
     extra_sit = 0
     gci = 0
@@ -68,8 +71,10 @@ def score(t):
         close_rate = f["closings"] / f["sitdowns"] if f["sitdowns"] else 0.15
         gci = rnd(extra_sit * close_rate * t["avg_commission"] / 100) * 100
 
+    grow_sit = rnd(GROW_STEP / (t.get("ad_spend", 0) / f["sitdowns"])) if f["sitdowns"] and t.get("ad_spend") else 0
+
     return {
-        "id": t["id"], "health": health, "label": label,
+        "id": t["id"], "health": health, "grow_sitdowns": grow_sit, "label": label,
         "spa": round(spa, 2), "pickup": round(pickup, 3), "coverage": round(coverage, 3),
         "signals": [s[0] for s in signals], "play": signals[0][2] if signals else None,
         "within_reach": {"sitdowns": extra_sit, "gci": gci},

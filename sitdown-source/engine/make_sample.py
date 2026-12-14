@@ -56,6 +56,9 @@ COMMITMENTS = {
     "canyon-edge": [("Walk Sofia through transfer alert settings", -2, False)],
 }
 
+PLANS = {"ridgeline": "Growing Team", "summit-peak": "Growing Team", "desert-sun": "Growing Team", "evergreen": "Growing Team",
+         "canyon-edge": "Growing Team", "coastal-key": "Growing Team"}
+
 BEST = {
     "harbor-pine": "Alicia Moreno answered a Saturday-morning AI transfer, met the sellers that afternoon and listed a $610K home the next week.",
     "ridgeline": "The team's best month on record: 103 sit-downs, with every agent holding at least two.",
@@ -144,6 +147,7 @@ def build(seed=7):
             "second_contact": second,
             "agent_count": n, "arr": arr, "renewal_in": renewal, "leader_touch": touch,
             "avg_commission": comm, "history": hist,
+            "plan": PLANS.get(tid, "Complete"), "ad_spend": max(3000, round(n * 380 / 500) * 500),
             "funnel": {k: funnel[k] for k in ("conversations", "transfers", "answered", "appts", "sitdowns", "closings")},
             "agents": agents,
             "commitments": [{"id": f"{tid}-c{j}", "text": t, "due": d, "done": dn}

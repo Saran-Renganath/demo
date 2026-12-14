@@ -27,6 +27,8 @@
     2.6,
     2.3
    ],
+   "plan": "Complete",
+   "ad_spend": 7000,
    "funnel": {
     "conversations": 641,
     "transfers": 151,
@@ -256,6 +258,8 @@
     2.6,
     2.5
    ],
+   "plan": "Growing Team",
+   "ad_spend": 4000,
    "funnel": {
     "conversations": 341,
     "transfers": 88,
@@ -409,6 +413,8 @@
     3.6,
     4.3
    ],
+   "plan": "Growing Team",
+   "ad_spend": 9000,
    "funnel": {
     "conversations": 884,
     "transfers": 226,
@@ -692,6 +698,8 @@
     3.1,
     3.0
    ],
+   "plan": "Complete",
+   "ad_spend": 5500,
    "funnel": {
     "conversations": 461,
     "transfers": 118,
@@ -885,6 +893,8 @@
     3.0,
     3.1
    ],
+   "plan": "Growing Team",
+   "ad_spend": 3500,
    "funnel": {
     "conversations": 312,
     "transfers": 73,
@@ -1011,6 +1021,8 @@
     2.9,
     2.8
    ],
+   "plan": "Complete",
+   "ad_spend": 7500,
    "funnel": {
     "conversations": 615,
     "transfers": 160,
@@ -1254,6 +1266,8 @@
     3.1,
     3.2
    ],
+   "plan": "Complete",
+   "ad_spend": 5000,
    "funnel": {
     "conversations": 445,
     "transfers": 104,
@@ -1420,6 +1434,8 @@
     2.4,
     2.6
    ],
+   "plan": "Growing Team",
+   "ad_spend": 3000,
    "funnel": {
     "conversations": 219,
     "transfers": 56,
@@ -1526,6 +1542,8 @@
     3.7,
     3.8
    ],
+   "plan": "Complete",
+   "ad_spend": 6000,
    "funnel": {
     "conversations": 513,
     "transfers": 131,
@@ -1729,6 +1747,8 @@
     2.2,
     2.0
    ],
+   "plan": "Growing Team",
+   "ad_spend": 4500,
    "funnel": {
     "conversations": 392,
     "transfers": 96,
@@ -1892,6 +1912,8 @@
     3.0,
     3.0
    ],
+   "plan": "Complete",
+   "ad_spend": 4000,
    "funnel": {
     "conversations": 335,
     "transfers": 81,
@@ -2028,6 +2050,8 @@
     3.3,
     3.5
    ],
+   "plan": "Growing Team",
+   "ad_spend": 8500,
    "funnel": {
     "conversations": 682,
     "transfers": 179,

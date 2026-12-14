@@ -11,7 +11,7 @@ export function Plays() {
   return (
     <>
       <div className="page-head">
-        <div><h1>Plays</h1><p>Six plays. Each one starts from a signal, sends one message and moves one number.</p></div>
+        <div><h1>Plays</h1><p>{PLAYS.length} plays: five that keep teams, two that grow them. Each starts from a signal, sends one message and moves one number.</p></div>
       </div>
       <div className="grid play-grid" data-tour="plays">
         {PLAYS.map(p => {

@@ -21,9 +21,11 @@ AI conversations → live transfers → transfers answered → appointments set 
 | This Week | The three teams that need the CSM, the promises due, the wins to share |
 | Book | Every strategic team on one table, sorted by who needs you |
 | Team | The handoff chain, the agents, the value review, the activity log |
-| Plays | Six plays, each tied to one signal, one message and one metric |
+| Plays | Seven plays: five keep teams, two grow them, each tied to one signal, one message and one metric |
 
-Out of scope on purpose: ad spend, website builds, support tickets, billing. Other teams own those. This tool does one thing: turn AI handoffs into sit-downs, and sit-downs into renewals.
+Out of scope on purpose: website builds, support tickets, billing. Ad budget only appears where it drives expansion: a Thriving team's cost per sit-down, and what more budget or the next plan should add. This tool does two things: turn AI handoffs into sit-downs, and turn teams that convert into teams that grow.
+
+Appointments booked come from the platform; whether a sit-down was held comes from the team's CRM. Agent rows match the lead activity teams see in Ylopo Stars, rolled up across the CSM's book. Plays point to Ylopo's own programs (Agent Quick Start, Master Lead Follow-Up with AI², Coaches Office Hours).
 
 ## The scoring engine
 
@@ -39,7 +41,7 @@ Health (0 to 100) is five parts, all things a CSM can move:
 
 75+ is **Thriving**, 55 to 74 is **Steady**, under 55 is **Needs you**.
 
-Signals: promise overdue, pickup under 65%, leader quiet 21+ days, renewal inside 60 days, coverage under 60%, record month. Each signal maps to one play.
+Signals: promise overdue, pickup under 65%, leader quiet 21+ days, renewal inside 60 days, coverage under 60%, record month, ready to grow (Thriving, 75%+ pickup, above the usual month, on a plan below Complete). Each signal maps to one play.
 
 ## Psychology in the interface
 

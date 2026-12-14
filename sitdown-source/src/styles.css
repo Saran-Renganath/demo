@@ -462,3 +462,12 @@ tr.star td{background:#FBF5EC}
   .modal-f .metric{flex-basis:100%;margin-right:0}
   .scrim{padding:12px}
 }
+.chain-src{margin-top:12px}
+.reach.grow{background:linear-gradient(120deg,#fff 40%,#EAF0F8);border-color:#D3DEEC}
+.reach.grow .big{color:var(--blue)}
+.grow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grow-item{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;background:#FCFDFF}
+.grow-n b{font-size:26px;font-weight:600;letter-spacing:-.03em;color:var(--blue);display:block;line-height:1.1}
+.grow-n span{font-size:12.5px;color:var(--muted)}
+.grow-item .btn{align-self:flex-start;margin-top:auto}
+@media (max-width:1000px){.grow-grid{grid-template-columns:minmax(0,1fr)}}

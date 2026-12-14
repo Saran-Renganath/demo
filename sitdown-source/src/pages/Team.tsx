@@ -26,6 +26,7 @@ export function Team({ id, tab = 'overview' }: { id: string; tab?: string }) {
             <span><Icon n="pin" s={14} /> {t.market || 'Market not set'}</span>
             <span>{t.agent_count} agents</span>
             <span>{money(t.arr)} a year</span>
+            {t.plan && <span>{t.plan} plan · {money(t.ad_spend || 0)}/mo in ads</span>}
             <span><Icon n="cal" s={14} /> Renews {fmt(inDays(t.renewal_in), { month: 'short', day: 'numeric', year: 'numeric' })}</span>
           </div>
           <div className="ahead-acts">
@@ -93,11 +94,21 @@ function Overview({ t, all }: { t: T; all: T[] }) {
                 </div>
               ))}
             </div>
+            <div className="chain-src small muted">Appointments booked come from the platform. Whether a sit-down was held comes from the team's CRM.</div>
             {hot && <div className="hot-note"><Icon n="spark" s={15} /><span>The biggest gap against the rest of your book is <b>{({ answered: 'answering live transfers', appts: 'booking appointments', sitdowns: 'appointments that actually happen' } as Record<string, string>)[hot]}</b>. That's the step to work on first.</span></div>}
           </div>
         </div>
 
-        {t.reach.sitdowns > 0 ? (
+        {t.signals.some(s => s.type === 'ready_to_grow') ? (
+          <div className="card reach grow" data-tour="reach">
+            <div>
+              <div className="eyebrow">Ready to grow</div>
+              <div className="big">+{t.grow.sitdowns} sit-downs a month</div>
+              <p>{first(t.leader.name)}'s team answers {pct(t.pickup)} of live transfers and beats its usual month. Each sit-down costs about <b>{money(t.grow.costPerSit)}</b> in ads today, so $1,500 more a month should add roughly {t.grow.sitdowns}.{t.grow.nextPlan ? <> The <b>{t.grow.nextPlan}</b> plan is the other route.</> : null}</p>
+            </div>
+            <button className="btn primary" onClick={() => open(<PlayModal t={t} playId="grow_budget" signal={t.signals.find(s => s.type === 'ready_to_grow')} />, true)}><Icon n="trend" s={15} /> Grow the budget</button>
+          </div>
+        ) : t.reach.sitdowns > 0 ? (
           <div className="card reach" data-tour="reach">
             <div>
               <div className="eyebrow">Within reach</div>
@@ -191,6 +202,7 @@ function Agents({ t }: { t: T }) {
           <div className="acts"><button className="btn sm accent" onClick={() => open(<PlayModal t={t} playId="pickup_sprint" signal={t.signals.find(s => s.type === 'pickup_low')} />, true)}><Icon n="phone" s={14} /> Plan the pickup sprint</button></div>
         </div>
       </div>
+      <p className="small muted mt8">Agent rows are the same lead activity teams see in Ylopo Stars. Sit-Down rolls them up across your whole book, so you know which team to coach first.</p>
       <div className="card mt table-card" data-tour="agents">
         <table>
           <thead><tr><th>Agent</th><th className="hm">Live transfers</th><th>Answered</th><th>Sit-downs</th><th className="hm">Closings</th></tr></thead>
