@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Property launch room</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="art/launch-bell.webp">
 <style>
 /* Layout idea: portfolio strip on top, property list on the left, one property's launch (plan, AI readiness, gate) on the right. */
 :root{
@@ -706,10 +707,128 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   #detail .tabs::-webkit-scrollbar{display:none}
   #detail .tab{white-space:nowrap;flex:none}
 }
+
+/* ===== Funky skin (Dec 27, 2026): one world per tool, 3D words, a character, and a glass bar that switches views. The engine above is unchanged. ===== */
+html{background:var(--page)}
+body.k2{background:var(--page);font-family:"Figtree",system-ui,sans-serif;font-size:16px;letter-spacing:0;padding-bottom:0}
+.k2{--body:"Figtree",system-ui,sans-serif;--shadow:0 1px 0 rgba(0,0,0,.02),0 14px 34px -18px var(--deep);--shadow-lg:0 24px 60px -24px var(--deep);--serif:var(--display)}
+.k2 [hidden]{display:none!important}.shr{display:none}.k2 .tour-btn span.shr{display:none}
+.k2 .app{display:block}.k2 .side{display:none}.k2 .shell{display:block}
+.k2 h1,.k2 h2,.k2 h3,.k2 .kpi .v,.k2 .mm-cl,.k2 .mm-bh,.k2 .offer h2{font-family:var(--display);letter-spacing:var(--trk,-.01em)}
+.k2 .wrap{max-width:none;padding:0;display:block;gap:0}
+.view{display:none}.view.on{display:block}
+.body-w{max-width:calc(1360px + 6vw);margin:0 auto;padding:0 max(3vw,20px)}
+/* top bar */
+.k2 .topbar{position:sticky;top:0;z-index:30;min-height:72px;padding:10px max(3vw,20px);background:color-mix(in srgb,var(--w2) 95%,transparent);border:0;color:var(--wt);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);flex-wrap:nowrap}
+.k2 .logo{display:flex;align-items:center;gap:11px;font:800 18px/1.1 var(--display);letter-spacing:var(--trk,-.01em);white-space:nowrap;border:0;background:none;color:inherit;padding:0;cursor:pointer}
+.k2 .logo img{height:38px;width:38px;object-fit:contain}
+.k2 .crumbs{display:none}
+.k2 .top-actions{gap:20px;flex-wrap:nowrap;width:auto;display:flex}
+.k2 .top-actions .tour-btn{border:0;background:none;box-shadow:none;color:inherit;font-weight:700;font-size:16px;padding:8px 0;min-height:44px;width:auto;height:auto;border-radius:6px;text-decoration:underline;text-decoration-color:var(--pop);text-decoration-thickness:3px;text-underline-offset:7px}.k2 .tour-btn svg{display:none}.k2 .tour-btn>span{display:inline}
+.k2 .top-actions .tag{border:0;background:none;box-shadow:none;color:inherit;opacity:.85;padding:0;font-size:14.5px}.k2 #modeTag::before{display:none}
+.k2 .btn{font-weight:700;font-size:15px;min-height:42px;padding:8px 18px;border:0;background:var(--bg2);color:var(--ink);box-shadow:none;border-radius:99px}.k2 .btn:hover{background:color-mix(in srgb,var(--pop) 34%,var(--bg2))}
+.k2 .btn.sm{min-height:36px;padding:6px 14px;font-size:14px}.k2 .btn.primary{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.k2 #openOwn,.k2 #pilotBtn,.go{display:inline-flex;align-items:center;gap:14px;flex-direction:row-reverse;min-height:52px;height:auto;width:auto;padding:6px 6px 6px 22px;border:0;border-radius:99px;background:var(--btn);color:var(--btn-t);font:700 16px/1 "Figtree",system-ui,sans-serif;white-space:nowrap;cursor:pointer;text-decoration:none}
+.k2 .go{flex-direction:row;padding:6px 6px 6px 22px}.k2 .btn .cta-ic,.go i{width:40px;height:40px;margin:0;border-radius:50%;background:var(--ic);color:var(--ic-t);display:grid;place-items:center;flex:none;overflow:hidden}
+.k2 .cta-ic svg,.go svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.go:hover svg,.k2 .btn:hover .cta-ic svg{transform:translateX(4px)}.k2 .btn:hover .cta-ic{transform:none}
+.k2 #openOwn:hover,.k2 #pilotBtn:hover{background:var(--btn)}
+.lnk{border:0;background:none;color:inherit;font:700 16px/1 "Figtree",system-ui,sans-serif;padding:14px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--pop);text-decoration-thickness:3px;text-underline-offset:7px}
+.k2 .sr-cap{color:inherit;opacity:.8;right:8px!important;font-size:12px}.k2 .top-actions .sr-own{flex-direction:column;align-items:flex-end}.k2 .topbar{padding-bottom:22px}
+.k2 #openOwn::after{top:calc(100% + 26px);color:var(--ink);font-weight:500;background:var(--surface);white-space:normal;text-align:left;line-height:1.45}
+.k2 .sr-clear{color:inherit;background:transparent;text-decoration:underline;padding:0}
+/* world */
+.world{position:relative;isolation:isolate;overflow:hidden;color:var(--wt);background:var(--sky)}
+.world.hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:0;min-height:max(600px,calc(100svh - 84px));max-height:1040px;padding:0;align-items:stretch}
+.intro{display:flex;justify-content:space-between;gap:30px;padding:26px max(3vw,20px) 0;position:relative;z-index:4}
+.k2 .intro h1{font-size:clamp(30px,3.5vw,54px);line-height:1.02;font-weight:var(--hw,900);max-width:13em;margin:0 0 20px;color:var(--wt);text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
+.by{text-align:right;font-weight:600;font-size:16px;line-height:1.4;max-width:24em}.k2 .by .eyebrow,.k2 .top.hero .eyebrow{font:inherit;color:inherit;margin:0;letter-spacing:0}.k2 .eyebrow::before{display:none!important}.by .co-line{justify-content:flex-end}
+.words{--h:min(27svh,250px,calc((95vw - var(--cw)*var(--slot,.86))/var(--rs)));--cw:min(27vw,42svh,400px);display:flex;align-items:center;justify-content:center;position:relative;z-index:3;padding:0 2vw}
+.words .w{display:block;width:auto;flex:none;height:var(--h);filter:drop-shadow(0 16px 14px var(--sh));animation:pop .8s cubic-bezier(.2,1.5,.4,1) both}.words .w2{animation-delay:.12s}
+@keyframes pop{from{transform:translateY(60px) scale(.7);opacity:0}}
+.words .char{flex:none;width:calc(var(--cw)*var(--slot,.86));align-self:stretch;position:relative;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.words .char img{position:absolute;left:50%;bottom:8px;width:auto;max-width:var(--cw);height:auto;max-height:calc(100% + 60px);translate:-50% 0;filter:drop-shadow(0 22px 18px var(--sh));animation:bob 5s ease-in-out infinite}
+.words .char.hop img{animation:hop .7s cubic-bezier(.3,.7,.3,1)}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-1.4deg)}}@keyframes hop{30%{transform:translateY(-52px) rotate(-7deg) scale(.97,1.05)}62%{transform:translateY(0) rotate(4deg) scale(1.07,.93)}82%{transform:translateY(-10px)}}
+.deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.deco>*{position:absolute}
+.ground{position:absolute;z-index:0;left:-8%;right:-8%;bottom:0;height:35%;background:var(--ground);border-radius:50% 50% 0 0/46% 46% 0 0}
+.k2 .kpis{position:relative;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 max(3vw,20px) 112px;color:var(--gt)}
+.k2 .kpi{background:none;box-shadow:none;border:0;border-radius:0;padding:0 24px;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;border-left:2px solid color-mix(in srgb,var(--gt) 24%,transparent)}.k2 .kpi:first-child{padding-left:0;border:0}
+.k2 .kpi .v{font-size:clamp(34px,4.2vw,62px);font-weight:var(--hw,900);line-height:.95;color:inherit}.k2 .kpi .l{color:inherit;font-size:15.5px;font-weight:600;line-height:1.3;min-height:0;max-width:15em}.k2 .kpi.alert .l::before{display:none}.k2 .kpi.alert .v{color:var(--hot)}
+.about{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px 6vw;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
+.about h2{font-size:clamp(34px,4.4vw,62px);line-height:1;font-weight:var(--hw,900);margin:0;color:var(--ink);text-wrap:balance}
+.k2 .about .lede{font-size:20px;line-height:1.55;color:var(--ink);max-width:60ch;margin:0 0 16px}.k2 .hero-side{font-size:17px;color:var(--muted);max-width:60ch;margin:0}
+/* inner view header */
+.head{padding:34px max(3vw,20px) 96px}.head .in{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.k2 .head h1{font-size:clamp(38px,5.4vw,78px);line-height:.98;font-weight:var(--hw,900);margin:0;color:var(--wt);text-wrap:balance}.head p{font-size:18px;font-weight:500;max-width:52ch;margin:14px 0 0;line-height:1.5}
+.head img.mini{height:clamp(120px,15vw,190px);width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 16px 14px var(--sh));margin-bottom:-34px;animation:bob 5s ease-in-out infinite}
+.view:not([data-view=overview])>.body-w{margin-top:-62px;position:relative;z-index:5;padding-bottom:150px;display:flex;flex-direction:column;gap:22px}
+/* panels: one real panel, rules instead of tiles */
+.k2 .panel{background:var(--surface);border-radius:26px;box-shadow:var(--shadow-lg);padding:clamp(20px,2.4vw,34px);color:var(--ink)}
+.k2 .panel h2{font-size:clamp(22px,2vw,28px);font-weight:var(--hw2,800);line-height:1.1}.k2 .panel h3{font-size:18px;font-weight:var(--hw2,800)}
+.k2 .main{gap:22px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.k2 .main.split{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.k2 .detail{top:104px}
+.k2 th{text-transform:none;letter-spacing:0;font-size:14px;font-weight:700;color:var(--muted);padding:10px 10px 12px}.k2 td{font-size:15.5px;padding:13px 10px;border-color:var(--line)}.k2 .acct{font-weight:700}.k2 .acct small{font-size:14px}
+.k2 #rows tr[aria-selected=true] td{background:color-mix(in srgb,var(--pop) 30%,var(--surface))}.k2 #rows tr[aria-selected=true] td:first-child{box-shadow:none;border-radius:14px 0 0 14px}.k2 #rows tr[aria-selected=true] td:last-child{border-radius:0 14px 14px 0}.k2 #rows tr:hover td{background:color-mix(in srgb,var(--pop) 14%,var(--surface))}.k2 #rows tr[aria-selected=true]:hover td{background:color-mix(in srgb,var(--pop) 30%,var(--surface))}
+.k2 .bar i{height:10px;border-radius:9px;background:var(--bg2)}.k2 .bar b{border-radius:9px}
+.k2 .pill{font-size:13.5px;font-weight:700;padding:4px 11px}
+.k2 .chips{gap:2px;background:var(--bg2);padding:4px;border-radius:99px}.k2 .chip{border:0;font-size:14.5px;font-weight:700;min-height:38px;padding:6px 15px;color:var(--ink)}.k2 .chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.k2 .facts{gap:0;border-top:1px solid var(--line)}.k2 .fact,.k2 .fact.ok,.k2 .fact.bad{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:14px 14px 14px 0}.k2 .fact:nth-child(even){border-left:1px solid var(--line);padding-left:16px}
+.k2 .fact .v{font:800 22px/1.15 var(--display);letter-spacing:var(--trk,-.01em)}.k2 .fact .l{font-size:14px;margin-top:3px}
+.k2 .play{border:0;padding:0}.k2 .play h3{font-size:21px}.k2 .eyebrow{color:var(--muted)}
+.k2 ol.steps li{grid-template-columns:58px 1fr;font-size:15.5px}.k2 ol.steps .when{font-size:14px;color:var(--muted);font-weight:700}
+.k2 .draft{background:var(--bg2);border:0;border-radius:20px 20px 20px 5px;padding:18px 20px;font-size:15.5px;line-height:1.55}
+.k2 .small{font-size:14px}.k2 .hint{font-size:14.5px;background:var(--bg2);border-radius:14px;padding:12px 16px}
+.k2 .list{gap:0;background:var(--surface);border-radius:26px;box-shadow:var(--shadow-lg);padding:10px}.k2 .item{box-shadow:none;border-radius:18px;background:none;padding:15px 14px;color:var(--ink)}.k2 .item+.item{margin-top:2px}.k2 .item:hover{background:color-mix(in srgb,var(--pop) 14%,var(--surface))}.k2 .item[aria-pressed=true]{box-shadow:none;background:color-mix(in srgb,var(--pop) 32%,var(--surface))}.k2 .item-name{font:800 18px/1.15 var(--display);letter-spacing:var(--trk,-.01em)}.k2 .item-meta{font-size:13.5px;color:var(--ink);opacity:.8}
+.k2 .segs i{height:9px;border-radius:9px}
+.k2 .list-head{color:var(--wt);margin-bottom:12px}.k2 .list-head h2{color:var(--wt)}.k2 .list-head .field{color:var(--wt)}
+.k2 .tabs{gap:2px;border:0;background:var(--bg2);padding:4px;border-radius:26px;flex-wrap:wrap;width:fit-content;max-width:100%}.k2 .tab{font-size:14.5px;font-weight:700;border:0;margin:0;min-height:40px;padding:6px 15px;color:var(--ink);white-space:nowrap;flex:none}.k2 .tab[aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+.k2 .field{font-size:14px;font-weight:600}.k2 .field input,.k2 .field select,.k2 .own-table input,.k2 .own-table select,.k2 .own-csv textarea,.k2 .linkrow input,.k2 input.pct,.k2 select.inline{background:var(--bg2);border:2px solid transparent;border-radius:12px;font-size:16px;color:var(--ink);min-height:44px}.k2 .field input:focus,.k2 .own-table input:focus{border-color:var(--accent);outline:0}
+.k2 .own,.k2 .custom{border:0}.k2 .own-table{min-width:960px}
+/* the map */
+.k2 .mm-br,.k2 .mm-center{border-radius:22px;background:var(--bg2);box-shadow:none}.k2 .mm-center{box-shadow:0 0 0 7px color-mix(in srgb,var(--pop) 30%,transparent)}.k2 .mm-center:not(.late):not(.warn):not(.ok):not(.ghost){background:var(--surface);border-color:var(--pop)}
+.k2 .mm-ce{text-transform:none;letter-spacing:0;font-size:14px}.k2 .mm-cl{font-weight:var(--hw,900);font-size:25px;line-height:1.05}.k2 .mm-leaf{font-size:15px}.k2 .mm-s,.k2 .mm-cs{font-size:14px}.k2 .mm-bh{font-size:17px}.k2 .mm-line{stroke-width:3;opacity:.95}.k2 .mm-line.faint{stroke-width:2}
+.k2 .mm-first{box-shadow:0 0 0 3px var(--pop)}.k2 .mm-br.ghost,.k2 .mm-center.ghost{background:none;box-shadow:none}
+.k2 .offer{background:var(--surface);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:30px 5vw;padding:clamp(26px,4vw,60px)}.k2 .offer h2{font-size:clamp(32px,4vw,56px);line-height:1}.k2 .offer p{font-size:18px;line-height:1.6}.k2 .offer .muted{color:var(--ink);margin-top:18px}.k2 .offer a:not(.btn){color:var(--ink);text-decoration-color:var(--pop);text-decoration-thickness:3px;text-underline-offset:5px}
+.k2 .foot-note{font-size:14px;max-width:80ch;margin:0 auto;padding:0 20px 130px;color:var(--muted)}.k2 .foot-note a{color:inherit}
+.view:not([data-view=overview]) .foot-note{padding:0}
+/* tour card */
+.k2 .kt-ch .kt-lbl{text-transform:none;letter-spacing:0;font-size:14px}.k2 .kt-t{font-family:var(--display);font-size:23px;letter-spacing:var(--trk,-.01em)}.k2 .kt-b{font-size:16px}.k2 .kt-card{border-radius:24px;z-index:9001}.k2 .kt-btn{font-size:15px;min-height:42px}.k2 .kt-btn.pri{box-shadow:none}.k2 .kt-bar i.done,.k2 .kt-bar i b{background:var(--hot)}.k2 .kt-spot{box-shadow:0 0 0 4px var(--pop),0 0 0 200vmax rgba(8,8,16,.62)}.k2 .kt-spot.center{box-shadow:0 0 0 200vmax rgba(8,8,16,.45)}
+/* glass bar */
+.dock{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);transition:opacity .25s,visibility .25s}.kt-on .dock{opacity:0;visibility:hidden}
+.dock nav{display:flex;gap:4px;position:relative;isolation:isolate;border-radius:99px;padding:6px;background:var(--dk);box-shadow:0 20px 40px -10px var(--deep),0 2px 6px rgba(0,0,0,.2)}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.dock nav{background:color-mix(in srgb,var(--dk) 58%,transparent);-webkit-backdrop-filter:blur(9px) saturate(1.9) brightness(.82);backdrop-filter:blur(9px) saturate(1.9) brightness(.82)}}
+.dock nav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 14%,transparent 84%,rgba(255,255,255,.14)),radial-gradient(60% 46% at 50% 108%,rgba(255,255,255,.34),transparent);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.38),inset 0 -2px 1.5px rgba(255,255,255,.78),inset 2px 0 2px -1px rgba(255,255,255,.7),inset -2px 0 2px -1px rgba(255,255,255,.7),inset 0 -12px 16px -12px rgba(255,255,255,.45)}
+.dock button{position:relative;z-index:2;border:0;background:none;border-radius:99px;min-height:48px;padding:0 18px;display:flex;align-items:center;gap:8px;font:700 15.5px/1.1 "Figtree",system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:nowrap;cursor:pointer}
+.dock button.on{color:var(--dkt);text-shadow:none}.dock svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#blob{position:absolute;z-index:1;top:6px;bottom:6px;left:0;width:90px;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--pop) 62%,#fff),var(--pop) 60%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -5px 9px -4px rgba(0,0,0,.3),0 4px 12px -2px rgba(0,0,0,.45);transition:transform .7s cubic-bezier(.3,1.4,.4,1),width .7s cubic-bezier(.3,1.4,.4,1)}
+/* narrow windows keep the desktop layout */
+@media(max-width:960px){.k2 .main.split{grid-template-columns:minmax(210px,.8fr) minmax(0,1.6fr)}.k2 .top-actions #modeTag{display:none}.k2 .detail{position:static}.k2 .intro h1{font-size:29px}.k2 .kpi{padding:0 14px}.k2 .kpi .l{font-size:14px}.k2 .topbar .top-actions{width:auto;justify-content:flex-end}}
+@media(min-width:641px) and (max-width:960px){.k2 .top-actions #tourBtn{display:inline-flex}.k2 .topbar .tour-btn .lng{display:none}.k2 .topbar .tour-btn span.shr{display:inline}}
+@media(max-width:860px){.k2 .main:not(.split){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.k2 .main,.k2 .main.split{grid-template-columns:minmax(0,1fr)}
+.k2 .topbar{padding:10px 14px 24px;min-height:60px;gap:8px}.k2 .logo{font-size:16px;gap:8px;white-space:normal;text-align:left}.k2 .logo img{width:32px;height:32px}.k2 .top-actions{gap:12px}.k2 .top-actions .tour-btn{font-size:15px}
+.k2 #openOwn{min-height:46px;padding:4px 4px 4px 15px;font-size:15px;gap:9px}.k2 #openOwn .cta-ic{width:38px;height:38px}.k2 .lng{display:none}.k2 .topbar .tour-btn span.shr,.k2 .topbar .shr{display:inline}.k2 .sr-cap{font-size:11.5px;position:absolute!important}
+.world.hero{min-height:max(640px,calc(100svh - 80px))}.intro{padding:14px 18px 0}.k2 .intro h1{font-size:31px!important;margin-bottom:12px}.by{display:none}
+.words{--cw:min(54vw,27svh);flex-direction:column;justify-content:center;gap:2px;padding:0 4vw;align-content:center}.words .w{height:min(12.4svh,calc(91vw/var(--r)))}.acts{gap:6px 18px;flex-wrap:nowrap}.k2 .go{padding-left:18px;gap:11px;min-height:50px}.go i{width:38px!important;height:38px!important}.words .char{order:3;width:var(--cw);height:min(21svh,46vw);align-self:center;margin-top:0}.words .char img{height:min(23.5svh,52vw);max-height:none;bottom:-1.2svh}
+.ground{height:40%}
+.k2 .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0;padding:0 18px 92px}.k2 .kpi,.k2 .kpi:first-child{padding:0 14px;gap:3px}.k2 .kpi:nth-child(odd){padding-left:0;border:0}.k2 .kpi .v{font-size:30px!important}.k2 .kpi .l{font-size:14px;line-height:1.2}
+.about{grid-template-columns:minmax(0,1fr)}.k2 .about .lede{font-size:18px}
+.head{padding:20px 18px 84px}.head img.mini{height:104px}.head p{font-size:16.5px}.body-w{padding-inline:12px}
+.k2 .offer{grid-template-columns:minmax(0,1fr)}.k2 .panel{border-radius:22px;padding:18px}
+.k2 #rows tr[aria-selected=true]{background:color-mix(in srgb,var(--pop) 32%,var(--surface));box-shadow:none}.k2 #rows tr[aria-selected=true] td,.k2 #rows tr:hover td{background:transparent!important}.k2 #rows td:nth-child(n+3)::before{text-transform:none;letter-spacing:0;font-size:13px}
+.k2 .own-bar .btn{flex:1 1 45%}.k2 .tabs{flex-wrap:wrap;overflow:visible}.k2 .tab{padding:6px 12px}
+.dock{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none}.dock nav{border-radius:27px;gap:0}.dock button{flex:1;flex-direction:column;justify-content:center;gap:3px;font-size:13px;padding:0;min-height:54px;border-radius:21px}#blob{border-radius:21px}
+}
+@media(min-width:641px) and (max-height:740px){.world.hero{min-height:max(500px,calc(100svh - 84px))}.intro{padding-top:14px}.k2 .intro h1{font-size:32px;margin-bottom:10px}.k2 .kpi .v{font-size:40px!important}.k2 .kpi .l{font-size:14.5px;max-width:19em}.k2 .kpis{padding-bottom:92px}.ground{height:41%}.words{--cw:min(27vw,36svh,400px)}}
+@media(prefers-reduced-motion:reduce){.words *,.head img.mini,#blob,.deco *{animation:none!important;transition:none!important}}
+
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#efe3ca;--page:#e8d8b8;--surface:#fffaf0;--bg2:#f3e8d0;--ink:#2a2c1b;--muted:#64654c;--line:#e2d5b8;--pop:#FFD21F;--crit:#a8321a;--crit-bg:#fbe3d6;--warn:#7d5a00;--warn-bg:#fdeeb4;--ok:#3f6b2a;--ok-bg:#e3eed2;--accent:#43462B;--on-accent:#fff;--display:"Figtree","Figtree",system-ui,sans-serif;--w2:#4d5134;--sky:radial-gradient(70% 80% at 50% 25%,#858a59,#43462b 82%);--ground:linear-gradient(#f0e2c5,#d8c3a0);--wt:#fbf3e2;--gt:#2e3020;--hot:#a8401a;--sh:rgba(30,30,15,.42);--deep:rgba(46,48,32,.5);--dk:#33361f;--dkt:#2e3020;--btn:#ffd21f;--btn-t:#2e3020;--ic:#2e3020;--ic-t:#ffd21f;--trk:-.025em}
+@media (prefers-color-scheme:dark){:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#efe3ca;--page:#e8d8b8;--surface:#fffaf0;--bg2:#f3e8d0;--ink:#2a2c1b;--muted:#64654c;--line:#e2d5b8;--pop:#FFD21F;--crit:#a8321a;--crit-bg:#fbe3d6;--warn:#7d5a00;--warn-bg:#fdeeb4;--ok:#3f6b2a;--ok-bg:#e3eed2;--accent:#43462B;--on-accent:#fff;--display:"Figtree","Figtree",system-ui,sans-serif;--w2:#4d5134;--sky:radial-gradient(70% 80% at 50% 25%,#858a59,#43462b 82%);--ground:linear-gradient(#f0e2c5,#d8c3a0);--wt:#fbf3e2;--gt:#2e3020;--hot:#a8401a;--sh:rgba(30,30,15,.42);--deep:rgba(46,48,32,.5);--dk:#33361f;--dkt:#2e3020;--btn:#ffd21f;--btn-t:#2e3020;--ic:#2e3020;--ic-t:#ffd21f;--trk:-.025em}}
+
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-</head>
-<body>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin></head>
+<body class="k2">
 <div class="app">
   <aside class="side" aria-label="Product navigation">
     <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="currentColor"/><path d="M8 6.5v11M8 12l7.5-5.5M8 12l7.5 5.5" stroke="var(--side-bg)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Keel</span><small>Concept</small></div>
@@ -725,22 +844,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="side-foot"><span class="av">SR</span><div><b>Saran Renganath</b><small>Your CSM</small></div></div>
   </aside>
   <div class="shell">
-    <header class="topbar">
-      <div class="crumbs"><span id="crumbCo">Your company</span><i>/</i><span>Customer Success</span><i>/</i><b>Launch room</b></div>
-      <div class="top-actions">
+    <header class="topbar"><button class="logo" type="button" data-go="overview"><img src="art/launch-bell.webp" alt="">Property launch room</button><div class="crumbs"><span id="crumbCo">Your company</span><i>/</i><span>Customer Success</span><i>/</i><b>Launch room</b></div><div class="top-actions">
       <button class="btn tour-btn" id="tourBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Take the tour</span></button> <span class="tag" id="modeTag">Concept, sample data</span>
       <button class="btn primary" id="openOwn" type="button">Try with your data</button>
       <button class="btn" id="openCustom" type="button">Customize</button>
-    </div>
-    </header>
+    </div></header>
 <main class="wrap" id="main">
-  <header class="top hero">
-    <div class="hero-art"><button type="button" class="hero-toggle" id="heroToggle" aria-label="Pull it down to open the map"><span class="hero-knob"><span class="hero-knob-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></span></span></button><span class="hero-hint"><b>Pull it down</b> to see how the call is made</span></div>
-    <div class="hero-rule" aria-hidden="true"></div>
-    <div class="hero-copy"><div class="eyebrow" id="eyebrow">Concept for your customer success team</div><h1>Property launch room</h1><div class="hero-cols"><p class="lede" id="lede"></p><p class="hero-side">A working concept by Saran Renganath. Sample data until you add yours, and every step and gate can be changed to match how you launch.</p></div></div>
+<section class="view on" data-view="overview">
+  <header class="top hero world"><div class="deco" aria-hidden="true"><img src="art/launch-cloud1.webp" alt="" style="left:3%;top:30%;width:26%;opacity:.13"><img src="art/launch-cloud1.webp" alt="" style="right:-5%;top:20%;width:31%;opacity:.13"><div class="ground"></div></div>
+    <div class="intro"><div><h1>Will every hotel open on day seven?</h1><div class="acts"><button class="go" type="button" data-go="list">See the launches<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button><button class="lnk" type="button" data-go="map">How it decides</button></div></div><div class="by"><div class="eyebrow" id="eyebrow">Concept for your customer success team</div>by Saran Renganath</div></div>
+    <div class="words" style="--rs:4.925"><img class="w w1" style="--r:1.846" src="art/launch-w-go.webp" alt="Go"><button class="char" type="button" aria-label="A smiling reception bell. Tap to make it jump"><img src="art/launch-bell.webp" alt=""></button><img class="w w2" style="--r:3.079" src="art/launch-w-live.webp" alt="Live"></div>
+    <section class="kpis" aria-label="Portfolio summary">
+    <div class="kpi"><div class="v num" id="kRooms">0</div><div class="l">rooms going live across this rollout</div></div>
+    <div class="kpi"><div class="v num" id="kTrack">0</div><div class="l" id="kTrackL">properties on track for day 7</div></div>
+    <div class="kpi alert"><div class="v num" id="kSlip">0</div><div class="l">launches slipping or at risk</div></div>
+    <div class="kpi"><div class="v num" id="kReady">0</div><div class="l">average AI readiness, out of 100</div></div>
+  </section>
   </header>
-
-  <section class="panel custom" id="custom" aria-label="Customize this page">
+  <div class="body-w"><section class="panel custom" id="custom" aria-label="Customize this page">
     <div>
       <h2>Customize before sending</h2>
       <p class="muted small">Only you see this panel. The link you copy opens the page without it. Links work once this page is hosted on your own address. Changes you make on the process map travel with the link.</p>
@@ -756,39 +877,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <button class="btn primary" id="copyLink" type="button">Copy link</button>
       <button class="btn" id="closeCustom" type="button">Close</button>
     </div>
-  </section>
-
-  <section class="panel own" id="own" aria-label="Use your own data"></section>
-
-  <div class="flow-step" aria-hidden="true"><span>01</span>The picture</div>
-  <section class="kpis" aria-label="Portfolio summary">
-    <div class="kpi"><div class="v num" id="kRooms">0</div><div class="l">rooms going live across this rollout</div></div>
-    <div class="kpi"><div class="v num" id="kTrack">0</div><div class="l" id="kTrackL">properties on track for day 7</div></div>
-    <div class="kpi alert"><div class="v num" id="kSlip">0</div><div class="l">launches slipping or at risk</div></div>
-    <div class="kpi"><div class="v num" id="kReady">0</div><div class="l">average AI readiness, out of 100</div></div>
-  </section>
-
-  <div class="flow-step" aria-hidden="true"><span>02</span>Each launch and its go-live call</div>
-  <div class="main">
+  </section><div class="about"><h2>Property launch room</h2><div><p class="lede" id="lede"></p><p class="hero-side">A working concept by Saran Renganath. Sample data until you add yours, and every step and gate can be changed to match how you launch.</p></div></div></div>
+  <p class="foot-note">Keel is a concept built by Saran Renganath. <a href="https://saranrenganath.com">saranrenganath.com</a>. Every figure on this page is sample data unless you load your own. The page counts visits and clicks without cookies; anything you type is never sent.</p>
+</section>
+<section class="view" data-view="list"><div class="world head"><div class="in"><div><h1>Every launch on one screen</h1><p>Pick a hotel to see its plan, how ready the AI is and what stands between it and go-live.</p></div><img class="mini" src="art/launch-bell.webp" alt=""></div></div><div class="body-w"><div class="main split">
     <section aria-label="Properties in launch">
       <div class="list" id="list"></div>
     </section>
     <section class="panel detail" id="detail" aria-live="polite"></section>
-  </div>
-
-  <div class="flow-step" aria-hidden="true"><span>03</span>Make it real</div>
-  <section class="panel offer">
+  </div></div></section>
+<section class="view" data-view="data"><div class="world head"><div class="in"><div><h1>Try it with your own hotels</h1><p>Type in a few rows or paste a CSV. It stays in this browser tab.</p></div><img class="mini" src="art/launch-bell.webp" alt=""></div></div><div class="body-w"><section class="panel own" id="own" aria-label="Use your own data"></section></div></section>
+<section class="view" data-view="pilot"><div class="world head"><div class="in"><div><h1>Let’s run one for real</h1><p>Thirty days, one customer problem, and a target we agree on day one.</p></div><img class="mini" src="art/launch-bell.webp" alt=""></div></div><div class="body-w"><section class="panel offer">
     <div>
       <h2 id="offerTitle">A 30-day pilot on your real customers</h2>
       <p class="muted" id="offerText"></p>
     </div>
     <div class="pilot-cta"><a class="btn primary" id="pilotBtn" href="mailto:customersuccess@saranrenganath.com?subject=pilot">Start a pilot</a><p><strong>Saran Renganath</strong><br><a href="mailto:customersuccess@saranrenganath.com">customersuccess@saranrenganath.com</a></p></div>
-  </section>
-<p class="foot-note">Keel is a concept built by Saran Renganath. Every figure on this page is sample data unless you load your own. The page counts visits and clicks without cookies; anything you type is never sent.</p>
+  </section></div></section>
 </main>
   </div>
 </div>
-
+<div class="dock"><nav id="dock" aria-label="Views"><span id="blob"></span><button type="button" data-go="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Overview</button><button type="button" data-go="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Launches</button><button type="button" data-go="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 8.500L12 4l4.500 4.500M5 19h14"/></svg>Your data</button><button type="button" data-go="pilot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Pilot</button></nav></div>
 <script>
 /* Anything a visitor typed lives only in this tab and is wiped on every load, so a refresh removes it. */
 (function(){[window.sessionStorage,window.localStorage].forEach(function(st){try{var ks=[];for(var i=0;i<st.length;i++){var k=st.key(i);if(k&&k.indexOf("sr_")===0)ks.push(k)}ks.forEach(function(k){st.removeItem(k)})}catch(e){}})})();
@@ -859,7 +968,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function procChanged(){PS.save(procNow());render()}
   var justReset=false;
   function procReset(){var s=sanProc(PS.reset());TASKS=s.tasks;TH=s.th;PLEN=s.len;justReset=true;render();justReset=false;setTimeout(function(){render()},1600)}
-  var cfg={co:"",to:"",cw:"properties",c:"#0F372B",view:false};
+  var cfg={co:"",to:"",cw:"properties",c:"#43462B",view:false};
   try{
     var q=new URLSearchParams(location.search);
     if(q.get("co"))cfg.co=q.get("co").slice(0,60);
@@ -1523,7 +1632,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     document.title=cfg.co?("Property launch room for "+cfg.co):"Property launch room";
     showEdit();
   }
-  function ledeText(){return (cfg.to?cfg.to+", this":"This")+" is how I would run a "+(LEN()===7?"seven":LEN())+"-day go-live for a hotel group on "+(cfg.co?cfg.co:"your platform")+". Pull the switch to see how each go-live call is made, then change any step to match your process. The plan, the AI readiness score and the go-live gate follow."}
+  function ledeText(){return (cfg.to?cfg.to+", this":"This")+" is how I would run a "+(LEN()===7?"seven":LEN())+"-day go-live for a hotel group on "+(cfg.co?cfg.co:"your platform")+". Open the map to see how each go-live call is made, then change any step to match your process. The plan, the AI readiness score and the go-live gate follow."}
   function applyLede(){$("lede").textContent=ledeText()}
   function editMode(){var e=false;try{e=location.hash==="#edit"||new URLSearchParams(location.search).get("edit")==="1"}catch(x){}return e}
   function showEdit(){var on=editMode();try{document.documentElement.classList.toggle("edit-on",on)}catch(e){}$("openCustom").style.display=on?"":"none";if(!on)$("custom").classList.remove("open")}
@@ -1589,6 +1698,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
   var reduce=false;try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   function goTo(el,done){
+    if(el===own&&window.__view){window.scrollTo(0,0);if(done)done();return}
     var bar=document.querySelector(".topbar"),off=(bar?bar.getBoundingClientRect().height:0)+20;
     var s0=window.scrollY||window.pageYOffset,y=Math.max(0,el.getBoundingClientRect().top+s0-off),d=y-s0;
     if(reduce||Math.abs(d)<6){window.scrollTo(0,y);if(done)done();return}
@@ -1742,18 +1852,18 @@ window.KEEL_STORY=function(K){
     return "On track, with AI readiness at "+x.r+" out of 100. Keel still shows it, so you can spend the week on the launches that need you.";}
   return [
     introStep(K,"One hotel, seven days to go live","one hotel whose launch is quietly slipping, and shows how Keel catches it before the GM does."),
-    {el:function(){return K.$(".kpis")},ch:"01 · The picture",t:function(){var n=K.txt("kSlip");return n+" launch"+(n==="1"?"":"es")+" need you today"},
+    {el:function(){return K.$(".kpis")},ch:"The picture",t:function(){var n=K.txt("kSlip");return n+" launch"+(n==="1"?"":"es")+" need you today"},
       b:function(){return "<b>"+K.esc(K.txt("kRooms"))+"</b> rooms are going live across this rollout. Keel tracks every property against the plan, the AI's readiness and the go-live gates, so you see which launch is slipping while there is still time to fix it."}},
-    {el:function(){return K.$("#list")},ch:"02 · The rollout",t:function(){return "Every launch on one screen"},
+    {el:function(){return K.$("#list")},ch:"The rollout",t:function(){return "Every launch on one screen"},
       b:function(){return "Each card shows where the property is in its plan, how ready the AI is, and the go-live day it is actually heading for, not the one on the contract."}},
-    {el:function(){var x=hero();return x?K.pick("#list .item",x.p.n):null},pre:function(){var x=hero();var b=x&&K.pick("#list .item",x.p.n);if(b)b.click()},wait:350,ch:"02 · The rollout",
+    {el:function(){var x=hero();return x?K.pick("#list .item",x.p.n):null},pre:function(){var x=hero();var b=x&&K.pick("#list .item",x.p.n);if(b)b.click()},wait:350,ch:"The rollout",
       t:function(){var x=hero();return x?"Meet "+K.esc(x.p.n):"Your riskiest launch"},
       b:function(){var x=hero();if(!x)return "";var p=x.p;return K.esc(p.city)+", "+p.rooms+" rooms, GM "+K.esc(p.gm)+". Day "+Math.min(p.day,window.__keelApi.LEN())+" of a "+window.__keelApi.LEN()+"-day launch. Keel puts it at the top."}},
-    {el:function(){return K.$("#detail .facts")},ch:"02 · Why it matters",t:function(){var x=hero();return x&&x.h.k==="high"?"So why is it slipping?":(x&&x.h.k==="medium"?"So why is it at risk?":"Why it is on track")},b:function(){var x=hero();return x?why(x):""}},
+    {el:function(){return K.$("#detail .facts")},ch:"Why it matters",t:function(){var x=hero();return x&&x.h.k==="high"?"So why is it slipping?":(x&&x.h.k==="medium"?"So why is it at risk?":"Why it is on track")},b:function(){var x=hero();return x?why(x):""}},
     mapStep(K,function(){var t=K.tab("Process map");if(t)t.click();var f=K.$("#detail .mm-first");if(f)f.click()},"#detail .body","Every step to go-live, as a map","Each go-live gate and the steps that unlock it, with the day and the owner. Click any step to change it, and the whole plan moves with it."),
-    {el:function(){return K.$("#detail .gates")||K.$("#detail .body")},pre:function(){var t=K.tab("Go-live gate");if(t)t.click()},wait:300,ch:"03 · The go-live call",t:function(){return "Go live, or hold?"},
+    {el:function(){return K.$("#detail .gates")||K.$("#detail .body")},pre:function(){var t=K.tab("Go-live gate");if(t)t.click()},wait:300,ch:"The go-live call",t:function(){return "Go live, or hold?"},
       b:function(){var v=K.$("#detail .verdict");return (v?"<b>"+K.esc(v.textContent)+"</b> ":"")+"Every gate is checked against the live state of the launch, so the call is never a gut feeling on day seven."}},
-    {el:function(){return K.$("#detail .draft")},ch:"03 · What to do today",t:function(){return "The status note, already written"},
+    {el:function(){return K.$("#detail .draft")},ch:"What to do today",t:function(){return "The status note, already written"},
       b:function(){var x=hero();return "Keel writes the note to "+(x?K.esc(x.p.gm):"the GM")+" from the state above: what is holding the launch up and which documents are still missing. Copy it, change a line, and send it."}},
     ownStep(K,"properties"),
     offerStep(K,function(){var x=hero();return x?x.p.n:""},"launches running behind right now")
@@ -1856,6 +1966,7 @@ window.KEEL_STORY=function(K){
     i=n;cur=null;dur=0;paused=false;settled=false;var s=S[i];
     card.classList.remove("show");
     if(s.pre)auto(s.pre);
+    if(window.__viewFor)window.__viewFor(s.el&&!s.mid?s.el():null);
     setTimeout(function(){
       if(!active||i!==n)return;
       cur=null;var e=target();
@@ -1919,7 +2030,7 @@ window.KEEL_STORY=function(K){
   function editing(){try{return location.hash==="#edit"||q.get("edit")==="1"}catch(e){return false}}
   var seen=false;try{seen=sessionStorage.getItem(KEY)==="1"}catch(e){}
   var force=q.get("tour")==="1",off=q.get("tour")==="0";
-  if(!editing()&&!off&&(force||!seen)){
+  if(!editing()&&!off&&(force||(!seen&&q.get("co")))){
     var tries=0,w=setInterval(function(){if(window.__keel||window.__keelApi||++tries>40){clearInterval(w);setTimeout(start,900)}},100);
   }
   window.keelTour={start:start,end:end};
@@ -1932,6 +2043,51 @@ window.KEEL_STORY=function(K){
     var S={"seats active":"Seats","meta cost":"Meta","share of plan":"Share","milestones":"Steps","monthly":"Monthly","bookings":"Booked"};var th=[].map.call(t.querySelectorAll("thead th"),function(x){var v=x.textContent.replace(/[^A-Za-z0-9 \/%]/g,"").trim();return S[v.toLowerCase()]||v});
     [].forEach.call(b.querySelectorAll("tr"),function(tr){[].forEach.call(tr.children,function(td,i){if(th[i]&&td.getAttribute("data-label")!==th[i])td.setAttribute("data-label",th[i])})})}
   lab();var r=document.getElementById("rows");if(r&&window.MutationObserver)new MutationObserver(lab).observe(r,{childList:true});
+})();
+</script>
+<script>
+(function(){
+  /* Views and the glass bar. Everything the engine draws keeps its id, so its code does not know the page changed. */
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var dock=$("#dock"),blob=$("#blob"),own=$("#own"),cur="overview";
+  var still=false;try{still=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  function auto(fn){var w=window.__tourAuto;window.__tourAuto=true;try{fn()}finally{window.__tourAuto=w}}
+  function mark(){var b=$('[data-go="'+cur+'"]',dock);$$("button",dock).forEach(function(x){x.classList.toggle("on",x===b);if(x===b)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});if(b){blob.style.width=b.offsetWidth+"px";blob.style.transform="translateX("+b.offsetLeft+"px)"}}
+  function view(v,stay){
+    if(!$('.view[data-view="'+v+'"]'))v="overview";
+    var changed=v!==cur;cur=v;$$(".view").forEach(function(e){e.classList.toggle("on",e.getAttribute("data-view")===v)});mark();
+    if(v==="data"&&own&&!own.classList.contains("open"))auto(function(){$("#openOwn").click()});
+    if(changed){if(!stay)window.scrollTo(0,0);window.dispatchEvent(new Event("resize"))}
+  }
+  window.__view=view;
+  /* the guided tour asks for the view that holds its next stop */
+  window.__viewFor=function(el){var h=el&&el.closest&&el.closest(".view");if(el&&!h)return;view(h?h.getAttribute("data-view"):"overview")};
+  function openMap(){
+    if($('.view[data-view="call"]'))view("call");else{view("list");$$("#detail .tab").forEach(function(t){if(/^Process map$/.test(t.textContent))t.click()})}
+    setTimeout(function(){var f=$(".mm-first");if(f){var c=$(".mm-center"),y=Math.min(f.getBoundingClientRect().top,c?c.getBoundingClientRect().top:1e9)+scrollY-130;window.scrollTo({top:Math.max(0,y),behavior:still?"auto":"smooth"});f.click()}},260);
+  }
+  document.addEventListener("click",function(e){
+    var g=e.target.closest&&e.target.closest("[data-go]");if(g){var v=g.getAttribute("data-go");if(v==="map")openMap();else view(v);return}
+  });
+  /* when the details sit below the list, go to them after a pick (capture: the list redraws itself on click) */
+  document.addEventListener("click",function(e){
+    if(!e.isTrusted||!e.target.closest||!e.target.closest("#rows tr,#list .item"))return;
+    setTimeout(function(){var d=$("#detail"),m=$(".main");if(!d||d.getBoundingClientRect().top-m.getBoundingClientRect().top<80)return;window.scrollTo({top:d.getBoundingClientRect().top+scrollY-96,behavior:still?"auto":"smooth"})},80);
+  },true);
+  /* "Try with your data" always lands on the data view, and never closes it by surprise */
+  window.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("#openOwn");if(!b||!own||window.__tourAuto&&cur==="data")return;
+    if(own.classList.contains("open")){e.stopPropagation();e.preventDefault();if(window.__kev&&!window.__tourAuto)window.__kev("tried own data");view("data");return}
+    cur!=="data"&&(function(){$$(".view").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-view")==="data")});cur="data";mark();window.scrollTo(0,0)})();
+  },true);
+  if(own&&window.MutationObserver)new MutationObserver(function(){if(cur==="data"&&!own.classList.contains("open"))view("list")}).observe(own,{attributes:true,attributeFilter:["class"]});
+  var oc=$("#openCustom");if(oc)oc.addEventListener("click",function(){view("overview");setTimeout(function(){var c=$("#custom");if(c)c.scrollIntoView({block:"center"})},30)});
+  var ch=$(".char");if(ch)ch.addEventListener("click",function(){ch.classList.remove("hop");void ch.offsetWidth;ch.classList.add("hop")});if(ch)ch.addEventListener("animationend",function(e){if(e.animationName==="hop")ch.classList.remove("hop")});
+  /* shorter labels fit phones */
+  function two(a,b){return '<span class="lng">'+a+'</span><span class="shr">'+b+'</span>'}
+  var t=$("#tourBtn>span");if(t)t.innerHTML=two("Take the tour","Tour");
+  var o=$("#openOwn");if(o)[].slice.call(o.childNodes).forEach(function(c){if(c.nodeType===3&&/data/.test(c.nodeValue)){var s=document.createElement("span");s.innerHTML=two("Try with your data","Your data");o.replaceChild(s,c)}});
+  mark();window.addEventListener("resize",mark);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mark);
 })();
 </script>
 </body>
