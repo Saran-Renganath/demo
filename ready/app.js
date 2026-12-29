@@ -214,7 +214,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 addEventListener('hashchange',route);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=rw){const p=rw<=620;rw=innerWidth;if(p!=phone())$('#side').innerHTML='';shown=true;draw()}vh()});
 /* drag the key, tap it, pull the list down */
 const vh=()=>$('#main').style.setProperty('--vh',$('#main').clientHeight+'px');new ResizeObserver(vh).observe($('#app'));
-$('#main').addEventListener('scroll',scrolled,{passive:true});
+{let q=0;$('#main').addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;scrolled()})},{passive:true})}
 {let d=null;document.addEventListener('pointerdown',e=>{if(e.target.className=='k3'){d={x:e.clientX,y:e.clientY};e.target.setPointerCapture(e.pointerId);K.grab(e)}else if(e.target.closest?.('.grab')){d={g:$('.todo'),y:e.clientY};e.target.setPointerCapture(e.pointerId)}});
 document.addEventListener('pointermove',e=>{if(!d){const h=$('.talk h2.done');if(h&&e.pointerType=='mouse'){const r=h.getBoundingClientRect();if(e.clientY>r.top-160&&e.clientY<r.bottom+160)$$('span[style]',h).forEach(s=>{const q=s.getBoundingClientRect(),k=Math.max(0,1-Math.abs(e.clientX-q.left-q.width/2)/260);s.style.setProperty('--s',(1+k*.22).toFixed(3))})}return}if(d.g){const y=Math.max(0,e.clientY-d.y);d.g.style.transition='none';d.g.style.transform=`translateY(${y}px)`;d.m=y}else K.pull(e)});
 const up=e=>{if(!d)return;if(d.g){d.g.style.cssText='';if(d.m>70)pane(false);d.g.dataset.moved=d.m>5?1:''}else{K.drop();if(e.type=='pointerup'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)K.kick()}d=null};document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}
