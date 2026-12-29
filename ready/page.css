@@ -209,3 +209,13 @@ html.light .slide:not(.off):not(.mv) span{background-image:linear-gradient(100de
 .itw{position:relative}.itw .it{padding-right:96px!important;width:100%}.itw .ct{position:absolute;right:16px;top:50%;transform:translateY(-50%)}.todo li{grid-template-columns:76px 1fr;min-height:60px}.todo .ct{min-width:62px;min-height:58px}
 .ct.sm .ck2::before{background:linear-gradient(#0d3a35,#2c8f82)}
 @media(max-width:620px){.hold,.stage.open .hold{top:70px}}
+
+/* second section: one poster. headline, key and the line that matters on the left, the person on the right, the key passes behind him */
+.ts{--F:min(13vw,calc((var(--vh,100dvh) - 214px)/3.26));background:linear-gradient(#121213,rgba(18,18,19,0) 34%),linear-gradient(transparent 62%,rgba(150,136,138,.10) 74%,transparent 96%),radial-gradient(40% 62% at 77% 40%,rgba(134,122,125,.56),rgba(74,66,69,.26) 52%,transparent 82%),#08080a}
+@media(min-width:621px){.ts .gw{top:104px;font-size:var(--F);width:auto}.ts .gw span+span{width:auto;white-space:nowrap}.ts .gw .tk2{display:inline}
+.roll{z-index:1;top:calc(104px + var(--F)*1.74);bottom:auto;height:calc(var(--F)*1.5)}
+.me{z-index:2;right:1.5vw;height:calc(100% - 84px)}
+.think .ts .sb{position:absolute;z-index:3;left:clamp(104px,9vw,150px);top:calc(112px + var(--F)*3.24);padding:0;max-width:none;white-space:nowrap;font-size:clamp(20px,min(2.15vw,4.4vh),40px)!important}}
+@media(max-width:1000px) and (min-width:621px){.me{height:min(64%,92vw);right:-7vw}.think .ts .sb{white-space:normal;max-width:13em}}
+@media(max-width:620px){.ts .gw span+span{top:calc(var(--vh,100dvh)*.64 - 64px)}.roll{top:45%;height:20%}.think .ts .sb{position:absolute;z-index:3;left:18px;right:18px;top:calc(var(--vh,100dvh)*.64 + 22.6vw*.86 + 12px);padding:0;font-size:19px!important}}
+@media(max-height:520px) and (min-width:621px){.ts{--F:min(11vw,calc((100dvh - 120px)/3.1))}.ts .gw{top:70px;font-size:var(--F)}.roll{top:calc(70px + var(--F)*1.74);height:calc(var(--F)*1.3)}.think .ts .sb{top:calc(74px + var(--F)*3);font-size:17px!important}}
