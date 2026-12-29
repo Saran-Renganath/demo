@@ -14,3 +14,9 @@ A customer success console concept for the On The Stage CS team.
 
 - Live: https://saran-renganath.github.io/demo/ots.html?to=James
 - Source: [`showready-source/`](showready-source/) (React + TypeScript console, Python health-scoring engine, SQL data model)
+
+## Ready (KeyOS 1.5.0)
+
+A release desk concept for customer teams, loaded with the public KeyOS 1.5.0 notes. Not made by or affiliated with Foundation.
+
+- Live: https://saran-renganath.github.io/demo/ready/
