@@ -359,6 +359,9 @@ html:not(.day) #app::before{background:radial-gradient(90% 70% at 50% 8%,#3b4047
 .day .light,.day.phone .light{background:radial-gradient(circle calc(var(--d)*1.9) at var(--gx,50%) var(--gy,55%),#fff 0,#fff 27%,#f1f3f4 40%,#d6dbdf 62%,#b4bcc3 84%,#9aa3ab 100%)!important}.day .warm{background:radial-gradient(circle calc(var(--d)*1.9) at var(--gx,50%) var(--gy,55%),#fff 0,#fff6ee 25%,#ffd3b0 40%,#f3b48a 62%,#dd9a70 90%)}
 .day .rays{background:repeating-conic-gradient(from 4deg,transparent 0deg,rgba(255,255,255,.95) 4deg,transparent 9deg,transparent 13deg,rgba(255,255,255,.6) 19deg,transparent 24deg)!important}.day .vig{background:radial-gradient(120% 96% at 50% 52%,transparent 50%,rgba(40,48,56,.2) 100%)}.day .spill b{opacity:.5}.day #dust{opacity:0}.day #stage h1,.day #sim{text-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.lay{animation:none}}
+/* cinemagraph: the picture holds still, only the smoke moves */
+#smoke{left:0;top:0;width:100%;height:100%;transition:none}
+.cine .rays,.cine.phone .rays{animation:none!important}.cine #dust{display:none}
 
 /* ---- web: things that used to just appear ---- */
 html:not(.phone) details[open]>:not(summary){animation:dropin .42s cubic-bezier(.2,.9,.3,1)}
@@ -403,7 +406,7 @@ html:not(.phone) main{overflow-x:clip}
 <section id="v-room">
   <div id="stagegrid">
     <div id="stage"><div id="core">
-      <div class="lay" aria-hidden="true"><i class="light"></i><i class="warm"></i><i class="rays"></i><i class="spill"><b></b></i><i class="shade"></i><canvas id="dust"></canvas><svg class="rings" viewBox="-500 -500 1000 1000"><g fill="none" stroke="#F6F4EF"><circle r="338" stroke-opacity=".2" stroke-width="1"/><circle r="372" stroke-opacity=".16" stroke-width="16" stroke-dasharray="1.5 12"/><circle r="430" stroke-opacity=".09" stroke-width="1"/><circle r="478" stroke-opacity=".07" stroke-width="22" stroke-dasharray="1.5 22"/></g></svg><i class="flare"></i><i class="vig"></i></div>
+      <div class="lay" aria-hidden="true"><i class="light"></i><i class="warm"></i><i class="rays"></i><i class="spill"><b></b></i><i class="shade"></i><canvas id="smoke"></canvas><canvas id="dust"></canvas><svg class="rings" viewBox="-500 -500 1000 1000"><g fill="none" stroke="#F6F4EF"><circle r="338" stroke-opacity=".2" stroke-width="1"/><circle r="372" stroke-opacity=".16" stroke-width="16" stroke-dasharray="1.5 12"/><circle r="430" stroke-opacity=".09" stroke-width="1"/><circle r="478" stroke-opacity=".07" stroke-width="22" stroke-dasharray="1.5 22"/></g></svg><i class="flare"></i><i class="vig"></i></div>
       <a class="by" href="#view" style="text-decoration:none"><span><strong>Built by Saran Renganath</strong><small><u>See how I think</u></small></span></a>
       <div id="sim"></div><h1 id="say"></h1>
       <svg id="dial" viewBox="0 0 600 600" role="img" aria-label="Forecast dial"></svg>
@@ -1209,8 +1212,37 @@ let wasHit = false; const party = () => { const hit = F.gap <= 0 && S.plan.size 
 /* the lamp sits exactly behind the dial, whatever the window */
 const lamp = () => { if (view !== 'room' || $('#stagegrid').classList.contains('open')) return; const l = $('.lay'), a = l.getBoundingClientRect(), d = $('#dial').getBoundingClientRect(); if (!a.width || !d.width) return; const k = l.offsetWidth / a.width || 1, x = (d.left - a.left + d.width / 2) * k, y = (d.top - a.top + d.height / 2) * k, W = l.offsetWidth, H = l.offsetHeight; l.style.setProperty('--lx', x.toFixed(0) + 'px'); l.style.setProperty('--ly', y.toFixed(0) + 'px'); l.style.setProperty('--gx', (x + W * .45).toFixed(0) + 'px'); l.style.setProperty('--gy', (y + H * .3).toFixed(0) + 'px'); };
 addEventListener('resize', () => requestAnimationFrame(lamp)); document.fonts?.ready.then(lamp);
+/* cinemagraph: smoke drifting through the lamp light while everything else holds still. If the browser can't draw it, the dust below runs instead. */
+const cine = (() => { const cv = $('#smoke'), gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' }); if (!gl) return false;
+  const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', FS = `precision highp float;uniform vec2 c,n;uniform float d,t,w,l;
+float h(vec2 p){p=fract(p*vec2(.1031,.1030)+.07);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13+p.y);}
+float v(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float F(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*v(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
+void main(){vec2 p=(gl_FragCoord.xy-c)/d;float r=length(p);
+vec2 q=p*vec2(2.,1.1)+20.;q.y-=t*.085;q.x+=sin(p.y*2.1+t*.11)*.13;
+vec2 k=vec2(F(q+vec2(0.,t*.03)),F(q+vec2(5.2,1.3)-t*.025));vec2 m=vec2(F(q+1.7*k+vec2(1.7,9.2)),F(q+1.7*k+vec2(8.3,2.8)+t*.02));
+float f=F(q+2.2*m),s=smoothstep(.37,.74,f);s=1.-exp(-s*s*2.6);s*=.3+.7*smoothstep(.36,.6,k.x);
+float lit=exp(-max(r-.5,0.)*1.9)*smoothstep(.44,.53,r);
+vec2 b=smoothstep(vec2(.62,.17),vec2(.3,.06),abs(p-vec2(0.,.63)));
+lit*=1.-.72*b.x*b.y;
+float hot=exp(-dot(p-n*.56,p-n*.56)/.075);
+vec3 col=mix(vec3(.78,.84,.90),vec3(1.,.66,.38),w);col=mix(col,vec3(1.,.45,.12),hot*.85);
+col=mix(col,mix(vec3(.42,.47,.52),vec3(.86,.42,.16),max(w*.7,hot)),l);
+float o=clamp(s*lit*mix(.92,.75,l)*(1.+hot*.5),0.,.7);gl_FragColor=vec4(col*o,o);}`;
+  let U = null, seen = true, id = 0, last = 0, clock = 40 + Math.random() * 200;
+  const make = () => { const P = gl.createProgram(); for (const [k, x] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const o = gl.createShader(k); gl.shaderSource(o, x); gl.compileShader(o); gl.attachShader(P, o); } gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return false; gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const a = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); U = {}; for (const k of ['c', 'n', 'd', 't', 'w', 'l']) U[k] = gl.getUniformLocation(P, k); return true; };
+  if (!make()) return false;
+  const lay = cv.parentNode, warm = $('.lay .warm'), spill = $('.lay .spill'), dial = $('#dial');
+  const draw = () => { const W = lay.offsetWidth, H = lay.offsetHeight; if (!W || !H) return; const k = Math.min(.6, 760 / Math.max(W, H)), w = Math.round(W * k), h = Math.round(H * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    const x = parseFloat(lay.style.getPropertyValue('--lx')) || W / 2, y = parseFloat(lay.style.getPropertyValue('--ly')) || H / 2, D = parseFloat(getComputedStyle(dial).width) || 500, an = (parseFloat((spill.style.transform.match(/-?[\d.]+/) || [0])[0]) || 0) * Math.PI / 180;
+    gl.uniform2f(U.c, x * k, (H - y) * k); gl.uniform2f(U.n, Math.sin(an), Math.cos(an)); gl.uniform1f(U.d, D * k); gl.uniform1f(U.t, clock); gl.uniform1f(U.w, Math.min(1, (parseFloat(warm.style.opacity) || 0) / .92)); gl.uniform1f(U.l, lite() ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const go = t => { id = 0; if (!U || !seen || document.hidden || view !== 'room') return; if (!still()) id = requestAnimationFrame(go); if (id && t - last < 32) return; clock += Math.min(250, t - last) / 1600; last = t; draw(); };
+  const wake = () => { if (!id) id = requestAnimationFrame(go); };
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); U = null; }); cv.addEventListener('webglcontextrestored', () => { cv.width = 0; if (make()) wake(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(L => { seen = L[0].isIntersecting; if (seen) wake(); }).observe($('#stage'));
+  document.addEventListener('visibilitychange', wake); addEventListener('resize', () => setTimeout(wake, 80)); addEventListener('hashchange', () => setTimeout(wake, 60)); document.addEventListener('click', () => setTimeout(wake, 1500)); document.documentElement.classList.add('cine'); wake(); return true; })();
 /* dust drifting through the beam */
-if (!still()) { const cv = $('#dust'), g = cv.getContext('2d'), N = innerWidth < 600 ? 34 : 70, P = Array.from({ length: N }, () => ({ a: Math.random() * 6.283, r: Math.random(), z: .35 + Math.random(), s: (Math.random() - .5) * .05, p: Math.random() * 6.283 })); let seen = true, id = 0, last = 0;
+if (!cine && !still()) { const cv = $('#dust'), g = cv.getContext('2d'), N = innerWidth < 600 ? 34 : 70, P = Array.from({ length: N }, () => ({ a: Math.random() * 6.283, r: Math.random(), z: .35 + Math.random(), s: (Math.random() - .5) * .05, p: Math.random() * 6.283 })); let seen = true, id = 0, last = 0;
   const dot = document.createElement('canvas'); dot.width = dot.height = 24; { const q = dot.getContext('2d'), h = q.createRadialGradient(12, 12, 0, 12, 12, 12); h.addColorStop(0, 'rgba(255,244,232,1)'); h.addColorStop(.35, 'rgba(255,236,218,.5)'); h.addColorStop(1, 'rgba(255,230,210,0)'); q.fillStyle = h; q.fillRect(0, 0, 24, 24); }
   const go = t => { id = 0; if (!seen || document.hidden || view !== 'room' || lite()) return; id = requestAnimationFrame(go); if (t - last < 30) return; const dt = Math.min(60, t - last) / 1000; last = t; const l = cv.parentNode, W = l.offsetWidth, H = l.offsetHeight; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } g.clearRect(0, 0, W, H); const cx = parseFloat(l.style.getPropertyValue('--lx')) || W / 2, cy = parseFloat(l.style.getPropertyValue('--ly')) || H / 2, D = $('#dial').offsetWidth || parseFloat(getComputedStyle($('#dial')).width);
     for (const p of P) { p.r += dt * .022 * p.z; p.a += dt * p.s; if (p.r > 1) p.r = 0; const R = D * (.5 + p.r * .72), x = cx + Math.cos(p.a) * R, y = cy + Math.sin(p.a) * R - p.r * 26, w = 2.4 + p.z * 5.5; g.globalAlpha = Math.sin(p.r * 3.1416) * (.35 + .3 * Math.sin(t / 900 + p.p)) * Math.min(1, p.z); g.drawImage(dot, x - w / 2, y - w / 2, w, w); } };
